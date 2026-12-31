@@ -62,6 +62,15 @@ const ending = JSON.parse(readFileSync(join(root, "data/ending.json"), "utf8"));
 check(ending.relationship.levels.length === 4 && ending.profile.levels.length === 5 && /fan guides/.test(ending.basis), "ending thresholds have 4 relationship levels, 5 profiles and say they come from fan guides");
 check([ending.relationship, ending.profile, ending.finale, ...ending.money].every(x => x.sources.every(k => ending.sources[k])) && ending.money.every(g => missionIds.has(g.before)) && ending.finale.steps.every(s => missionIds.has(s.mission)), "ending sources and missions exist");
 
+// Collectible cards
+const cardFile = JSON.parse(readFileSync(join(root, "data/cards.json"), "utf8")), cards = cardFile.cards, cardSets = items.filter(i => i.from === "cards");
+check(cards.length === 480 && cardSets.length === 18, `480 cards in 18 sets (got ${cards.length} in ${cardSets.length})`);
+const wrongSets = cardSets.filter(s => { const of = cards.filter(c => c.set === s.id); return of.length !== s.target || of.some((c, i) => c.number !== i + 1); }).map(s => s.id);
+check(!wrongSets.length && cards.every(c => cardSets.some(s => s.id === c.set)), `every set has the cards 1 to its target${wrongSets.length ? `: ${wrongSets.join(", ")}` : ""}`);
+check(new Set(cards.map(c => c.id)).size === 480 && new Set(cards.map(c => [c.set, c.name, c.variant].join())).size === 480 && !cards.some(c => known(c.id)), "card ids and names are unique");
+check(cards.every(c => c.name && "variant" in c && "chapter" in c && c.region && c.location), "every card has a name, a region and a location");
+check(cards.every(c => c.sources.length && c.sources.every(k => cardFile.sources[k]?.url && cardFile.sources[k]?.accessed) && c.confidence === (c.sources.length > 1 ? "confirmed" : "unverified")), "cards have listed sources and the matching confidence");
+
 // Vehicle and animal lists
 for (const [kind, groupField, total, expected] of [["vehicles", "class", 277, { Coupes: 18, "Muscle Cars": 26, "Off-Road Vehicles": 8, Pickups: 17, Sedans: 29, "Sports Cars": 13, Supercars: 9, SUVs: 23, Vans: 14, Bikes: 29,
   Watercraft: 28, Aircraft: 16, Trucks: 11, "Utility Vehicles": 9, "Emergency Vehicles": 7, "Military Vehicles": 8, "Industrial Vehicles": 6, "Transport Vehicles": 6 }],

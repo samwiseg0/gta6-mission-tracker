@@ -57,7 +57,7 @@
   },
   "/api/items": {
    "get": {
-    "summary": "List items",
+    "summary": "List items. Collectible cards come only with a set, a region, a search or the category card.",
     "parameters": [
      {
       "name": "category",
@@ -77,8 +77,17 @@
         "collectible",
         "stunt",
         "requirement",
-        "trophy"
+        "trophy",
+        "card"
        ]
+      }
+     },
+     {
+      "name": "set",
+      "in": "query",
+      "description": "Only the cards of this set, by name or id.",
+      "schema": {
+       "type": "string"
       }
      },
      {
@@ -104,7 +113,7 @@
      {
       "name": "search",
       "in": "query",
-      "description": "Words from the name or the map label.",
+      "description": "Words from the name or the map label. For a card also the color, the set and the number.",
       "schema": {
        "type": "string"
       }
@@ -112,7 +121,7 @@
      {
       "name": "region",
       "in": "query",
-      "description": "Part of the region.",
+      "description": "Part of the region, such as Key Lento, Keys or Grassrivers.",
       "schema": {
        "type": "string"
       }
@@ -264,7 +273,7 @@
     }
    ],
    "put": {
-    "summary": "Mark an item done. An item with a target gets its full count.",
+    "summary": "Mark an item done. An item with a target gets its full count. A card raises the count of its set by one.",
     "requestBody": {
      "required": false,
      "content": {
@@ -275,6 +284,10 @@
          "upToHere": {
           "type": "boolean",
           "description": "Also mark every mission before this one."
+         },
+         "alreadyCounted": {
+          "type": "boolean",
+          "description": "For a card of a set whose count has cards without a name. true: this card is one of them. false: this card is a new one."
          }
         }
        }
@@ -296,7 +309,7 @@
       }
      },
      "409": {
-      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "description": "The name fits several items, and the answer lists the candidates. Or the set has cards without a name, and the answer has needs: alreadyCounted. Nothing is saved.",
       "content": {
        "application/json": {
         "schema": {
@@ -308,7 +321,7 @@
     }
    },
    "delete": {
-    "summary": "Mark an item not done. A count goes back to 0.",
+    "summary": "Mark an item not done. A count goes back to 0. A card lowers the count of its set by one.",
     "responses": {
      "200": {
       "description": "The item, its previous count and the new progress"
@@ -825,7 +838,7 @@
   },
   "/api/catalog": {
    "get": {
-    "summary": "Get the lists of all known vehicles and animals",
+    "summary": "Get the lists of all known vehicles, animals and collectible cards",
     "responses": {
      "200": {
       "description": "The lists"
@@ -1887,6 +1900,14 @@
       "items": {
        "type": "object"
       }
+     },
+     "needs": {
+      "type": "string",
+      "description": "The field the request has to send, such as alreadyCounted."
+     },
+     "unnamed": {
+      "type": "integer",
+      "description": "How many cards of the set are counted without a name."
      }
     },
     "required": [
@@ -1920,7 +1941,8 @@
        "collectible",
        "stunt",
        "requirement",
-       "trophy"
+       "trophy",
+       "card"
       ]
      },
      "chapter": {
@@ -1985,7 +2007,7 @@
      },
      "fromLog": {
       "type": "integer",
-      "description": "The part of the count that comes from other entries."
+      "description": "The part of the count that comes from other entries, or from ticked cards."
      },
      "typed": {
       "type": "integer",
@@ -2062,6 +2084,32 @@
       "items": {
        "type": "string"
       }
+     },
+     "set": {
+      "type": "string",
+      "description": "For a card: the id of its set."
+     },
+     "setName": {
+      "type": "string"
+     },
+     "number": {
+      "type": "integer",
+      "description": "For a card: its number in the set."
+     },
+     "variant": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For a card: the color, or Standard."
+     },
+     "location": {
+      "type": "string",
+      "description": "For a card: where it is."
+     },
+     "needs": {
+      "type": "string",
+      "description": "For a card: what you need to reach it, when a guide says."
      }
     },
     "required": [

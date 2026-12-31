@@ -70,6 +70,7 @@ ul.missions>li:last-child{border-bottom:0}
 .check{align-items:flex-start;padding:9px 0}
 .done>.tick .name,.check.done span{color:var(--muted);text-decoration:line-through}
 .more{font-size:.92rem;color:var(--muted)}
+.more .name{color:var(--text)}
 .more>summary{font-weight:400;font-size:.85rem;min-height:44px}
 .more[open]{flex-basis:100%;padding-bottom:8px}
 .tick.count{cursor:default;flex-wrap:wrap;gap:4px 10px;padding-top:6px}
@@ -81,7 +82,7 @@ ul.missions .progress{flex-basis:100%;height:5px;margin:0 0 8px}
 .chip.bad{border-color:var(--danger);color:var(--danger)}
 h2 .tag,h3 .tag{font-weight:400;vertical-align:middle}
 .tag.shut{border-color:var(--danger);color:var(--danger)}
-.ask{flex-basis:100%;margin:0 0 8px 36px}
+.ask{flex-basis:100%;margin:0 0 8px 36px;color:var(--text)}
 .tag{display:inline-block;font-size:.75rem;border:1px solid var(--warn);color:var(--warn);border-radius:99px;padding:0 7px}
 .tag.opt{border-color:var(--border);color:var(--muted)}
 
