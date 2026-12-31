@@ -62,9 +62,21 @@
      {
       "name": "category",
       "in": "query",
-      "description": "mission, optional or story-task.",
+      "description": "One category.",
       "schema": {
-       "type": "string"
+       "type": "string",
+       "enum": [
+        "mission",
+        "story-task",
+        "optional",
+        "stranger",
+        "random-event",
+        "one-time",
+        "collectible",
+        "stunt",
+        "requirement",
+        "trophy"
+       ]
       }
      },
      {
@@ -90,15 +102,47 @@
      {
       "name": "search",
       "in": "query",
-      "description": "Part of the name.",
+      "description": "Words from the name or the map label.",
       "schema": {
        "type": "string"
       }
      },
      {
+      "name": "region",
+      "in": "query",
+      "description": "Part of the region.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "missable",
+      "in": "query",
+      "description": "true or false.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     },
+     {
+      "name": "countsToward100",
+      "in": "query",
+      "description": "true or false.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     },
+     {
       "name": "spoilers",
       "in": "query",
-      "description": "1 shows mission names from chapters the player has not reached.",
+      "description": "1 shows names from chapters the player has not reached.",
       "schema": {
        "type": "string",
        "enum": [
@@ -149,7 +193,7 @@
      {
       "name": "spoilers",
       "in": "query",
-      "description": "1 shows mission names from chapters the player has not reached.",
+      "description": "1 shows names from chapters the player has not reached.",
       "schema": {
        "type": "string",
        "enum": [
@@ -207,7 +251,7 @@
     {
      "name": "spoilers",
      "in": "query",
-     "description": "1 shows mission names from chapters the player has not reached.",
+     "description": "1 shows names from chapters the player has not reached.",
      "schema": {
       "type": "string",
       "enum": [
@@ -218,7 +262,7 @@
     }
    ],
    "put": {
-    "summary": "Mark an item done",
+    "summary": "Mark an item done. An item with a target gets its full count.",
     "requestBody": {
      "required": false,
      "content": {
@@ -262,10 +306,94 @@
     }
    },
    "delete": {
-    "summary": "Mark an item not done",
+    "summary": "Mark an item not done. A count goes back to 0.",
     "responses": {
      "200": {
-      "description": "The item and the new progress"
+      "description": "The item, its previous count and the new progress"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/items/{id}/count": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Item id, name or map label.",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "name": "spoilers",
+     "in": "query",
+     "description": "1 shows names from chapters the player has not reached.",
+     "schema": {
+      "type": "string",
+      "enum": [
+       "0",
+       "1"
+      ]
+     }
+    }
+   ],
+   "put": {
+    "summary": "Set the count of an item that has a target. Send either count or add.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The total the game shows."
+         },
+         "add": {
+          "type": "integer",
+          "description": "How many more, or fewer with a minus."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The item, its previous count and the new progress"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
      },
      "404": {
       "description": "There is no such item.",
@@ -295,14 +423,14 @@
     "summary": "Get the progress summary",
     "responses": {
      "200": {
-      "description": "Counts for the story, each chapter, vehicles and animals"
+      "description": "Counts for the story, each chapter, the 100% requirements, the trophies, vehicles and animals"
      }
     }
    }
   },
   "/api/next": {
    "get": {
-    "summary": "Get the next missions and the nearest point of no return",
+    "summary": "Get the next missions and what they close",
     "parameters": [
      {
       "name": "limit",
@@ -321,9 +449,29 @@
       }
      },
      {
+      "name": "category",
+      "in": "query",
+      "description": "List open side content from this category only.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "mission",
+        "story-task",
+        "optional",
+        "stranger",
+        "random-event",
+        "one-time",
+        "collectible",
+        "stunt",
+        "requirement",
+        "trophy"
+       ]
+      }
+     },
+     {
       "name": "spoilers",
       "in": "query",
-      "description": "1 shows mission names from chapters the player has not reached.",
+      "description": "1 shows names from chapters the player has not reached.",
       "schema": {
        "type": "string",
        "enum": [
@@ -335,7 +483,7 @@
     ],
     "responses": {
      "200": {
-      "description": "The next mission, the ones after it, and the nearest gate with its checklist"
+      "description": "The next mission, a warning, the undone items it closes, later deadlines, open side content, and the nearest gate with its checklist"
      }
     }
    }
@@ -363,7 +511,7 @@
      {
       "name": "spoilers",
       "in": "query",
-      "description": "1 shows mission names from chapters the player has not reached.",
+      "description": "1 shows names from chapters the player has not reached.",
       "schema": {
        "type": "string",
        "enum": [
@@ -1337,11 +1485,118 @@
      "name": {
       "type": "string"
      },
+     "mapLabel": {
+      "type": "string",
+      "description": "The label on the game map."
+     },
      "category": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+       "mission",
+       "story-task",
+       "optional",
+       "stranger",
+       "random-event",
+       "one-time",
+       "collectible",
+       "stunt",
+       "requirement",
+       "trophy"
+      ]
      },
      "chapter": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The chapter that opens it, null when no guide says."
+     },
+     "region": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "missable": {
+      "type": "boolean"
+     },
+     "deadline": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Id of the mission that closes it."
+     },
+     "deadlineWhen": {
+      "type": "string",
+      "enum": [
+       "before",
+       "during"
+      ],
+      "description": "before: gone when the mission starts. during: only possible in the mission."
+     },
+     "available": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "closed": {
+      "type": "boolean",
+      "description": "The closing mission is done and this item is not."
+     },
+     "countsToward100": {
+      "type": "boolean"
+     },
+     "count": {
       "type": "integer"
+     },
+     "target": {
+      "type": "integer"
+     },
+     "of": {
+      "type": "integer",
+      "description": "How many the game has."
+     },
+     "unit": {
+      "type": "string"
+     },
+     "remaining": {
+      "type": "integer"
+     },
+     "fromLog": {
+      "type": "integer",
+      "description": "The part of the count that comes from other entries."
+     },
+     "typed": {
+      "type": "integer",
+      "description": "The part of the count that was typed in."
+     },
+     "claims": {
+      "type": "array",
+      "description": "What each guide says, when guides differ.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "source": {
+         "type": "string"
+        },
+        "says": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "sources": {
+      "type": "array"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "confirmed",
+       "unverified",
+       "disputed"
+      ]
      },
      "order": {
       "type": "integer"
