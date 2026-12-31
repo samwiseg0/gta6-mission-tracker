@@ -88,8 +88,8 @@ const closesText = i => `${i.closed ? "Closed at" : i.deadlineWhen === "during" 
 /** One side item, 100% line or trophy. An item with a target gets a number field instead of a tick. */
 function itemRow(i, where) {
   const id = `${where}-${i.id}`, show = n => i.unit === "$" ? money(n) : n.toLocaleString("en-US");
-  const grouped = "csg".includes(where) && i.deadlineWhen === "before"; // the heading above already names the mission
-  const name = `${esc(i.name)} ${grouped ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
+  const noTag = i.done || ("csg".includes(where) && i.deadlineWhen === "before"); // the heading above already names the mission
+  const name = `${esc(i.name)} ${noTag ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
     ${i.confidence === "confirmed" ? "" : `<span class="tag opt">${i.confidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}
     ${i.mapLabel ? `<br><span class="hint">On the map: ${esc(i.mapLabel)}</span>` : ""}`;
   const field = `<input id="${id}" type="number" inputmode="numeric" min="0" value="${i.count}" data-count="${esc(i.id)}" aria-label="How many: ${esc(i.name)}">`;
