@@ -97,7 +97,7 @@ function missionRow(m, where) {
   </li>`;
 }
 const closesText = i => `${i.closed ? "Closed at" : i.deadlineWhen === "during" ? "Only during" : "Closes at"} ${esc(i.deadlineMission.name)}`;
-const startText = i => i.opensAfter === "unknown" ? "Start unknown" : i.opensAfter && `Opens after ${esc(i.opensAfter.name)}`;
+const startText = i => i.opensAfter === "unknown" ? "Start unknown" : i.opensAfter && `Opens after ${[i.opensAfter].flat().map(o => esc(o.name)).join(" and ")}`;
 const setOf = c => S.items.find(i => i.id === c.set);
 const cardDone = c => S.cards.includes(c.id) || setOf(c).done;
 /** One collectible card. Ticking it in a set with cards without a name first asks whether it is one of those. */

@@ -301,7 +301,7 @@ in touch. PowerPyx and GTABase have one page per mission, and both back every ro
 | Randy's Wish List | Clonin' Keys, Makin' Gs | Read Dork, VI Field Guide, RankedBoost |
 | Steal the Coquette D10 | the same, and a few cars from the wish list | Games.gg, The Click |
 | Dale Mamba | Photo/Shoot, and about five cars from the wish list | Games.gg, GTA Playbook, but see below |
-| Mansion Thrax → Delivery Day → Collect the Tempesta | Dale Mamba, and every other car on the wish list | The Click, MetaForge, GTA BOOM |
+| Mansion Thrax → Delivery Day → Collect the Tempesta | Dale Mamba and Randy's Wish List | The Click, MetaForge, GTA BOOM |
 | Spin On This → Tyrone's Gift | Kitty Litter Labs, and enough destroyed labs | Read Dork, RankedBoost |
 | The Unknown Stuntman → Trial by Tire → Quit Your Job, Sell Your House → AudaCity Stunts → Catching a Whale → The Audacity | Welcome to Vice City | Push Square |
 | Attend Eddie Acosta's Party | Pool Day | Push Square, Read Dork, VI Field Guide |
@@ -342,8 +342,8 @@ How these were used:
 - NoobFeed repeats sentences from GTABase, so the two count as one source.
 - GTABase files each mission under a chapter, but its text sometimes describes an earlier start.
   The text decides here.
-- An entry can name one start. Where the game asks for two things, the entry has the later one
-  in the chain and the note names the other.
+- An entry can name several starts, and all of them must be done. A count is not a start, so the
+  note says how many cars, dive sites or labs an entry needs.
 - Two entries have no earlier mission and open with free roam: The Final Flush and Retest
   Freddie's Defenses.
 - The page shows source titles and links in every chapter. A source whose page title names a
