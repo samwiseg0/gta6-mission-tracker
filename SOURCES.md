@@ -233,6 +233,7 @@ https://www.gtabase.com/gta-6/missions/ . VI Field Guide
 | Get Shirley's Rum | Unwanted Attention | PowerPyx, GTABase, Read Dork |
 | Steal the Scooter | Get Shirley's Rum, about a day later | PowerPyx, GTABase, Leonida Players, FinalBoss |
 | Ring the Bell! | Day Release, by a text on the way to Swamped | GTABase, TechWiser, Games.gg |
+| Rusty Anchor T-shirt and cap | Ring the Bell!, by a second text a while later | Games.gg, GTABase, GTA VI Field Guide, Gamingdeputy, Gfinity |
 | Clock Out | Day Release, by a call the next day | PowerPyx, GTABase, GameRiv |
 | Pick Up a Gun | Girls' Trip | PowerPyx, GTABase, VI Field Guide |
 | Hit Avery Pawn, Hit Kingpin Bowling, Impounded Vehicle | Coffee Break | PowerPyx, GTABase, VI Field Guide, Read Dork |
@@ -261,6 +262,9 @@ Pages that are not linked above:
   https://www.videogameschronicle.com/guide/gta-6-this-is-a-free-call-from-walkthrough/
 - MetaForge: https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return ,
   https://metaforge.app/gta-6/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough
+- The Rusty Anchor prize: https://gtafieldguide.com/missions/chapter-1/ring-the-bell/ ,
+  https://www.gamingdeputy.com/france/gta-6-recuperer-marchandise-cal-rusty-anchor/ ,
+  https://www.gfinityesports.com/article/gta-6-the-best-hidden-clothing-items-where-to-find-them
 - AllThings.How: https://allthings.how/gta-6-building-a-life-clock-in-walkthrough/
 - FinalBoss: https://finalboss.io/gta-6-chapter-1-walkthrough , https://finalboss.io/gta-6-repair-jasons-house ,
   https://finalboss.io/gta-6-skunk-ape-questline
@@ -457,6 +461,9 @@ When the weapons open:
   Release. AltWire agrees with AllThings.How but cites it, so the two count as one source.
 - Ring the Bell! after Swamped: every guide says it is gone. Players in the GTABase comments
   got the text again before Tourist Trap. The deadline here stays Swamped.
+- Rusty Anchor T-shirt and cap: free (Games.gg, GTA VI Field Guide) vs. for sale (GTABase). Games.gg and
+  Gamingdeputy say to get them before Tourist Trap. Gamingdeputy adds that it did not check whether the
+  prize stays, so the data has no deadline.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
 - Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
 - Climbing the Cellerichain: after Mami Knows Best and Car Service (PowerPyx, GTABase, Push Square,

@@ -427,6 +427,11 @@ test("a side mission is not available before it opens, and an unknown start says
   assert.deepEqual([open.available, open.missionsAway, (await get("ring-the-bell")).available], [true, 0, true]);
   await call("PUT", "/api/items/swamped/done", {});
   assert.deepEqual([(await get("ring-the-bell")).closed, await bell()], [true, undefined]);
+  // The prize needs the mission itself, not only the chapter. No guide gives it a deadline.
+  assert.equal((await get("rusty-anchor-t-shirt-and-cap")).available, false);
+  await call("PUT", "/api/items/ring-the-bell/done", {});
+  const prize = await get("rusty-anchor-t-shirt-and-cap");
+  assert.deepEqual([prize.available, prize.opensAfter.name, prize.missable, prize.deadline], [true, "Ring the Bell!", true, null]);
   // One errand can open the next one.
   assert.deepEqual([(await get("steal-the-scooter")).available, (await get("steal-the-scooter")).opensAfter.name], [false, "Get Shirley's Rum"]);
   await call("PUT", "/api/items/get-shirleys-rum/done", {});
