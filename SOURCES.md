@@ -220,6 +220,67 @@ Read on December 31, 2026:
 - `data/ending.json` says which part Rockstar confirmed. The numbers come from the
   guides above.
 
+## When side missions open
+
+Read on December 31, 2026. The PowerPyx and GTABase pages are one per mission, linked
+from https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/ and
+https://www.gtabase.com/gta-6/missions/ . VI Field Guide
+(https://vifieldguide.com/walkthrough/) and Read Dork
+(https://readdork.com/gaming/gta-6-walkthrough) list what each mission opens.
+
+| Entry | Opens after | Sources |
+|---|---|---|
+| Get Shirley's Rum | Unwanted Attention | PowerPyx, GTABase, Read Dork |
+| Steal the Scooter | Get Shirley's Rum, about a day later | PowerPyx, GTABase, Leonida Players, FinalBoss |
+| Ring the Bell! | Day Release, by a text on the way to Swamped | GTABase, TechWiser, Games.gg |
+| Clock Out | Day Release, by a call the next day | PowerPyx, GTABase, GameRiv |
+| Pick Up a Gun | Girls' Trip | PowerPyx, GTABase, VI Field Guide |
+| Hit Avery Pawn, Hit Kingpin Bowling, Impounded Vehicle | Coffee Break | PowerPyx, GTABase, VI Field Guide, Read Dork |
+| Get Your Wheels | Dealer's Choice | PowerPyx, GTABase, VI Field Guide |
+| It's a Date! | Heavy Lifting | PowerPyx, GTABase, VI Field Guide, NoobFeed |
+| Pool Day | Another Life | PowerPyx, GTABase, Magic Game World, NoobFeed |
+| Bad Driver! | Party Hard | PowerPyx, GTABase, VI Field Guide, Read Dork |
+| This Is a Free Call From… | unknown, the guides disagree | see below |
+| House repairs | Gone Fishing | Video Games Chronicle, GTABase, FinalBoss |
+| Magazines at Jason's house | Gone Fishing, which opens the house | Read Dork, VI Field Guide |
+| Mandy's cigars | Unwanted Attention, which opens Pipework | PowerPyx, Read Dork |
+| Clock In | Building a Life | AllThings.How, but see below |
+| Search for the Skunk Ape | Gone Fishing, with a flyer and a call | Push Square, FinalBoss, Pixel Twelve |
+| Search for Tree Effigies | Search for the Skunk Ape, by a text | PowerPyx, Read Dork, FinalBoss |
+| Help Kirk Find Mr. Mangrove | the effigies, from Chapter 2 | PowerPyx, Read Dork, FinalBoss |
+
+Pages that are not linked above:
+
+- TechWiser: https://techwiser.com/gta-6-chapter-1-guide-walkthrough/
+- Games.gg: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-ring-the-bell-mission-cal-rusty-anchor-rewards/
+- NoobFeed: https://www.noobfeed.com/articles/gta-6-lucias-optional-missions-chapter-4 ,
+  https://www.noobfeed.com/articles/gta-6-search-the-dive-sites-optional-mission
+- Magic Game World: https://www.magicgameworld.com/gta-6-pool-day-walkthrough-start-on-the-balcony-and-find-lucias-drink/ ,
+  https://www.magicgameworld.com/gta-6-check-in-with-kenton-guide-unlock-the-next-three-dive-sites/
+- Video Games Chronicle: https://www.videogameschronicle.com/guide/gta-6-jasons-house-how-to-fix-all-projects-around-jasons-house/ ,
+  https://www.videogameschronicle.com/guide/gta-6-this-is-a-free-call-from-walkthrough/
+- MetaForge: https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return ,
+  https://metaforge.app/gta-6/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough
+- AllThings.How: https://allthings.how/gta-6-building-a-life-clock-in-walkthrough/
+- FinalBoss: https://finalboss.io/gta-6-chapter-1-walkthrough , https://finalboss.io/gta-6-repair-jasons-house ,
+  https://finalboss.io/gta-6-skunk-ape-questline
+- Push Square: https://www.pushsquare.com/guides/gta-6-search-for-the-skunk-ape-kirk-skunk-apeology-101-walkthrough
+- Pixel Twelve: https://pixeltwelve.com/articles/gta-6-first-hours-free-roam-gone-fishing
+- GTABase, house repairs: https://www.gtabase.com/gta-6/gta-6-news/how-to-repair-jasons-house-in-gta-6
+
+How these were used:
+
+- FinalBoss and Pixel Twelve say free roam starts after Gone Fishing. The four Chapter 1
+  weapons that lie in the open have that start, because no guide names a later one.
+- A pickup that is only possible during a mission opens after the mission before it. Those
+  starts follow from the mission order.
+- Unknown in Chapter 1: Check In with Kenton (after the first dive sites, which are three for
+  PowerPyx and Magic Game World and two for NoobFeed), the yard sale, A missing wife, and the
+  weapons Gun Nut SMS-01, Marabunta Grande Hobo and Hunter's Laird 350, which depend on
+  random events.
+- Strangers & Freaks from Chapter 2 on, and those without a chapter, are marked unknown
+  because their starts have not been looked up yet.
+
 ## Known disagreements (also recorded in the data)
 
 - Total count: 91 main vs. 93/94 (optional story) vs. 101/109/122 (story tasks).
@@ -254,7 +315,13 @@ Read on December 31, 2026:
 - Del Rio garage deadline: before The Cartel Heist vs. before Ocean Beach.
 - Chapter 4 gate: Sunset vs. Power Play.
 - Chapter 5 gate: Protective Custody vs. Unfinished Business.
-- This Is a Free Call From… filed under Chapter 3 or Chapter 4.
+- This Is a Free Call From…: PowerPyx puts it after South Leonida Real Estate, and says possibly.
+  MetaForge got it late in Chapter 3. Video Games Chronicle and Magic Game World say after
+  Lawyer Up in Chapter 4.
+- Clock In: AllThings.How shows it the morning after Building a Life. MetaForge got it after Day
+  Release. AltWire agrees with AllThings.How but cites it, so the two count as one source.
+- Ring the Bell! after Swamped: every guide says it is gone. Players in the GTABase comments
+  got the text again before Tourist Trap. The deadline here stays Swamped.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
 - Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
 

@@ -18,7 +18,8 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
 - `data/items.json` — side content, the 100% list (`requirement`) and trophies.
   Each item: `id`, `category`, `name`, `chapter` (null when no guide says),
   `region`, `missable`, `deadline` (id of the mission that closes it),
-  `deadlineWhen` (before|during), `countsToward100`, `sources` (keys of the
+  `deadlineWhen` (before|during), `opensAfter` (id of the mission or item that opens it, or
+  `"unknown"`; every `optional` and `stranger` entry needs one), `countsToward100`, `sources` (keys of the
   `sources` map), `confidence`. Items with a count have `target`, `of` (how many
   exist) and sometimes `unit: "$"`. `from` says which other entries feed the
   count. `claims` lists what each guide says when they differ. Unique weapons are
@@ -86,6 +87,8 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
    If you know where the user is, also call `list_items` with `category: "card"`,
    `status: "todo"` and the `region`, and name the cards near the next step.
    `region` takes part of a name: "Key Lento", "Keys", "Grassrivers", "Vice City".
+   Do not send the user to an item with `available: false`. Say what `opensAfter` names.
+   With `opensAfter: "unknown"`, say that its start is unknown.
 4. "Best way" questions: answer from `best_way` + `warnings.json` +
    `docs/best-way-to-play.md`, spoiler-light, and flag unsourced/uncertain tips.
 
@@ -146,6 +149,7 @@ Users may hand you a photo of their save/progress screen or map.
   reference them — never rename an id).
 - Cite new facts in `SOURCES.md` with URL + access date. Record guide
   disagreements in `disagreements`/`notes` instead of silently picking one.
+- Put a start that is not a mission or an item (a text, a call, a time of day) in `notes`.
 - A new item needs two independent sources to be `confirmed`. With one source it is
   `unverified`. When sources give different numbers it is `disputed`: list each
   one in `claims` and use the higher number as `target`.
