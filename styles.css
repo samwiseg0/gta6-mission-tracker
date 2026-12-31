@@ -68,6 +68,12 @@ ul.missions>li:last-child{border-bottom:0}
 .more{font-size:.92rem;color:var(--muted)}
 .more>summary{font-weight:400;font-size:.85rem;min-height:44px}
 .more[open]{flex-basis:100%;padding-bottom:8px}
+.tick.count{cursor:default;flex-wrap:wrap;gap:4px 10px;padding-top:6px}
+.tick.count .name{flex:1 1 100%}
+.tick.count input{width:6.5em;flex:none}
+.tick.count button{flex:none;min-width:52px}
+ul.missions .progress{flex-basis:100%;height:5px;margin:0 0 8px}
+.tag.shut{border-color:var(--danger);color:var(--danger)}
 .ask{flex-basis:100%;margin:0 0 8px 36px}
 .tag{display:inline-block;font-size:.75rem;border:1px solid var(--warn);color:var(--warn);border-radius:99px;padding:0 7px}
 .tag.opt{border-color:var(--border);color:var(--muted)}
@@ -79,6 +85,8 @@ ul.missions>li:last-child{border-bottom:0}
 #toast span{flex:1}
 #toast button{background:none;border:0;color:#a80f45;font-weight:600;white-space:nowrap}
 dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:14px}
+dialog.full{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:14px max(14px,calc(50vw - 396px))}
+dialog.full .wide{position:sticky;bottom:0;box-shadow:0 0 0 14px var(--card)}
 dialog h2:focus{outline:0}
 dialog::backdrop{background:#000a}
 
