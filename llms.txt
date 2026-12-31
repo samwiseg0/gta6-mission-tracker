@@ -1,11 +1,11 @@
 # GTA 6 Mission Tracker
 
 > Spoiler-light Grand Theft Auto VI tracker: missions, side content, the 100% list
-> and trophies done / still to do, per-chapter progress, best-way tips, and warnings before chapter advancement
+> and trophies done / still to do, the best ending, per-chapter progress, best-way tips, and warnings before chapter advancement
 > (points of no return, missables, money/save checklists). Web page,
 > REST API and dependency-free MCP server on one shared save.
 > Everyone starts at 0%. Mission names and mechanical warnings only — no plot,
-> no endings. Unofficial fan project, not affiliated with Rockstar/Take-Two.
+> ending details only on request. Unofficial fan project, not affiliated with Rockstar/Take-Two.
 
 ## Key files
 
@@ -18,17 +18,24 @@
 - [data/warnings.json](data/warnings.json): 6 chapter gates with trigger,
   lost/kept, pre-flight checklist, missables with deadlines, disagreements.
 - [data/items.json](data/items.json): side missions, Strangers & Freaks, random
-  events, pickups, collectibles, stunts, 35 lines for 100% and 55 trophies, each
-  with deadline, target, sources and confidence.
+  events, pickups, collectibles, stunts, 130 unique weapons, treasure sets, 35 lines
+  for 100% and 55 trophies, each with deadline, target, sources and confidence.
+- [data/vehicles.json](data/vehicles.json), [data/animals.json](data/animals.json):
+  277 base models, 281 Standouts and 255 animals.
+- [data/ending.json](data/ending.json): what the best ending needs. `finale` spoils it.
 - [docs/best-way-to-play.md](docs/best-way-to-play.md): save-slot discipline,
   money routine, pacing, progress-photo routine, example AI prompts.
 - [docs/progress-format.md](docs/progress-format.md): the save (done[],
-  counts, checklist, history, markers, vehicles, animals, settings).
+  counts, checklist, history, markers, vehicles, animals, status, choices,
+  undetected, settings).
 - [mcp/server.mjs](mcp/server.mjs): MCP server (Node, stdio, zero deps).
-  Tools: list_missions, list_items, get_warnings, next_up, mark_done, mark_undone,
-  get_progress_history, list_markers, add_marker, log_vehicle, log_animal.
+  Tools: list_missions, list_items, get_warnings, next_up, whats_missable, mark_done,
+  mark_undone, set_status, log_choice, get_progress_history, list_markers, add_marker,
+  log_vehicle, log_animal.
+- [scripts/capture.mjs](scripts/capture.mjs): one frame or a clip of the user's own
+  Twitch stream (needs yt-dlp and ffmpeg).
 - [server.mjs](server.mjs): web page, REST API and live updates on the same save.
 - [openapi.json](openapi.json): the REST API.
-- [index.html](index.html): the page (Next Up / Missions / Log / Warnings / More).
+- [index.html](index.html): the page (Next Up / Missions / Log / Ending / Warnings / More).
 - [SOURCES.md](SOURCES.md): guide sources, count basis, known disagreements.
 - [README.md](README.md): human quick start, AI-client and MCP setup.

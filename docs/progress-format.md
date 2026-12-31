@@ -35,6 +35,13 @@ change through the API.
     { "id": "a-example", "name": "Example Heron", "group": "Birds", "studied": true,
       "region": "Keys", "habitat": "Shore", "timeOfDay": "Morning", "dateLogged": "2026-12-20" }
   ],
+  "status": { "relationship": 3, "jason": "Professional", "lucia": "Hardened",
+    "cash": 1200, "checking": 800, "familySavings": 1500, "updated": "2026-12-20" },
+  "choices": [
+    { "id": "c-example", "missionId": "hey-arnold", "choice": "What the player chose",
+      "effect": "What it changed", "date": "2026-12-20" }
+  ],
+  "undetected": { "gone-fishing": true },
   "settings": { "showLaterChapters": false }
 }
 ```
@@ -59,11 +66,20 @@ change through the API.
   vehicle because the player drove it. A vehicle counts toward 100% when it is a
   base model and was scanned or driven.
 - `animals`: animals the player studied. Only `id` and `name` are always there.
+- An entry in either log keeps only what the player gave. Class, set, group and habitat
+  come from `data/vehicles.json` or `data/animals.json` when the name matches a row,
+  so an update of that data never changes an entry.
+- `status`: what decides the ending. `relationship` is 1 to 4. `jason` and `lucia` are
+  Professional, Hardened, Violent, Psycho or Irredeemable. Money is in whole dollars.
+  `familySavings` is also the count of the item "$5,000 in Family Savings". Every
+  field is missing until someone sets it.
+- `choices`: story choices. Only `id` and `choice` are always there.
+- `undetected`: mission `id`s with true for a run nobody noticed, or false.
 - `settings.showLaterChapters`: shows names from chapters the player has
   not reached.
 
-Format 1 had no `counts`, `vehicles`, `animals` or `settings`. The tracker reads it and
-writes format 2 at the next change. Fields it does not know stay in the file.
+Format 1 had no `counts`, `vehicles`, `animals`, `status`, `choices`, `undetected` or
+`settings`. The tracker reads it and writes format 2 at the next change. Fields it does not know stay in the file.
 An export is the same object with `exportedAt` added.
 
 ## markers.json
