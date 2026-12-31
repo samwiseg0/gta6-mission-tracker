@@ -97,6 +97,7 @@ function missionRow(m, where) {
   </li>`;
 }
 const closesText = i => `${i.closed ? "Closed at" : i.deadlineWhen === "during" ? "Only during" : "Closes at"} ${esc(i.deadlineMission.name)}`;
+const startText = i => i.opensAfter === "unknown" ? "Start unknown" : i.opensAfter && `Opens after ${esc(i.opensAfter.name)}`;
 const setOf = c => S.items.find(i => i.id === c.set);
 const cardDone = c => S.cards.includes(c.id) || setOf(c).done;
 /** One collectible card. Ticking it in a set with cards without a name first asks whether it is one of those. */
@@ -113,6 +114,7 @@ function itemRow(i, where) {
   const id = `${where}-${i.id}`, show = n => i.unit === "$" ? money(n) : n.toLocaleString("en-US");
   const noTag = i.done || ("csg".includes(where) && i.deadlineWhen === "before"); // the heading above already names the mission
   const name = `${esc(i.name)} ${noTag ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
+    ${i.done || i.closed || i.available || !startText(i) || ["requirement", "trophy"].includes(i.category) ? "" : `<span class="tag opt">${startText(i)}</span>`}
     ${i.confidence === "confirmed" ? "" : `<span class="tag opt">${i.confidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}
     ${i.mapLabel ? `<br><span class="hint">On the map: ${esc(i.mapLabel)}</span>` : ""}`;
   const field = `<input id="${id}" type="number" inputmode="numeric" min="0" value="${i.count}" data-count="${esc(i.id)}" aria-label="How many: ${esc(i.name)}">`;
@@ -122,7 +124,7 @@ function itemRow(i, where) {
   const row = i.target ? `<div class="tick count"><span class="name">${name}</span>${typedIn ? field : show(i.count)} <span class="hint">of ${show(i.target)}</span> ${typedIn && i.unit !== "$" ? more : ""}</div>`
     : `<label class="tick"><input type="checkbox" id="${id}" data-mission="${esc(i.id)}" ${i.done ? "checked" : ""} ${i.automatic ? "disabled" : ""}><span class="name">${name}</span></label>`;
   const facts = [i.region && `Where: ${esc(i.region)}`, i.strand && `Story of ${esc(i.strand)}`, i.character && `Play as ${esc(i.character)}`,
-    i.opensAfter && `Opens after ${esc(i.opensAfter.name)}`, i.of > i.target && `The game has ${show(i.of)}. You need ${show(i.target)}.`,
+    startText(i), i.of > i.target && `The game has ${show(i.of)}. You need ${show(i.target)}.`,
     i.fromLog > 0 && i.typed > 0 && !cards.length && `${show(i.fromLog)} from your other entries and ${show(i.typed)} typed in`, i.automatic && "Ticked because what it depends on is done",
     i.claims && `Guides differ: ${i.claims.map(c => `${esc(c.source)} says ${esc(c.says)}`).join(", ")}`].filter(Boolean);
   return `<li class="${i.done ? "done" : ""}">${row}

@@ -464,7 +464,7 @@
       "missable": false,
       "best_way": [
         "Building a Life (story task) and Day Release both follow in some order; both must be done before Swamped.",
-        "Before Swamped: finish Ring the Bell! (Cal, Rusty Anchor) and sell any loot to Donnie while he still fences.",
+        "Before Swamped: sell any loot to Donnie while he still fences. Ring the Bell! (Cal, Rusty Anchor) also closes at Swamped, and opens after Day Release.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
       "mapLabel": "Join Donnie On A Job",
@@ -495,7 +495,7 @@
       "notes": "Short story task, not counted in the 91 main missions. Guides disagree on whether it comes before or after Day Release; both are required before Swamped. Save files may be named after it.",
       "best_way": [
         "Short, quiet task at Jason's house; no fail state reported and no cash reward. Winning the assembly race does not matter.",
-        "Next: Day Release (order varies by guide). Before Swamped, finish Ring the Bell! and sell loot to Donnie.",
+        "Next: Day Release (order varies by guide). Before Swamped, sell loot to Donnie. Ring the Bell! also closes at Swamped, and opens after Day Release.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ]
     },

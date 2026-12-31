@@ -41,7 +41,10 @@ every(i => i.sources.length && i.sources.every(s => side.sources[s]?.url && side
 every(i => ["confirmed", "unverified", "disputed"].includes(i.confidence), "every item has a known confidence");
 every(i => i.confidence !== "confirmed" || i.sources.length >= 2, "confirmed items have two or more sources");
 every(i => i.confidence !== "disputed" || i.claims?.length >= 2 || i.strandCounts === "disputed", "disputed items show what each source says");
-every(i => (!i.deadline || missionIds.has(i.deadline)) && (!i.opensAfter || missionIds.has(i.opensAfter)), "item deadlines and openings point at missions");
+every(i => (!i.deadline || missionIds.has(i.deadline)) && [undefined, "unknown"].concat([...missionIds, ...itemIds]).includes(i.opensAfter), "item deadlines point at missions, and openings at a mission, an item or unknown");
+every(i => !["optional", "stranger"].includes(i.category) || i.opensAfter, "every side mission says what opens it, or that its start is unknown");
+const orderOf = id => ms.find(m => m.id === id)?.order ?? (itemIds.has(id) ? orderOf(items.find(i => i.id === id).opensAfter) : 0);
+every(i => !i.deadline || orderOf(i.opensAfter) < orderOf(i.deadline), "nothing closes before it opens");
 every(i => !i.missable || i.deadline || /deadline|miss|stop showing/.test(i.notes), "every missable item says which mission closes it, or that no guide knows");
 every(i => typeof i.from !== "object" || (i.from.status ? i.from.status === "familySavings" : Object.values(i.from).flat().every(known)), "counted-from links exist");
 const requirements = items.filter(i => i.category === "requirement");

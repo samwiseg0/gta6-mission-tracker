@@ -414,6 +414,30 @@ test("whats_missable says what closes, how soon and with which mission", async (
   assert.equal((await tool("whats_missable", { last_completed: "don gone" })).data.next.name, "Recalibration");
 });
 
+test("a side mission is not available before it opens, and an unknown start says so", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
+  const bell = async () => { const { closesNext, closesSoon } = (await tool("whats_missable")).data; return [...closesNext, ...closesSoon].find(i => i.id === "ring-the-bell"); };
+  await call("PUT", "/api/items/down-to-earth/done", { upToHere: true });
+  const early = await bell();
+  assert.deepEqual([early.available, early.opensAfter.name, early.closedBy.name, (await get("ring-the-bell")).available], [false, "Day Release", "Swamped", false]);
+  assert.equal((await tool("next_up")).data.closesSoon.find(i => i.id === "ring-the-bell").available, false);
+  assert.ok(!(await tool("next_up", { category: "optional", limit: 25 })).data.alsoOpen.some(i => i.id === "ring-the-bell"));
+  await call("PUT", "/api/items/day-release/done", { upToHere: true });
+  const open = await bell();
+  assert.deepEqual([open.available, open.missionsAway, (await get("ring-the-bell")).available], [true, 0, true]);
+  await call("PUT", "/api/items/swamped/done", {});
+  assert.deepEqual([(await get("ring-the-bell")).closed, await bell()], [true, undefined]);
+  // One errand can open the next one.
+  assert.deepEqual([(await get("steal-the-scooter")).available, (await get("steal-the-scooter")).opensAfter.name], [false, "Get Shirley's Rum"]);
+  await call("PUT", "/api/items/get-shirleys-rum/done", {});
+  assert.equal((await get("steal-the-scooter")).available, true);
+  const kenton = await get("check-in-with-kenton");
+  assert.deepEqual([kenton.available, kenton.opensAfter], [null, "unknown"]);
+  assert.ok((await tool("whats_missable")).data.noKnownDeadline.every(i => i.available !== null || i.opensAfter === "unknown"), "an entry without a chapter says it too");
+  const { alsoOpen } = (await tool("next_up", { limit: 25 })).data;
+  assert.ok(alsoOpen.length && alsoOpen.every(i => i.available === true));
+});
+
 test("a mission has stealth notes and remembers whether it was done unseen", async () => {
   const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
   const { data } = await tool("mark_done", { mission: "Clean Up After Donnie", undetected: true });
