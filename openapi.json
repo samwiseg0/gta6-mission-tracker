@@ -72,6 +72,8 @@
         "stranger",
         "random-event",
         "one-time",
+        "weapon",
+        "treasure",
         "collectible",
         "stunt",
         "requirement",
@@ -418,6 +420,419 @@
     }
    }
   },
+  "/api/items/{id}/undetected": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Item id, name or map label.",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "name": "spoilers",
+     "in": "query",
+     "description": "1 shows names from chapters the player has not reached.",
+     "schema": {
+      "type": "string",
+      "enum": [
+       "0",
+       "1"
+      ]
+     }
+    }
+   ],
+   "put": {
+    "summary": "Record whether you finished a mission without being seen",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "undetected": {
+          "type": [
+           "boolean",
+           "null"
+          ],
+          "description": "null takes the answer back."
+         }
+        },
+        "required": [
+         "undetected"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The mission"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/status": {
+   "get": {
+    "summary": "Get the best-ending dashboard",
+    "parameters": [
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 also returns the finale choices. These spoil the ending.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Relationship, criminal profiles, money goals and story choices, with on track or at risk. The thresholds come from fan guides.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Status"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "summary": "Change the given parts of the status. null clears a field.",
+    "parameters": [
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 also returns the finale choices. These spoil the ending.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StatusFields"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The dashboard",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Status"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/choices": {
+   "get": {
+    "summary": "List the story choices",
+    "parameters": [
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The choices",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "choices": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Choice"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Record a story choice. Only choice is required.",
+    "parameters": [
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "allOf": [
+         {
+          "$ref": "#/components/schemas/ChoiceFields"
+         },
+         {
+          "required": [
+           "choice"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The same choice was already there and has the new details"
+     },
+     "201": {
+      "description": "The choice is new"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/choices/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Id of the choice.",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "patch": {
+    "summary": "Change a story choice. null clears a field.",
+    "parameters": [
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChoiceFields"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The changed choice"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete a story choice",
+    "responses": {
+     "200": {
+      "description": "The choice is gone"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/missable": {
+   "get": {
+    "summary": "Get what closes from here, and which mission closes it",
+    "parameters": [
+     {
+      "name": "lastCompleted",
+      "in": "query",
+      "description": "Answer as if this were the last finished mission, instead of using the save.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "What closes with the next mission, what closes later, what has no known deadline, and the nearest checklist"
+     }
+    }
+   }
+  },
+  "/api/catalog": {
+   "get": {
+    "summary": "Get the lists of all known vehicles and animals",
+    "responses": {
+     "200": {
+      "description": "The lists"
+     }
+    }
+   }
+  },
   "/api/summary": {
    "get": {
     "summary": "Get the progress summary",
@@ -461,6 +876,8 @@
         "stranger",
         "random-event",
         "one-time",
+        "weapon",
+        "treasure",
         "collectible",
         "stunt",
         "requirement",
@@ -845,7 +1262,7 @@
      {
       "name": "logged",
       "in": "query",
-      "description": "true or false.",
+      "description": "true or false. false also lists every known vehicle that is not in the log, with listId instead of id.",
       "schema": {
        "type": "string",
        "enum": [
@@ -1071,7 +1488,7 @@
      {
       "name": "logged",
       "in": "query",
-      "description": "true or false.",
+      "description": "true or false. false also lists every known animal that is not in the log, with listId instead of id.",
       "schema": {
        "type": "string",
        "enum": [
@@ -1498,6 +1915,8 @@
        "stranger",
        "random-event",
        "one-time",
+       "weapon",
+       "treasure",
        "collectible",
        "stunt",
        "requirement",
@@ -1572,6 +1991,27 @@
       "type": "integer",
       "description": "The part of the count that was typed in."
      },
+     "stealthPossible": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no",
+       "partly",
+       "unknown"
+      ]
+     },
+     "forcedCombat": {
+      "type": "string"
+     },
+     "stealthTip": {
+      "type": "string"
+     },
+     "iWasUndetected": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
      "claims": {
       "type": "array",
       "description": "What each guide says, when guides differ.",
@@ -1632,6 +2072,201 @@
      "done"
     ]
    },
+   "StatusFields": {
+    "type": "object",
+    "properties": {
+     "relationship": {
+      "type": [
+       "integer",
+       "string",
+       "null"
+      ],
+      "description": "1 to 4, or the name of the level."
+     },
+     "jason": {
+      "enum": [
+       "Professional",
+       "Hardened",
+       "Violent",
+       "Psycho",
+       "Irredeemable",
+       null
+      ]
+     },
+     "lucia": {
+      "enum": [
+       "Professional",
+       "Hardened",
+       "Violent",
+       "Psycho",
+       "Irredeemable",
+       null
+      ]
+     },
+     "cash": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "checking": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "familySavings": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "additionalProperties": false
+   },
+   "Status": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "on track",
+       "one step below",
+       "at risk",
+       "to do",
+       "not set"
+      ]
+     },
+     "risks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "basis": {
+      "type": "string"
+     },
+     "relationship": {
+      "type": "object",
+      "properties": {
+       "level": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "target": {
+        "type": "integer"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "on track",
+         "one step below",
+         "at risk",
+         "to do",
+         "not set"
+        ]
+       }
+      }
+     },
+     "profiles": {
+      "type": "object",
+      "description": "jason and lucia, each with level, target, status and an alarm from Psycho on."
+     },
+     "money": {
+      "type": "object",
+      "properties": {
+       "cash": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "checking": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "familySavings": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "goals": {
+        "type": "array"
+       }
+      }
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Choice"
+      }
+     },
+     "stillMissing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "finale": {
+      "type": "object",
+      "description": "Only with spoilers=1."
+     }
+    }
+   },
+   "ChoiceFields": {
+    "type": "object",
+    "properties": {
+     "mission": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Id, name or map label."
+     },
+     "choice": {
+      "type": "string"
+     },
+     "effect": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   },
+   "Choice": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/ChoiceFields"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "missionId": {
+        "type": "string"
+       },
+       "stillMissing": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   },
    "Marker": {
     "type": "object",
     "properties": {
@@ -1677,6 +2312,9 @@
      "counted": {
       "type": "integer",
       "description": "Entries that count toward 100%."
+     },
+     "remaining": {
+      "type": "integer"
      },
      "target": {
       "type": "integer"
@@ -1742,6 +2380,24 @@
       "properties": {
        "id": {
         "type": "string"
+       },
+       "listId": {
+        "type": "string",
+        "description": "Id in GET /api/catalog. What the list knows, such as the class, fills in what the entry leaves out."
+       },
+       "listName": {
+        "type": "string"
+       },
+       "couldBe": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "The known names, when a short name fits several."
+       },
+       "confidence": {
+        "type": "string",
+        "description": "unverified when no list has the name."
        },
        "logged": {
         "type": "boolean"
@@ -1814,6 +2470,24 @@
       "properties": {
        "id": {
         "type": "string"
+       },
+       "listId": {
+        "type": "string",
+        "description": "Id in GET /api/catalog. What the list knows, such as the class, fills in what the entry leaves out."
+       },
+       "listName": {
+        "type": "string"
+       },
+       "couldBe": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "The known names, when a short name fits several."
+       },
+       "confidence": {
+        "type": "string",
+        "description": "unverified when no list has the name."
        },
        "logged": {
         "type": "boolean"

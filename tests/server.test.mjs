@@ -319,6 +319,121 @@ test("a checklist line and the items it stands for stay in step", async () => {
   assert.equal((await call("GET", "/api/items/steal-the-scooter")).body.done, true);
 });
 
+test("the lists fill in a vehicle's class and type, and the player's own words win", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), log = body => call("POST", "/api/vehicles", body);
+  const { data } = await tool("log_vehicle", { name: "coquette" });
+  assert.deepEqual([data.vehicle.class, data.vehicle.isBaseModel, data.vehicle.listName, data.progress.counted, data.progress.remaining], ["Sports Cars", true, "Invetero Coquette", 1, 199]);
+  const again = await log({ name: "Invetero Coquette", whereFound: "Marina" });
+  assert.deepEqual([again.status, again.body.created, again.body.progress.counted], [200, false, 1], "the short and the full name are one vehicle");
+  assert.equal((await log({ name: "'64 Coquette" })).body.vehicle.class, "Muscle Cars");
+  const buffalo = (await log({ name: "Buffalo" })).body;
+  assert.deepEqual([buffalo.vehicle.couldBe.length, buffalo.vehicle.countsToward100, buffalo.progress.counted], [2, true, 3]);
+  assert.equal((await log({ name: "Coquette", isBaseModel: false })).body.created, true, "a Standout with a base model's name is a new entry");
+  const standout = (await log({ name: "Cultist Nightblade" })).body;
+  assert.deepEqual([standout.vehicle.set, standout.vehicle.countsToward100, standout.progress.counted, standout.progress.standouts], ["Chopper", false, 3, 2]);
+  const own = (await log({ name: "Moon Buggy" })).body;
+  assert.deepEqual([own.vehicle.confidence, own.progress.counted, own.progress.notSure], ["unverified", 3, 1]);
+  const mine = (await log({ name: "Taxi", class: "Sedans" })).body;
+  assert.equal(mine.vehicle.class, "Sedans", "the list does not replace what the player wrote");
+  const saved = JSON.parse(readFileSync(paths.progressPath, "utf8")).vehicles.find(e => e.name === "coquette");
+  assert.deepEqual(Object.keys(saved).sort(), ["dateLogged", "id", "name", "scanned", "whereFound"], "facts from the lists stay out of the save");
+  const left = (await call("GET", "/api/vehicles?logged=false&class=Sports%20Cars")).body;
+  assert.equal(left.count, 12);
+  const heron = (await tool("log_animal", { name: "Bald Eagle" })).data.animal, dragon = (await tool("log_animal", { name: "Sea Dragon" })).data;
+  assert.deepEqual([heron.group, dragon.animal.confidence, dragon.progress.counted], ["Birds", "unverified", 2]);
+});
+
+test("the ending dashboard says on track or at risk, and warns at Psycho", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), set = async args => (await tool("set_status", args)).data;
+  const empty = (await call("GET", "/api/status")).body;
+  assert.deepEqual([empty.status, empty.stillMissing.length], ["not set", 6]);
+  assert.match(empty.basis, /fan guides, not from Rockstar/);
+  const some = await set({ relationship: "crazy in love", jason: "professional" });
+  assert.deepEqual([some.relationship.level, some.relationship.status, some.profiles.jason.status, some.status], [3, "one step below", "on track", "not set"]);
+  assert.deepEqual(some.stillMissing, ["lucia", "cash", "checking", "familySavings"]);
+  assert.equal((await set({ lucia: "Hardened", familySavings: 0 })).status, "on track");
+  const psycho = await set({ jason: "Psycho" });
+  assert.equal(psycho.status, "at risk");
+  assert.match(psycho.profiles.jason.alarm, /one step from Irredeemable/);
+  assert.equal(psycho.profiles.lucia.alarm, undefined);
+  await set({ jason: "Professional" });
+  for (const bad of [{ relationship: 5 }, { jason: "Nice" }, { cash: -1 }, { cash: "12" }, { mood: 1 }]) assert.equal((await call("PATCH", "/api/status", bad)).status, 400);
+  // Family Savings and its line on the Chapter 1 checklist are one number.
+  await call("PUT", "/api/items/recalibration/done", { upToHere: true });
+  const short = await set({ familySavings: 3200 });
+  assert.deepEqual([short.status, short.risks], ["at risk", ["Family Savings, $1,800 short"]]);
+  assert.equal((await call("GET", "/api/items/family-savings-chapter-1")).body.count, 3200);
+  await call("PUT", "/api/items/family-savings-chapter-1/count", { add: 1800 });
+  const full = (await call("GET", "/api/status")).body;
+  assert.deepEqual([full.status, full.money.familySavings, full.money.goals[0].status], ["on track", 5000, "on track"]);
+  assert.equal((await call("GET", "/api/state")).body.checklist["ch1-tourist-trap:savings"], true);
+  await set({ familySavings: 90000 });
+  assert.equal((await call("DELETE", "/api/items/family-savings-chapter-1/done")).status, 400, "clearing the Chapter 1 line does not wipe later savings");
+  await call("POST", "/api/history", { percent: 20, cash: 150, checking: 4200, date: "2026-12-30" });
+  assert.deepEqual([(await set({})).money.cash, (await set({})).money.checking], [150, 4200]);
+  assert.equal((await set({ cash: null })).money.cash, null);
+});
+
+test("the finale stays hidden until ending spoilers are asked for", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  await call("PUT", "/api/settings", { showLaterChapters: true });
+  const finale = /Take Deal|Swim for It|No Surrender/i, texts = [];
+  for (const path of ["/api/status", "/api/state", "/api/next", "/api/missable", "/api/items", "/api/warnings"]) texts.push(JSON.stringify((await call("GET", path)).body));
+  for (const [name, args] of [["set_status", {}], ["whats_missable", { spoilers: true }], ["next_up", { spoilers: true }], ["get_warnings", { spoilers: true }], ["list_missions", { spoilers: true }]]) texts.push(JSON.stringify((await tool(name, args)).data));
+  assert.ok(texts.every(t => !finale.test(t)));
+  assert.match(JSON.stringify((await call("GET", "/api/status?spoilers=1")).body.finale), finale);
+  assert.match(JSON.stringify((await tool("set_status", { spoilers: true })).data.finale), finale);
+});
+
+test("story choices take partial data and can be corrected", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const first = (await tool("log_choice", { choice: "Spared Arnold" })).data;
+  assert.deepEqual([first.created, first.choice.stillMissing], [true, ["mission", "effect"]]);
+  const fixed = (await call("PATCH", `/api/choices/${first.choice.id}`, { mission: "hey arnold", effect: "Jason stayed Professional" })).body.choice;
+  assert.deepEqual([fixed.mission, fixed.missionId, fixed.stillMissing], ["Hey Arnold!", "hey-arnold", []]);
+  assert.equal((await tool("log_choice", { mission: "Hey Arnold!", choice: "spared arnold" })).data.created, false);
+  assert.equal((await tool("log_choice", { mission: "Hey Arnold!" })).isError, true);
+  assert.equal((await call("GET", "/api/status")).body.choices.length, 1);
+  assert.equal((await call("DELETE", `/api/choices/${first.choice.id}`)).status, 200);
+  assert.equal((await call("GET", "/api/choices")).body.choices.length, 0);
+});
+
+test("whats_missable says what closes, how soon and with which mission", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  await call("PUT", "/api/items/day-release/done", { upToHere: true });
+  const { data } = await tool("whats_missable");
+  assert.equal(data.next.name, "Swamped");
+  assert.ok(data.closesNext.some(i => i.name === "Ring the Bell!" && i.closedBy.name === "Swamped" && i.when === "before" && i.missionsAway === 0));
+  const gun = data.closesSoon.find(i => i.id === "donnies-hl-38");
+  assert.deepEqual([gun.closedBy.name, gun.when, gun.missionsAway], ["Don Gone", "during", 1]);
+  assert.ok(data.noKnownDeadline.some(i => i.name === "Marabunta Grande Hobo"));
+  assert.ok(data.nearestGate.checklistLeft.length > 0);
+  await tool("mark_done", { item: "donnies-hl-38" });
+  const after = (await call("GET", "/api/missable")).body;
+  assert.deepEqual([after.closesSoon.some(i => i.id === "donnies-hl-38"), after.stillMissing], [false, data.stillMissing - 1]);
+  assert.equal((await tool("whats_missable", { last_completed: "don gone" })).data.next.name, "Recalibration");
+});
+
+test("a mission has stealth notes and remembers whether it was done unseen", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
+  const { data } = await tool("mark_done", { mission: "Clean Up After Donnie", undetected: true });
+  assert.deepEqual([data.item.iWasUndetected, data.item.stealthPossible, data.item.done], [true, "partly", true]);
+  assert.equal((await get("prologue")).stealthPossible, "unknown");
+  assert.equal((await call("PUT", "/api/items/gone-fishing/undetected", { undetected: false })).body.item.iWasUndetected, false);
+  assert.deepEqual([(await get("gone-fishing")).iWasUndetected, (await get("gone-fishing")).done], [false, false]);
+  await call("PUT", "/api/items/gone-fishing/undetected", { undetected: null });
+  assert.equal((await get("gone-fishing")).iWasUndetected, null);
+  assert.equal((await call("PUT", "/api/items/gone-fishing/undetected", { undetected: "yes" })).status, 400);
+});
+
+test("Kenton's sets fill the 100% line, and the Island Dreams wreck does not", async () => {
+  const { call } = await serve(), put = (id, count) => call("PUT", `/api/items/${id}/count`, { count }), line = async () => (await call("GET", "/api/items/req-kentons-treasure-sets")).body.count;
+  await put("island-dreams-doubloons", 10); await put("kenton-nuestra-senora-de-la-noche", 6);
+  assert.equal(await line(), 0);
+  await put("kenton-nuestra-senora-de-la-noche", 7);
+  assert.equal(await line(), 1);
+});
+
 test("openapi.json lists every API path the server answers", async () => {
   const { call } = await serve(), spec = (await call("GET", "/openapi.json")).body;
   const source = readFileSync(join(root, "server.mjs"), "utf8");

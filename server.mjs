@@ -45,6 +45,15 @@ function routes(tracker) {
       if ((body.count === undefined) === (body.add === undefined)) throw new InputError("Send either count or add.");
       return tracker.setDone(p.id, true, { count: body.count, add: body.add, ...spoil(q) });
     }],
+    ["PUT", "/api/items/:id/undetected", ({ p, q, body }) => tracker.setUndetected(p.id, body.undetected, spoil(q))],
+    ["GET", "/api/status", ({ q }) => tracker.setStatus({}, spoil(q))],
+    ["PATCH", "/api/status", ({ q, body }) => tracker.setStatus(body, spoil(q))],
+    ["GET", "/api/choices", ({ q }) => ({ choices: tracker.setStatus({}, spoil(q)).choices })],
+    ["POST", "/api/choices", ({ q, body: { id, ...body } }) => tracker.logChoice(body, spoil(q))],
+    ["PATCH", "/api/choices/:id", ({ p, q, body }) => tracker.logChoice({ ...body, id: p.id }, spoil(q))],
+    ["DELETE", "/api/choices/:id", ({ p }) => tracker.deleteChoice(p.id)],
+    ["GET", "/api/missable", ({ q }) => tracker.whatsMissable({ last_completed: q.lastCompleted, ...spoil(q) })],
+    ["GET", "/api/catalog", () => tracker.catalog()],
     ["GET", "/api/summary", () => tracker.summary()],
     ["GET", "/api/next", ({ q }) => tracker.nextUp({ limit: q.limit, last_completed: q.lastCompleted, category: q.category, ...spoil(q) })],
     ["GET", "/api/warnings", ({ q }) => tracker.warnings({ ...q, ...spoil(q) })],

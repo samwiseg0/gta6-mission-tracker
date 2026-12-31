@@ -16,15 +16,20 @@
  *                  progress-photo history and map markers
  *   log_vehicle / log_animal
  *                  vehicles scanned with WAiNK and animals studied
+ *   set_status     relationship, criminal profiles and money, with the
+ *                  best-ending dashboard as the answer
+ *   log_choice     a story choice and its effect
+ *   whats_missable what closes from here, and which mission closes it
  *
  * The save is the same file the web server uses: $GTA6_PROGRESS, else
  * --progress <path>, else ./progress.json in the repo root.
  * Format: docs/progress-format.md.
- * Spoiler policy: mission names and mechanical warnings only. No endings.
+ * Spoiler policy: mission names and mechanical warnings only. The finale
+ * choices only come back from set_status with spoilers: true.
  * Names from chapters the player has not reached need spoilers: true.
  */
 import { savePaths } from "../lib/store.mjs";
-import { ANIMAL_GROUPS, CATEGORIES, MARKER_TYPES, openTracker, VEHICLE_CLASSES } from "../lib/tracker.mjs";
+import { ANIMAL_GROUPS, CATEGORIES, LEVELS, MARKER_TYPES, openTracker, VEHICLE_CLASSES } from "../lib/tracker.mjs";
 import readline from "node:readline";
 
 const tracker = openTracker(savePaths());
@@ -62,7 +67,7 @@ const TOOLS = [
       spoilers,
     } } },
   { name: "list_items",
-    description: "List missions, side missions, Strangers & Freaks, random events, one-time pickups, collectibles, stunts, 100% requirements and trophies, with progress, deadline, sources and confidence. Trophies and 100% requirements are separate categories, because their targets differ. Names from later chapters are hidden.",
+    description: "List missions, side missions, Strangers & Freaks, random events, one-time pickups, unique weapons (weapon), Kenton's dive sites (treasure), collectibles, stunts, 100% requirements and trophies, with progress, deadline, sources and confidence. Trophies and 100% requirements are separate categories, because their targets differ. Names from later chapters are hidden.",
     inputSchema: { type: "object", properties: {
       search: { type: "string", description: "Words from the name or the map label" },
       category: { type: "string", enum: CATEGORIES }, chapter: { type: "integer", minimum: 1, maximum: 5 },
@@ -76,7 +81,27 @@ const TOOLS = [
       item: { type: "string", description: "Same as mission" },
       count: { type: "integer", minimum: 0, description: "The total so far, as the game shows it" },
       add: { type: "integer", description: "How many more since the last time" },
+      undetected: { type: "boolean", description: "For a mission: whether the user finished it without being seen. Leave it out if the user did not say." },
       up_to_here: { type: "boolean", default: false }, spoilers } } },
+  { name: "set_status",
+    description: "Record the relationship level, a criminal profile or money, and get the best-ending dashboard: on track or at risk, why, and what is still missing. Send only what the user told you. Without any field it changes nothing and only answers. The thresholds come from fan guides, not from Rockstar: say so. If a profile has an alarm, tell the user first.",
+    inputSchema: { type: "object", properties: {
+      relationship: { type: ["integer", "string"], description: `1 to 4, or a name: ${LEVELS.relationship.join(", ")}` },
+      jason: { type: "string", enum: LEVELS.profile, description: "Jason's criminal profile" },
+      lucia: { type: "string", enum: LEVELS.profile, description: "Lucia's criminal profile" },
+      cash: { type: "integer", minimum: 0, description: "Pocket cash, the green wallet" },
+      checking: { type: "integer", minimum: 0, description: "BuckMe checking, the purple icon" },
+      familySavings: { type: "integer", minimum: 0, description: "BuckMe Family Savings" },
+      spoilers: { ...spoilers, description: "Also return the finale choices. These spoil the ending. Set it only when the user asks for ending spoilers." } } } },
+  { name: "log_choice",
+    description: "Record a story choice. Only choice is required. The same choice for the same mission adds details to the first entry. The answer lists what is still missing.",
+    inputSchema: { type: "object", properties: {
+      mission: { type: "string", description: "Name, map label or id" }, choice: { type: "string", description: "What the user chose, such as: spared Arnold" },
+      effect: { type: "string", description: "Effect on a criminal profile, the relationship or money, if the user saw one" },
+      date: { type: "string", description: "YYYY-MM-DD, default today" }, id: { type: "string", description: "Id of a choice to correct" }, spoilers } } },
+  { name: "whats_missable",
+    description: "Answer 'what can I still miss?'. From where the user is, returns closesNext (closes with the next mission), closesSoon (later, with closedBy and missionsAway), noKnownDeadline, and what is left on the nearest checklist. Lead with closesNext.",
+    inputSchema: { type: "object", properties: { last_completed: { type: "string", description: "Answer from this mission instead of the save" }, spoilers } } },
   { name: "get_progress_history",
     description: "Progress history entries (date, game percent, last mission, checking/cash) from the shared save, oldest first.",
     inputSchema: { type: "object", properties: {} } },
@@ -97,7 +122,7 @@ const TOOLS = [
       mission: { type: "string", description: "Name, map label or id of a mission or item" },
       item: { type: "string", description: "Same as mission" }, spoilers } } },
   { name: "log_vehicle",
-    description: "Log a vehicle the user scanned with the WAiNK app or drove. Only name is required. Logging the same name again adds details. The answer lists what is still missing and the count toward 200 base models. Standout vehicles and vehicles without isBaseModel do not count. Do not guess isBaseModel: leave it out if the user did not say. WAiNK locations are a different requirement and do not belong here.",
+    description: "Log a vehicle the user scanned with the WAiNK app or drove. Only name is required. Logging the same name again adds details. The tracker knows 277 base models and 281 Standouts, so class and type fill in by themselves. couldBe lists the vehicles a short name can mean: ask which one if it matters. confidence unverified means the name is in no list: check the spelling with the user. The answer lists what is still missing and the count toward 200 base models. Standouts do not count. Do not guess isBaseModel: leave it out if the user did not say. WAiNK locations are a different requirement and do not belong here.",
     inputSchema: { type: "object", required: ["name"], properties: {
       name: { type: "string" }, class: { type: "string", enum: VEHICLE_CLASSES },
       isBaseModel: { type: "boolean", description: "true for a base model, false for a Standout vehicle" },
@@ -107,7 +132,7 @@ const TOOLS = [
       whereFound: { type: "string" }, notes: { type: "string" },
       id: { type: "string", description: "Id of an entry to correct, for example to change its name or type" } } } },
   { name: "log_animal",
-    description: "Log an animal the user studied. Only name is required. Logging the same name again adds details. The answer lists what is still missing and the count toward 100 animals.",
+    description: "Log an animal the user studied. Only name is required. Logging the same name again adds details. The tracker knows 255 animals, so the group fills in by itself. An animal in no list is kept and has confidence unverified. The answer lists what is still missing and the count toward 100 animals.",
     inputSchema: { type: "object", required: ["name"], properties: {
       name: { type: "string" }, group: { type: "string", enum: ANIMAL_GROUPS },
       studied: { type: "boolean", default: true }, region: { type: "string" }, habitat: { type: "string" },
@@ -129,7 +154,10 @@ function callTool(name, args = {}) {
     case "mark_done": case "mark_undone":
       return { progressFile: tracker.progressPath,
         ...tracker.setDone(args.mission ?? args.item, name === "mark_done", { upToHere: args.up_to_here === true, spoilers: args.spoilers,
-          ...(name === "mark_done" && { count: args.count, add: args.add }) }) };
+          ...(name === "mark_done" && { count: args.count, add: args.add, undetected: args.undetected }) }) };
+    case "set_status": { const { spoilers: ask, ...fields } = args; return tracker.setStatus(fields, { spoilers: ask }); }
+    case "log_choice": return tracker.logChoice(args, { spoilers: args.spoilers });
+    case "whats_missable": return tracker.whatsMissable(args);
     case "list_items": {
       const items = tracker.listItems(args);
       return { total: items.length, items: items.slice(0, Math.min(Math.max(Number(args.limit) || 25, 1), 400)) };
