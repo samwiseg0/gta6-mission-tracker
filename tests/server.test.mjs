@@ -1,0 +1,257 @@
+// REST API, shared save, migration, token, simultaneous writes and hidden names.
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { request } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
+import { openStore, root } from "../lib/store.mjs";
+import { openTracker } from "../lib/tracker.mjs";
+import { createTrackerServer, lanToken } from "../server.mjs";
+
+const missions = JSON.parse(readFileSync(join(root, "data/missions.json"), "utf8")).missions;
+const cleanup = [];
+after(() => cleanup.forEach(fn => fn()));
+
+function tempPaths() {
+  const dir = mkdtempSync(join(tmpdir(), "gta6-"));
+  cleanup.push(() => rmSync(dir, { recursive: true, force: true }));
+  return { dir, progressPath: join(dir, "progress.json"), markersPath: join(dir, "markers.json") };
+}
+async function serve(options = {}) {
+  const paths = options.paths || tempPaths(), server = createTrackerServer({ ...options, paths });
+  await new Promise(done => server.listen(0, "127.0.0.1", done));
+  cleanup.push(() => { server.closeAllConnections(); server.close(); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = async (method, path, body, headers = {}) => {
+    const res = await fetch(base + path, { method, headers: { ...(body !== undefined && { "Content-Type": "application/json" }), ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body) });
+    return { status: res.status, headers: res.headers, body: await res.json().catch(() => null) };
+  };
+  return { paths, server, base, call };
+}
+/** Start the real MCP server process on a save and return a function that calls its tools. */
+function mcp(paths) {
+  const child = spawn(process.execPath, [join(root, "mcp/server.mjs")], { stdio: ["pipe", "pipe", "inherit"],
+    env: { ...process.env, GTA6_PROGRESS: paths.progressPath, GTA6_MARKERS: paths.markersPath } });
+  cleanup.push(() => child.kill());
+  const waiting = new Map(); let buffer = "", id = 0;
+  child.stdout.on("data", chunk => {
+    const lines = (buffer += chunk).split("\n"); buffer = lines.pop();
+    for (const line of lines.filter(Boolean)) { const msg = JSON.parse(line); waiting.get(msg.id)(msg.result); }
+  });
+  return (name, args = {}) => new Promise(done => {
+    waiting.set(++id, r => done({ isError: !!r.isError, data: r.isError ? r.content[0].text : JSON.parse(r.content[0].text) }));
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }) + "\n");
+  });
+}
+
+test("a change through MCP shows in REST and in the live events, and the reverse", async () => {
+  const { paths, base, call } = await serve(), tool = mcp(paths), stop = new AbortController();
+  const events = (await fetch(base + "/api/events", { signal: stop.signal })).body.getReader();
+  await events.read();
+  await tool("mark_done", { mission: "Prologue" });
+  let seen = "";
+  const timer = setTimeout(() => stop.abort(), 5000);
+  while (!seen.includes("changed")) seen += new TextDecoder().decode((await events.read()).value);
+  clearTimeout(timer); stop.abort();
+  assert.equal((await call("GET", "/api/items/prologue")).body.done, true);
+  await call("PUT", "/api/items/gone-fishing/done", {});
+  assert.equal((await tool("next_up")).data.next.id, "gear-up");
+  await call("DELETE", "/api/items/gone-fishing/done");
+  assert.equal((await tool("next_up")).data.next.id, "gone-fishing");
+});
+
+test("items can be filtered, and the summary and next mission follow", async () => {
+  const { call } = await serve();
+  const marked = await call("PUT", "/api/items/hey-arnold/done", { upToHere: true });
+  assert.equal(marked.body.progress.mainDone, 8);
+  assert.equal((await call("GET", "/api/items?chapter=1&status=todo&category=mission")).body.count, 14);
+  assert.deepEqual((await call("GET", "/api/items?search=feng")).body.items.map(m => m.id), ["feng-shui"]);
+  assert.equal((await call("GET", "/api/next")).body.next.id, "island-dreams");
+  assert.equal((await call("GET", "/api/summary")).body.chapters[0].done, 8);
+  assert.equal((await call("GET", "/api/items/nothing-like-this")).status, 404);
+  assert.equal((await call("GET", "/api/nothing")).status, 404);
+  assert.equal((await call("POST", "/api/summary", {})).status, 405);
+});
+
+test("progress survives a restart, and export then import restores it exactly", async () => {
+  const first = await serve();
+  await first.call("PUT", "/api/items/lab-fees/done", { upToHere: true });
+  await first.call("PUT", "/api/checklist/ch1-tourist-trap/savings", { done: true });
+  await first.call("POST", "/api/history", { percent: 12.5, lastMissionId: "pipework", checking: 4200, date: "2026-12-20" });
+  await first.call("POST", "/api/markers", { type: "Shop", label: "Gun shop", x: 10, y: 20 });
+  await first.call("POST", "/api/vehicles", { name: "Test Car", isBaseModel: true, notes: "ünïcode" });
+  await first.call("POST", "/api/animals", { name: "Test Bird", group: "Birds" });
+  await first.call("PUT", "/api/settings", { showLaterChapters: true });
+  const { exportedAt, ...saved } = (await first.call("GET", "/api/export")).body;
+  assert.ok(exportedAt);
+
+  const restarted = await serve({ paths: first.paths });
+  const again = (await restarted.call("GET", "/api/export")).body;
+  assert.deepEqual({ ...again, exportedAt: 0 }, { ...saved, exportedAt: 0 });
+
+  const other = await serve();
+  await other.call("PUT", "/api/items/swamped/done", {});
+  const imported = await other.call("POST", "/api/import", { ...saved, exportedAt });
+  assert.equal(imported.status, 200);
+  assert.ok(existsSync(imported.body.backupFile), "the replaced save is kept");
+  const { exportedAt: _, ...restored } = (await other.call("GET", "/api/export")).body;
+  assert.deepEqual(restored, saved);
+});
+
+test("an old progress.json and markers.json move into the shared save without loss", () => {
+  const paths = tempPaths();
+  const old = { schemaVersion: 1, game: "Grand Theft Auto VI", done: ["prologue", "an-id-from-another-version"],
+    checklist: { "ch1-tourist-trap:savings": true, "old-gate:item": false }, custom: { keep: "me" },
+    history: [{ date: "2026-12-15", percent: 12, lastMissionId: "building-a-life", lastMissionName: "Building a Life", checking: 4200, cash: 150, source: "progress-photo" }],
+    markers: [{ id: "mk-1", type: "Shop", label: "In progress.json", note: "", missionId: null, x: 1, y: 2 }] };
+  const markers = [{ id: "mk-1", type: "Garage", label: "Same id, other pin", note: "", missionId: null, x: 3, y: 4 },
+    { id: "mk-2", type: "Other", label: "Only in markers.json", note: "n", missionId: "prologue", x: 5, y: 6 }];
+  writeFileSync(paths.progressPath, JSON.stringify(old));
+  writeFileSync(paths.markersPath, JSON.stringify({ schemaVersion: 1, markers }));
+  const save = openStore(paths).read();
+  for (const key of ["done", "checklist", "history", "custom"]) assert.deepEqual(save[key], old[key]);
+  assert.deepEqual(save.markers.map(m => m.label), ["In progress.json", "Same id, other pin", "Only in markers.json"]);
+  assert.equal(new Set(save.markers.map(m => m.id)).size, 3);
+  assert.equal(existsSync(paths.markersPath), false);
+  assert.ok(readdirSync(paths.dir).some(f => f.startsWith("markers.imported-")), "the old markers file is kept");
+  assert.deepEqual(openStore(paths).read(), save, "a second read changes nothing");
+});
+
+test("a web app export and a bare markers list import, and merge keeps what is there", async () => {
+  const { call } = await serve();
+  await call("PUT", "/api/items/prologue/done", {});
+  await call("POST", "/api/vehicles", { name: "Test Car" });
+  const webExport = { schemaVersion: 1, game: "Grand Theft Auto VI", done: ["gone-fishing"], checklist: { "ch1-tourist-trap:save": true },
+    history: [{ date: "2026-12-16", percent: 5 }], markers: [{ id: "mk-9", type: "Other", label: "", x: 0, y: 0 }], exportedAt: "2026-12-16T00:00:00.000Z" };
+  await call("POST", "/api/import?mode=merge", webExport);
+  await call("POST", "/api/import?mode=merge", webExport);
+  await call("POST", "/api/import", [{ id: "mk-10", type: "Shop", label: "List", x: 1, y: 1 }]);
+  const save = (await call("GET", "/api/export")).body;
+  assert.deepEqual(save.done, ["prologue", "gone-fishing"]);
+  assert.deepEqual([save.history.length, save.markers.length, save.vehicles.length], [1, 2, 1]);
+  for (const bad of [{}, { done: "all" }, { done: [], history: "x" }, { done: [], markers: [{ label: "no place" }] }, { done: [], schemaVersion: 99 }])
+    assert.equal((await call("POST", "/api/import", bad)).status, 400);
+  assert.deepEqual((await call("GET", "/api/export")).body.done, ["prologue", "gone-fishing"], "a bad file changes nothing");
+});
+
+test("a damaged save is reported and left alone", () => {
+  const paths = tempPaths();
+  writeFileSync(paths.progressPath, '{"done": ["prolo');
+  assert.throws(() => openTracker(paths).setDone("prologue", true), /Cannot read .*progress\.json/);
+  assert.equal(readFileSync(paths.progressPath, "utf8"), '{"done": ["prolo');
+  assert.equal(existsSync(paths.progressPath + ".lock"), false);
+});
+
+test("simultaneous writes from several processes all land", async () => {
+  const { paths, call } = await serve(), tools = [mcp(paths), mcp(paths), mcp(paths)];
+  const names = Array.from({ length: 60 }, (_, i) => `Car ${i}`);
+  const results = await Promise.all(names.map((name, i) => i % 4 === 3 ? call("POST", "/api/vehicles", { name }) : tools[i % 4]("log_vehicle", { name })));
+  assert.ok(results.every(r => !r.isError && (r.status ?? 201) === 201));
+  const save = (await call("GET", "/api/export")).body;
+  assert.deepEqual(save.vehicles.map(v => v.name).sort(), names.sort());
+  assert.equal(new Set(save.vehicles.map(v => v.id)).size, 60);
+  assert.deepEqual(readdirSync(paths.dir), ["progress.json"], "no lock or temporary file stays behind");
+});
+
+test("a lock left by a crash is taken over", () => {
+  const paths = tempPaths(), old = new Date(Date.now() - 60_000);
+  writeFileSync(paths.progressPath + ".lock", ""); utimesSync(paths.progressPath + ".lock", old, old);
+  openTracker(paths).setDone("prologue", true);
+  assert.deepEqual(openStore(paths).read().done, ["prologue"]);
+});
+
+test("LAN mode needs the token for every API path, and the page signs in with a cookie", async () => {
+  const paths = tempPaths(), { token, path } = lanToken(paths.progressPath);
+  assert.equal(lanToken(paths.progressPath).token, token, "the token stays the same after a restart");
+  if (process.platform !== "win32") assert.equal(statSync(path).mode & 0o777, 0o600);
+  const { call, base } = await serve({ paths, token });
+  for (const [method, url] of [["GET", "/api/state"], ["GET", "/api/export"], ["GET", "/api/events"], ["PUT", "/api/items/prologue/done"], ["GET", "/api/nothing"]]) {
+    assert.equal((await call(method, url)).status, 401);
+    assert.equal((await call(method, url, undefined, { Authorization: "Bearer wrong" })).status, 401);
+  }
+  assert.equal((await call("GET", "/api/state", undefined, { Authorization: `Bearer ${token}` })).status, 200);
+  assert.equal((await call("POST", "/api/login", { token: "wrong" })).status, 401);
+  const login = await call("POST", "/api/login", { token }), cookie = login.headers.get("set-cookie");
+  assert.match(cookie, /HttpOnly; SameSite=Strict/);
+  assert.equal((await call("GET", "/api/state", undefined, { Cookie: cookie.split(";")[0] })).status, 200);
+  const page = await (await fetch(base + "/")).text();
+  assert.ok(page.includes("Enter the token") && !page.includes(token));
+  for (const file of ["/progress.json", "/.lan-token", "/data/data.js", "/%2e%2e/progress.json"]) assert.equal((await call("GET", file)).status, 404);
+});
+
+test("other websites cannot reach the API", async () => {
+  const { call, server } = await serve();
+  assert.equal((await call("PUT", "/api/items/prologue/done", {}, { Origin: "http://evil.example" })).status, 403);
+  const rebound = await new Promise(done => request({ port: server.address().port, host: "127.0.0.1", path: "/api/state", headers: { Host: "evil.example" } },
+    res => { res.resume(); done(res.statusCode); }).end());
+  assert.equal(rebound, 403);
+});
+
+test("a vehicle needs only a name, details come later, and only base models count", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const first = (await tool("log_vehicle", { name: "Test Coupe" })).data;
+  assert.deepEqual(first.vehicle.stillMissing, ["class", "isBaseModel", "whereFound"]);
+  assert.deepEqual([first.progress.counted, first.progress.notSure], [0, 1]);
+  const second = await call("POST", "/api/vehicles", { name: "test  coupe", isBaseModel: true, class: "coupes", whereFound: "Key Lento" });
+  assert.equal(second.status, 200);
+  assert.deepEqual([second.body.vehicle.id, second.body.vehicle.class, second.body.progress.counted], [first.vehicle.id, "Coupes", 1]);
+  const standout = await call("POST", "/api/vehicles", { name: "Test Special", isBaseModel: false });
+  assert.deepEqual([standout.body.progress.counted, standout.body.progress.standouts], [1, 1]);
+  const driven = await call("POST", "/api/vehicles", { name: "Test Boat", isBaseModel: true, driven: true });
+  assert.deepEqual([driven.body.vehicle.scanned, driven.body.progress.counted], [undefined, 2]);
+  const off = await call("PATCH", `/api/vehicles/${first.vehicle.id}`, { scanned: false });
+  assert.deepEqual([off.body.progress.counted, off.body.vehicle.whereFound], [1, "Key Lento"]);
+  for (const bad of [{}, { name: " " }, { name: "X", isBaseModel: "yes" }, { name: "X", class: "Spaceships" }, { name: "X", dateLogged: "2026-02-31" }, { name: "X", topSpeed: 3 }])
+    assert.equal((await call("POST", "/api/vehicles", bad)).status, 400);
+  assert.equal((await call("DELETE", `/api/vehicles/${first.vehicle.id}`)).body.progress.logged, 2);
+});
+
+test("an animal needs only a name", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  await tool("log_animal", { name: "Test Heron" });
+  const r = (await tool("log_animal", { name: "Test Heron", group: "birds", region: "Keys" })).data;
+  assert.deepEqual([r.created, r.animal.group, r.progress.counted, r.animal.stillMissing], [false, "Birds", 1, ["habitat", "timeOfDay"]]);
+  assert.equal((await call("GET", "/api/animals?group=Birds")).body.count, 1);
+});
+
+test("a name that fits several missions returns the candidates and saves nothing", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const rest = await call("PUT", "/api/items/ar/done", {});
+  assert.equal(rest.status, 409);
+  assert.ok(rest.body.candidates.length > 1);
+  const agent = await tool("mark_done", { mission: "ar" });
+  assert.deepEqual([agent.isError, agent.data.ambiguous, agent.data.candidates], [false, true, rest.body.candidates]);
+  assert.deepEqual((await call("GET", "/api/export")).body.done, []);
+});
+
+test("names from later chapters stay hidden until asked for or reached", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  // Names that are also ordinary words or part of an earlier name are left out of the text search.
+  const later = missions.filter(m => m.chapter > 1).flatMap(m => [m.id, m.name]).filter(n => n.length > 8);
+  const leaks = data => { const text = JSON.stringify(data); return later.filter(n => text.includes(n)); };
+  for (const path of ["/api/items", "/api/next?limit=25&lastCompleted=recalibration", "/api/warnings", "/api/state", "/api/items/mission-60"])
+    assert.deepEqual(leaks((await call("GET", path)).body), [], path);
+  for (const [name, args] of [["list_missions", { main_only: false }], ["get_warnings", {}], ["next_up", { limit: 25, last_completed: "Recalibration" }]])
+    assert.deepEqual(leaks((await tool(name, args)).data), [], name);
+  assert.ok(leaks((await call("GET", "/api/items?spoilers=1")).body).length > 100);
+  assert.ok(leaks((await tool("list_missions", { spoilers: true })).data).length > 100);
+  await call("PUT", "/api/items/discharge-time/done", { upToHere: true });
+  const names = (await call("GET", "/api/items")).body.items;
+  assert.ok(names.filter(m => m.chapter === 2).every(m => !m.hidden) && names.filter(m => m.chapter === 3).every(m => m.hidden));
+  await call("PUT", "/api/settings", { showLaterChapters: true });
+  assert.ok((await call("GET", "/api/items")).body.items.every(m => !m.hidden));
+});
+
+test("openapi.json lists every API path the server answers", async () => {
+  const { call } = await serve(), spec = (await call("GET", "/openapi.json")).body;
+  const source = readFileSync(join(root, "server.mjs"), "utf8");
+  const served = [...source.matchAll(/\["(GET|PUT|POST|PATCH|DELETE)", [`"](\/api\/[^`"]+)[`"]/g)]
+    .flatMap(([, method, path]) => path.includes("${kind}") ? ["vehicles", "animals"].map(k => [method, path.replace("${kind}", k)]) : [[method, path]])
+    .concat([["POST", "/api/login"], ["GET", "/api/events"]])
+    .map(([method, path]) => `${method} ${path.replace(/:(\w+)/g, "{$1}")}`);
+  const described = Object.entries(spec.paths).flatMap(([path, ops]) => Object.keys(ops).filter(m => m !== "parameters").map(m => `${m.toUpperCase()} ${path}`));
+  assert.deepEqual(described.sort(), served.sort());
+});

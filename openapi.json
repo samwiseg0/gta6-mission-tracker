@@ -1,0 +1,1595 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "GTA 6 Mission Tracker",
+  "version": "2.0.0",
+  "description": "The API of node server.mjs. The web page and the MCP server use the same save. Writes need Content-Type: application/json. On localhost there is no sign-in. With --lan every path except /api/login needs the token.",
+  "license": {
+   "name": "MIT",
+   "identifier": "MIT"
+  }
+ },
+ "servers": [
+  {
+   "url": "http://localhost:4646"
+  }
+ ],
+ "security": [
+  {},
+  {
+   "bearer": []
+  },
+  {
+   "cookie": []
+  }
+ ],
+ "paths": {
+  "/api/login": {
+   "post": {
+    "summary": "Sign a browser in. The answer sets a cookie that holds the token.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "token": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "token"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Signed in"
+     },
+     "401": {
+      "description": "The token is wrong."
+     }
+    }
+   }
+  },
+  "/api/items": {
+   "get": {
+    "summary": "List items",
+    "parameters": [
+     {
+      "name": "category",
+      "in": "query",
+      "description": "mission, optional or story-task.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "chapter",
+      "in": "query",
+      "description": "1 to 5.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "description": "done or todo.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "done",
+        "todo"
+       ]
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "description": "Part of the name.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows mission names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The items that match",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Item"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/items/{id}": {
+   "get": {
+    "summary": "Get one item",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "Item id, name or map label.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows mission names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The item",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Item"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/items/{id}/done": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Item id, name or map label.",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "name": "spoilers",
+     "in": "query",
+     "description": "1 shows mission names from chapters the player has not reached.",
+     "schema": {
+      "type": "string",
+      "enum": [
+       "0",
+       "1"
+      ]
+     }
+    }
+   ],
+   "put": {
+    "summary": "Mark an item done",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "upToHere": {
+          "type": "boolean",
+          "description": "Also mark every mission before this one."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The item and the new progress"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Mark an item not done",
+    "responses": {
+     "200": {
+      "description": "The item and the new progress"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/summary": {
+   "get": {
+    "summary": "Get the progress summary",
+    "responses": {
+     "200": {
+      "description": "Counts for the story, each chapter, vehicles and animals"
+     }
+    }
+   }
+  },
+  "/api/next": {
+   "get": {
+    "summary": "Get the next missions and the nearest point of no return",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "How many missions to list, 1 to 25. Default 5.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "lastCompleted",
+      "in": "query",
+      "description": "Answer as if this were the last finished mission, instead of using the save.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows mission names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The next mission, the ones after it, and the nearest gate with its checklist"
+     }
+    }
+   }
+  },
+  "/api/warnings": {
+   "get": {
+    "summary": "List the points of no return",
+    "parameters": [
+     {
+      "name": "chapter",
+      "in": "query",
+      "description": "1 to 5.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "gate",
+      "in": "query",
+      "description": "Gate id.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "spoilers",
+      "in": "query",
+      "description": "1 shows mission names from chapters the player has not reached.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The gates, with what is lost, what is kept, the checklist and the missables"
+     }
+    }
+   }
+  },
+  "/api/checklist/{gate}/{item}": {
+   "put": {
+    "summary": "Tick or clear one checklist line",
+    "parameters": [
+     {
+      "name": "gate",
+      "in": "path",
+      "required": true,
+      "description": "Gate id, such as ch1-tourist-trap.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "item",
+      "in": "path",
+      "required": true,
+      "description": "Checklist line id, such as savings.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "done": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "done"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The new value"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/history": {
+   "get": {
+    "summary": "List the progress history, oldest first",
+    "responses": {
+     "200": {
+      "description": "The entries"
+     }
+    }
+   },
+   "post": {
+    "summary": "Add a progress entry. A last mission also marks everything up to it done.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "date": {
+          "type": "string",
+          "format": "date"
+         },
+         "percent": {
+          "type": [
+           "number",
+           "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+         },
+         "lastMissionId": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "checking": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "cash": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "source": {
+          "type": "string",
+          "enum": [
+           "progress-photo",
+           "manual"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The new entry"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/markers": {
+   "get": {
+    "summary": "List the map markers",
+    "parameters": [
+     {
+      "name": "type",
+      "in": "query",
+      "description": "Marker type.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The markers"
+     }
+    }
+   },
+   "post": {
+    "summary": "Add a map marker",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "allOf": [
+         {
+          "$ref": "#/components/schemas/Marker"
+         },
+         {
+          "required": [
+           "type",
+           "label",
+           "x",
+           "y"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The new marker"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/markers/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Marker id.",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "patch": {
+    "summary": "Change a map marker",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Marker"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The changed marker"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete a map marker",
+    "responses": {
+     "200": {
+      "description": "The marker is gone"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/vehicles": {
+   "get": {
+    "summary": "List the logged vehicles",
+    "parameters": [
+     {
+      "name": "search",
+      "in": "query",
+      "description": "Part of the name.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "class",
+      "in": "query",
+      "description": "Exact class.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "logged",
+      "in": "query",
+      "description": "true or false.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The vehicles and the count toward 100%",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "progress": {
+           "$ref": "#/components/schemas/LogProgress"
+          },
+          "vehicles": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Vehicle"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Log a vehicle by name. The same name again adds details to the entry.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "allOf": [
+         {
+          "$ref": "#/components/schemas/VehicleFields"
+         },
+         {
+          "required": [
+           "name"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The entry was already there and has the new details",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleResult"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "The entry is new",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/vehicles/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Id of the vehicle.",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Get one vehicle",
+    "responses": {
+     "200": {
+      "description": "The entry",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Vehicle"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "summary": "Change the given fields. null clears a field.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VehicleFields"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The changed entry",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VehicleResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete one vehicle from the log",
+    "responses": {
+     "200": {
+      "description": "The entry is gone"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/animals": {
+   "get": {
+    "summary": "List the logged animals",
+    "parameters": [
+     {
+      "name": "search",
+      "in": "query",
+      "description": "Part of the name.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "group",
+      "in": "query",
+      "description": "Exact group.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "logged",
+      "in": "query",
+      "description": "true or false.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The animals and the count toward 100%",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "count": {
+           "type": "integer"
+          },
+          "progress": {
+           "$ref": "#/components/schemas/LogProgress"
+          },
+          "animals": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Animal"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Log an animal by name. The same name again adds details to the entry.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "allOf": [
+         {
+          "$ref": "#/components/schemas/AnimalFields"
+         },
+         {
+          "required": [
+           "name"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The entry was already there and has the new details",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnimalResult"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "The entry is new",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnimalResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The name fits several items. The answer lists the candidates, and nothing is saved.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/animals/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "description": "Id of the animal.",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Get one animal",
+    "responses": {
+     "200": {
+      "description": "The entry",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Animal"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "summary": "Change the given fields. null clears a field.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnimalFields"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The changed entry",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnimalResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete one animal from the log",
+    "responses": {
+     "200": {
+      "description": "The entry is gone"
+     },
+     "404": {
+      "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/settings": {
+   "put": {
+    "summary": "Change the settings",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "showLaterChapters": {
+          "type": "boolean",
+          "description": "Show mission names from chapters the player has not reached."
+         }
+        },
+        "required": [
+         "showLaterChapters"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The settings"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/export": {
+   "get": {
+    "summary": "Get the whole save",
+    "responses": {
+     "200": {
+      "description": "The save, in the format of docs/progress-format.md"
+     }
+    }
+   }
+  },
+  "/api/import": {
+   "post": {
+    "summary": "Load a save, an old web app export or a markers.json file",
+    "parameters": [
+     {
+      "name": "mode",
+      "in": "query",
+      "description": "replace (default) swaps the whole save and keeps a backup file. merge only adds. A file that holds only markers is always merged.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "replace",
+        "merge"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "oneOf": [
+         {
+          "type": "object"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "object"
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "What the save holds after the import"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/reset": {
+   "post": {
+    "summary": "Clear all progress. A backup file is kept.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "confirm": {
+          "const": true
+         }
+        },
+        "required": [
+         "confirm"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The save is empty"
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/state": {
+   "get": {
+    "summary": "Get everything the web page draws, in one answer",
+    "responses": {
+     "200": {
+      "description": "The state"
+     }
+    }
+   }
+  },
+  "/api/events": {
+   "get": {
+    "summary": "Listen for changes",
+    "responses": {
+     "200": {
+      "description": "A server-sent event stream. Each message means the save changed, so read again what you need.",
+      "content": {
+       "text/event-stream": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   },
+   "cookie": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "gta6_token"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     },
+     "ambiguous": {
+      "type": "boolean"
+     },
+     "candidates": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "required": [
+     "error"
+    ]
+   },
+   "Item": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "chapter": {
+      "type": "integer"
+     },
+     "order": {
+      "type": "integer"
+     },
+     "done": {
+      "type": "boolean"
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "true when the name is hidden because the chapter is not reached."
+     },
+     "character": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes": {
+      "type": "string"
+     },
+     "best_way": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "category",
+     "chapter",
+     "done"
+    ]
+   },
+   "Marker": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "Story mission",
+       "Side job",
+       "Shop",
+       "Garage",
+       "Safehouse",
+       "Collectible",
+       "Other"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "missionId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "x": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "y": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     }
+    }
+   },
+   "LogProgress": {
+    "type": "object",
+    "properties": {
+     "counted": {
+      "type": "integer",
+      "description": "Entries that count toward 100%."
+     },
+     "target": {
+      "type": "integer"
+     },
+     "of": {
+      "type": "integer"
+     },
+     "logged": {
+      "type": "integer"
+     },
+     "standouts": {
+      "type": "integer"
+     },
+     "notSure": {
+      "type": "integer",
+      "description": "Logged vehicles without a type. They do not count."
+     }
+    }
+   },
+   "VehicleFields": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "class": {
+      "type": "string"
+     },
+     "isBaseModel": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "true for a base model, false for a Standout vehicle, missing when not known."
+     },
+     "scanned": {
+      "type": "boolean"
+     },
+     "driven": {
+      "type": "boolean",
+      "description": "The player drove it. The game logs it without a scan."
+     },
+     "dateLogged": {
+      "type": "string",
+      "format": "date"
+     },
+     "whereFound": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   },
+   "Vehicle": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/VehicleFields"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "logged": {
+        "type": "boolean"
+       },
+       "countsToward100": {
+        "type": "boolean"
+       },
+       "stillMissing": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "VehicleResult": {
+    "type": "object",
+    "properties": {
+     "created": {
+      "type": "boolean"
+     },
+     "vehicle": {
+      "$ref": "#/components/schemas/Vehicle"
+     },
+     "progress": {
+      "$ref": "#/components/schemas/LogProgress"
+     }
+    }
+   },
+   "AnimalFields": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "group": {
+      "type": "string"
+     },
+     "studied": {
+      "type": "boolean"
+     },
+     "region": {
+      "type": "string"
+     },
+     "habitat": {
+      "type": "string"
+     },
+     "timeOfDay": {
+      "type": "string"
+     },
+     "dateLogged": {
+      "type": "string",
+      "format": "date"
+     },
+     "notes": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   },
+   "Animal": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/AnimalFields"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "logged": {
+        "type": "boolean"
+       },
+       "countsToward100": {
+        "type": "boolean"
+       },
+       "stillMissing": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "AnimalResult": {
+    "type": "object",
+    "properties": {
+     "created": {
+      "type": "boolean"
+     },
+     "animal": {
+      "$ref": "#/components/schemas/Animal"
+     },
+     "progress": {
+      "$ref": "#/components/schemas/LogProgress"
+     }
+    }
+   }
+  }
+ }
+}
