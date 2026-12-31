@@ -293,7 +293,7 @@ in touch. PowerPyx and GTABase have one page per mission, and both back every ro
 | Veteran Hunted | Coffee Break | Read Dork, VI Field Guide |
 | Mall Rats → The Impaler → Hometown Heroes | Twist Wrist, Smash, Grab | Read Dork, and Push Square for the first |
 | Join a Street Race → Bumper to Bumper → Race Against Yago → Brother to Brother | Dealer's Choice | Push Square, Read Dork |
-| Pay the Cellerica Fee → Peach! → Read the Label → Puff Puff Pass | Climbing the Cellerichain | Push Square, Read Dork |
+| Climbing the Cellerichain → Pay the Cellerica Fee → Peach! → Read the Label → Puff Puff Pass | Car Service, but see below | Push Square, and Read Dork for the later ones |
 | Yasmani's Jewelry Jobs | Boobie Time | Read Dork, VI Field Guide, RankedBoost |
 | Yasmani's ATM Jobs, Yasmani's Payday Loan Jobs | Yasmani's Jewelry Jobs and Credit Check | RankedBoost |
 | Steal the Gold Blammer, Yasmani's Bank Jobs (from Chapter 4) | Yasmani's Payday Loan Jobs, by a tip | RankedBoost |
@@ -310,7 +310,7 @@ in touch. PowerPyx and GTABase have one page per mission, and both back every ro
 | The Final Flush | Gone Fishing, with a poster | Push Square, Conquest Capped, RankedBoost |
 | Retest Freddie's Defenses | Gone Fishing, after a visit to the compound | Push Square, Conquest Capped, RankedBoost |
 | Twin Flames → Dodo Rise | Sisters of the Sea and Bring Out the Chimp | Discover Leonida |
-| Climbing the Cellerichain, The Last Mile: Passing the Torch, Dunk's Robbery Tips, By Invitation Only, Bring Out the Chimp, Sisters of the Sea, Scarlet Sun | unknown, the guides disagree | see below |
+| The Last Mile: Passing the Torch, Dunk's Robbery Tips, By Invitation Only, Bring Out the Chimp, Sisters of the Sea, Scarlet Sun | unknown, the guides disagree | see below |
 
 Pages, apart from those linked above:
 
@@ -394,7 +394,7 @@ How these were used:
 - Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
 - Climbing the Cellerichain: after Mami Knows Best and Car Service (PowerPyx, GTABase, Push Square,
   Games.gg, The Click) vs. after First Impressions (MetaForge). GTABase says usually and Push
-  Square says it believes so.
+  Square says it believes so. The tracker uses Car Service, the later mission of the two.
 - The Last Mile: Passing the Torch: early in Chapter 4, shortly after Pool Day (PowerPyx, GTABase,
   Read Dork, Conquest Capped, Games.gg) vs. towards the end of Chapter 3 (Push Square) or any time
   after Company Property (Spawning Point). Players in the GTABase comments got it in Chapter 3, so
