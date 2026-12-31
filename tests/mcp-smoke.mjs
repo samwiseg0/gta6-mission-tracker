@@ -41,7 +41,9 @@ const init = await rpc("initialize", { protocolVersion: "2024-11-05", capabiliti
 check(init.result.serverInfo.name === "gta6-mission-tracker", "initialize handshake");
 server.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
 const tools = await rpc("tools/list", {});
-check(tools.result.tools.length === 8, `tools/list returns 8 tools (${tools.result.tools.map(t => t.name).join(", ")})`);
+const names = tools.result.tools.map(t => t.name);
+check(["list_missions", "get_warnings", "next_up", "mark_done", "mark_undone", "get_progress_history", "list_markers", "add_marker"]
+  .every(n => names.includes(n)), `tools/list still has the 8 original tools (${names.join(", ")})`);
 
 const fresh = await tool("next_up", {});
 check(fresh.progress.mainDone === 0 && fresh.progress.percent === 0, "next_up with no progress = 0%");
@@ -69,7 +71,7 @@ check(saved.done.length === 2 && !saved.done.includes("gear-up"), "mark_undone r
 
 check(Array.isArray(mid.next.best_way) && mid.next.best_way.length > 0, "next_up includes best_way for next mission");
 const added = await tool("add_marker", { type: "Safehouse", label: "Test pin", x: 500, y: 250, mission_id: "tourist-trap" });
-check(added.marker.x === 500 && added.count === 1, "add_marker writes markers.json");
+check(added.marker.x === 500 && added.count === 1, "add_marker writes the shared save");
 const markers = await tool("list_markers", { type: "Safehouse" });
 check(markers.count === 1 && markers.markers[0].label === "Test pin", "list_markers filters by type");
 const hist = await tool("get_progress_history", {});

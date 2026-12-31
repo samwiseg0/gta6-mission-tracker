@@ -1,5 +1,8 @@
-# Personal progress — never commit yours
-progress.json
-markers.json
+# Your own save, its backups and the LAN token. Never commit them.
+/progress*.json
+/progress*.json.*
+!/progress.example.json
+/markers*.json
+/.lan-token
 node_modules/
 .DS_Store
