@@ -56,25 +56,33 @@
       <button data-kind="animals" aria-pressed="false">Animals</button>
     </div>
     <div id="log-progress"></div>
-    <form id="log-form" class="card">
-      <label for="log-name" id="log-label">Vehicle name</label>
-      <div class="row tight">
-        <input id="log-name" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="200" required>
-        <button class="primary">Log it</button>
-      </div>
-      <div id="log-type" class="segments small" role="radiogroup" aria-label="Type">
-        <label><input type="radio" name="base" value="true"> Base model</label>
-        <label><input type="radio" name="base" value="false"> Standout</label>
-        <label><input type="radio" name="base" value="" checked> Not sure</label>
-      </div>
-      <p id="log-how" class="hint"></p>
-    </form>
-    <div id="log-tabs" class="segments small" role="group" aria-label="Show"></div>
+    <p id="log-how" class="hint"></p>
     <div class="filters">
-      <input id="log-search" type="search" placeholder="Search the log" aria-label="Search the log">
-      <select id="log-filter" aria-label="Filter the log"></select>
+      <input id="log-search" type="search" aria-label="Find or add" autocomplete="off" maxlength="200">
+      <select id="log-filter" aria-label="Filter by class"></select>
+      <select id="log-status" aria-label="Filter by status">
+        <option value="">Logged and still to find</option>
+        <option value="todo">Still to find</option>
+        <option value="done">Logged</option>
+      </select>
     </div>
+    <div id="log-tabs" class="segments small wrap" role="group" aria-label="Show"></div>
     <div id="log-list"></div>
+  </section>
+
+  <section id="tab-ending" role="tabpanel" aria-labelledby="t-ending" hidden>
+    <div id="ending"></div>
+    <div class="card">
+      <h2>Story choices</h2>
+      <div id="choice-list"></div>
+      <form id="choice-form">
+        <label>Mission <select id="ch-mission"></select></label>
+        <label>What I chose <input id="ch-choice" type="text" maxlength="1000" required></label>
+        <label>Effect on a profile or the relationship, if I saw one <input id="ch-effect" type="text" maxlength="1000"></label>
+        <div class="row"><button class="primary">Save the choice</button><button type="button" id="ch-cancel" hidden>Cancel edit</button></div>
+      </form>
+    </div>
+    <div class="card"><h2>The finale</h2><div id="finale"></div></div>
   </section>
 
   <section id="tab-warnings" role="tabpanel" aria-labelledby="t-warnings" hidden>
@@ -150,6 +158,7 @@
   <button role="tab" id="t-next" data-tab="next" aria-controls="tab-next" aria-selected="true">Next Up</button>
   <button role="tab" id="t-missions" data-tab="missions" aria-controls="tab-missions" aria-selected="false">Missions</button>
   <button role="tab" id="t-log" data-tab="log" aria-controls="tab-log" aria-selected="false">Log</button>
+  <button role="tab" id="t-ending" data-tab="ending" aria-controls="tab-ending" aria-selected="false">Ending</button>
   <button role="tab" id="t-warnings" data-tab="warnings" aria-controls="tab-warnings" aria-selected="false">Warnings</button>
   <button role="tab" id="t-more" data-tab="more" aria-controls="tab-more" aria-selected="false">More</button>
 </nav>
