@@ -43,11 +43,35 @@ every(i => i.confidence !== "confirmed" || i.sources.length >= 2, "confirmed ite
 every(i => i.confidence !== "disputed" || i.claims?.length >= 2 || i.strandCounts === "disputed", "disputed items show what each source says");
 every(i => (!i.deadline || missionIds.has(i.deadline)) && (!i.opensAfter || missionIds.has(i.opensAfter)), "item deadlines and openings point at missions");
 every(i => !i.missable || i.deadline || /deadline|miss|stop showing/.test(i.notes), "every missable item says which mission closes it, or that no guide knows");
-every(i => typeof i.from !== "object" || Object.values(i.from).flat().every(known), "counted-from links exist");
+every(i => typeof i.from !== "object" || (i.from.status ? i.from.status === "familySavings" : Object.values(i.from).flat().every(known)), "counted-from links exist");
 const requirements = items.filter(i => i.category === "requirement");
 check(requirements.length === 35 && requirements.every(i => i.countsToward100 && i.target > 0), `35 requirements for 100%, each with a target (got ${requirements.length})`);
 check(items.filter(i => i.category === "trophy").every(i => !i.countsToward100), "trophies are kept apart from the 100% requirements");
 check(warnings.gates.every(g => g.checklist.every(c => (c.items || []).every(id => itemIds.has(id)))), "checklist lines link to items that exist");
+
+// Unique weapons, Kenton's treasure, stealth notes and ending thresholds
+const inCategory = c => items.filter(i => i.category === c);
+check(inCategory("weapon").length === 130, `130 unique weapons (got ${inCategory("weapon").length})`);
+check([...inCategory("weapon"), ...inCategory("treasure")].every(i => !i.countsToward100), "unique weapons and treasures do not count toward 100% by themselves");
+const sets = items.find(i => i.id === "req-kentons-treasure-sets").from.complete.map(id => items.find(i => i.id === id));
+check(sets.length === 7 && sets.reduce((n, i) => n + i.target, 0) === 41 && !sets.some(i => i.id === "island-dreams-doubloons"), "Kenton has 7 sets with 41 treasures, without the Island Dreams wreck");
+const stealthy = ms.filter(m => m.stealthPossible);
+check(stealthy.every(m => ["yes", "no", "partly"].includes(m.stealthPossible) && m.stealthTip && m.stealthSources.every(k => missions.sources[k]?.url)), "stealth notes have a known answer, a tip and listed sources");
+check(stealthy.every(m => m.stealthConfidence === (m.stealthClaims ? "disputed" : m.stealthSources.length > 1 ? "confirmed" : "unverified")), "stealth notes say how sure they are");
+const ending = JSON.parse(readFileSync(join(root, "data/ending.json"), "utf8"));
+check(ending.relationship.levels.length === 4 && ending.profile.levels.length === 5 && /fan guides/.test(ending.basis), "ending thresholds have 4 relationship levels, 5 profiles and say they come from fan guides");
+check([ending.relationship, ending.profile, ending.finale, ...ending.money].every(x => x.sources.every(k => ending.sources[k])) && ending.money.every(g => missionIds.has(g.before)) && ending.finale.steps.every(s => missionIds.has(s.mission)), "ending sources and missions exist");
+
+// Vehicle and animal lists
+for (const [kind, groupField, total, expected] of [["vehicles", "class", 277, { Coupes: 18, "Muscle Cars": 26, "Off-Road Vehicles": 8, Pickups: 17, Sedans: 29, "Sports Cars": 13, Supercars: 9, SUVs: 23, Vans: 14, Bikes: 29,
+  Watercraft: 28, Aircraft: 16, Trucks: 11, "Utility Vehicles": 9, "Emergency Vehicles": 7, "Military Vehicles": 8, "Industrial Vehicles": 6, "Transport Vehicles": 6 }],
+["animals", "group", 255, { Hunting: 61, Birds: 60, Fish: 35, "Cats & Dogs": 34, Mammals: 18, Aquatic: 18, "Reptiles & Amphibians": 6, Other: 23 }]]) {
+  const file = JSON.parse(readFileSync(join(root, `data/${kind}.json`), "utf8")), rows = file[kind], counted = rows.filter(r => r.isBaseModel !== false);
+  check(counted.length === total && Object.entries(expected).every(([g, n]) => counted.filter(r => r[groupField] === g).length === n), `${total} ${kind === "vehicles" ? "base models" : kind}, split as the guides say (got ${counted.length})`);
+  check(new Set(rows.map(r => r.id)).size === rows.length && new Set(rows.map(r => [r.year, r.maker, r.name].join(" "))).size === rows.length, `${kind} ids and names are unique`);
+  check(rows.every(r => r.sources.length && r.sources.every(k => file.sources[k]?.url && file.sources[k]?.accessed) && r.confidence === (r.sources.length > 1 ? "confirmed" : "unverified")), `${kind} have listed sources and the matching confidence`);
+  if (kind === "vehicles") check(rows.filter(r => r.isBaseModel === false).length === 281 && rows.every(r => r.isBaseModel ? r.class : r.set), "281 Standouts, each in a set and apart from the base models");
+}
 
 // data.js in sync + loads and exposes the same counts
 const src = readFileSync(join(root, "data/data.js"), "utf8");

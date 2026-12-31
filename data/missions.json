@@ -36,6 +36,34 @@
       "mainMissions": 7
     }
   ],
+  "bestWayBasis": "best_way entries combine sourced mechanical tips for gate/heist/missable missions with honest general chapter prep where no mission-specific tip is reliably sourced. Entries that say so are general prep, not invented mission detail. See SOURCES.md.",
+  "sources": {
+    "powerpyx-walkthrough": {
+      "title": "PowerPyx, GTA 6 Full Walkthrough",
+      "url": "https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/",
+      "accessed": "2026-12-31"
+    },
+    "vgc-walkthrough": {
+      "title": "Video Games Chronicle, GTA 6 mission walkthroughs",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/",
+      "accessed": "2026-12-31"
+    },
+    "metaforge-walkthrough": {
+      "title": "MetaForge, GTA 6 mission walkthroughs",
+      "url": "https://metaforge.app/gta-6/gta-6-gone-fishing-walkthrough",
+      "accessed": "2026-12-31"
+    },
+    "gamebrief-stealth": {
+      "title": "GameBrief, GTA 6 Stealth Guide",
+      "url": "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
+      "accessed": "2026-12-31"
+    },
+    "beatcopgame-donnie": {
+      "title": "BeatCopGame, Clean Up After Donnie Mission Guide",
+      "url": "https://beatcopgame.com/gta-6-clean-up-after-donnie-mission-guide/",
+      "accessed": "2026-12-31"
+    }
+  },
   "missions": [
     {
       "id": "prologue",
@@ -72,7 +100,16 @@
         "Grab the cash in the red-and-white trailer before boarding the seaplane (one-time pickup).",
         "Afterwards, Paradise Taxi becomes available for fast travel around the Keys.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
-      ]
+      ],
+      "stealthPossible": "partly",
+      "forcedCombat": "A brute comes in after you untie Donnie. Fight him with your fists.",
+      "stealthTip": "Go through the tall grass on the right and choke guards from behind until you reach Donnie. After that, run for the plane.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "gear-up",
@@ -91,7 +128,14 @@
         "Early Chapter 1 missions (Gear Up, Just a Scratch, Lab Fees, Unwanted Attention, Pipework) can be done in the order you pick them up — order among them does not matter.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Pick Up Another Gun"
+      "mapLabel": "Pick Up Another Gun",
+      "stealthPossible": "no",
+      "forcedCombat": "Three Kingfishers attack when you leave the gun store.",
+      "stealthTip": "If you go down here, the mission still ends without a cost.",
+      "stealthSources": [
+        "powerpyx-walkthrough"
+      ],
+      "stealthConfidence": "unverified"
     },
     {
       "id": "just-a-scratch",
@@ -148,7 +192,16 @@
         "Flexible-order early mission. Brian's money ends up at Hamlet's police impound — guides show retrieving the impound car with WAiNK and releasing the tow hook.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Go See Cal"
+      "mapLabel": "Go See Cal",
+      "stealthPossible": "partly",
+      "forcedCombat": "The gate always brings the police.",
+      "stealthTip": "Climb over the wall on the left, or choke the guards one by one. Then lose the police and respray the car.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "gamebrief-stealth"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "pipework",
@@ -183,9 +236,18 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "At the end you can spare or kill Arnold. Guides say sparing him helps keep Jason's profile at Professional, and killing him pushes it to Hardened.",
+        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Meet Brian"
+      "mapLabel": "Meet Brian",
+      "stealthPossible": "no",
+      "forcedCombat": "A shootout, then a car chase.",
+      "stealthTip": "Shoot tires on the straights. At the dock you can put the gun away.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "island-dreams",
@@ -201,6 +263,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
+        "When the shark comes, switch to the speargun and hit it twice. That saves Dobbs.",
         "Unlocks scuba diving jobs for Kenton; side dives are a Chapter 1 money source before the chapter gate.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
@@ -241,7 +304,16 @@
         "Before this, finish Jason's house repairs and Lucia's homecoming errands (including the $475 necklace at The Siren's Chest) — guides flag them as closing here.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Lucia's Release"
+      "mapLabel": "Lucia's Release",
+      "stealthPossible": "no",
+      "forcedCombat": "A fistfight outside the bar, then you run from the police.",
+      "stealthTip": "Watch their shoulders, block when they swing, then hit back.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "buck-me",
@@ -279,7 +351,27 @@
       "best_way": [
         "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Donnie's Drop"
+      "mapLabel": "Donnie's Drop",
+      "stealthPossible": "partly",
+      "forcedCombat": "Two more Kingfishers can come by airboat after you leave the shack.",
+      "stealthTip": "Do not talk to the three at the shack, because every answer ends in a fight. Take them from behind. There is a sniper rifle inside for the airboat.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "metaforge-walkthrough",
+        "beatcopgame-donnie"
+      ],
+      "stealthConfidence": "disputed",
+      "stealthClaims": [
+        {
+          "source": "Video Games Chronicle",
+          "says": "the gang always turns hostile"
+        },
+        {
+          "source": "BeatCopGame",
+          "says": "take all three from behind"
+        }
+      ]
     },
     {
       "id": "down-to-earth",
@@ -299,7 +391,16 @@
         "Short tasks after this (deposit cash / save for the future) point you at the $5,000 Family Savings goal; do them.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Meet Brian"
+      "mapLabel": "Meet Brian",
+      "stealthPossible": "no",
+      "forcedCombat": "A gunfight at the smugglers' boat.",
+      "stealthTip": "Shoot arms and legs. That takes them out of the fight and keeps the criminal profile clean.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "deposit-cash-into-buckme",
@@ -356,7 +457,16 @@
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
       "mapLabel": "Join Donnie On A Job",
-      "notes": "Guides disagree on whether Clear Skies comes before or after Day Release. Both must be done before Swamped."
+      "notes": "Guides disagree on whether Clear Skies comes before or after Day Release. Both must be done before Swamped.",
+      "stealthPossible": "no",
+      "forcedCombat": "Gunfights at the airstrip.",
+      "stealthTip": "Shoot the men near Donnie first. If he dies, you go back to the checkpoint.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "building-a-life",
@@ -416,9 +526,19 @@
       "best_way": [
         "Before starting: Ring the Bell! done and loot sold to Donnie — both reportedly close here.",
         "Pays about $1,000 (guides). Bank it toward Family Savings.",
+        "Back home, tell Lucia the news when you get the choice. Guides say it raises the relationship, and silence does not. Some guides put this choice in another mission.",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Meet Brian"
+      "mapLabel": "Meet Brian",
+      "stealthPossible": "no",
+      "forcedCombat": "An ambush with gunfights and a boat chase.",
+      "stealthTip": "Stay close to Brian and shoot from cover. If he dies, the mission fails.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "vgc-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "don-gone",
@@ -439,7 +559,14 @@
         "After this only Recalibration stands before the Chapter 1 gate: do your Tourist Trap checklist now (see Warnings).",
         "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
-      "mapLabel": "Head to Donnie's Trailer"
+      "mapLabel": "Head to Donnie's Trailer",
+      "stealthPossible": "yes",
+      "stealthTip": "Three men wait outside the trailer. Run to Donnie's car and drive off, or fight them with your fists.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "recalibration",
@@ -478,7 +605,15 @@
         "POINT OF NO RETURN. Do not start until the Chapter 1 checklist in Warnings is complete — pocket cash, checking, floor stash, house and cars are lost; only Family Savings (up to $5,000), weapons, clothes and relationship level carry over.",
         "Tourist Trap → Home Sweet Home → Discharge Time run back-to-back with no free roam."
       ],
-      "mapLabel": "Take Up Mattia's Offer"
+      "mapLabel": "Take Up Mattia's Offer",
+      "stealthPossible": "no",
+      "forcedCombat": "A gunfight at the end.",
+      "stealthTip": "Guides say these kills do not count against the criminal profile.",
+      "stealthSources": [
+        "powerpyx-walkthrough",
+        "metaforge-walkthrough"
+      ],
+      "stealthConfidence": "confirmed"
     },
     {
       "id": "home-sweet-home",
@@ -1155,7 +1290,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Grab Monty's 1992 Pistol in the photo room (unique gun).",
+        "Grab Monty's 1922 pistol in the photo room (unique gun).",
         "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
       ],
       "mapLabel": "Meet Andrea"
@@ -1841,6 +1976,5 @@
         "Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
       ]
     }
-  ],
-  "bestWayBasis": "best_way entries combine sourced mechanical tips for gate/heist/missable missions with honest general chapter prep where no mission-specific tip is reliably sourced. Entries that say so are general prep, not invented mission detail. See SOURCES.md."
+  ]
 }

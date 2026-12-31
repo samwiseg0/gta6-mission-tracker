@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-31",
+  "basis": "Rockstar says that story choices, the relationship, the criminal profiles and Family Savings all count toward the ending. The numbers here come from fan guides, not from Rockstar.",
+  "sources": {
+    "timesaver-endings": {
+      "title": "Timesaver, GTA 6 Endings",
+      "url": "https://timesaver.gg/blog/gta-6-endings",
+      "accessed": "2026-12-31"
+    },
+    "neon-endings": {
+      "title": "NeonLightsMedia, GTA 6 Endings Explained",
+      "url": "https://www.neonlightsmedia.com/blog/gta-6-endings-explained",
+      "accessed": "2026-12-31"
+    },
+    "gamesgg-ending": {
+      "title": "Games.gg, GTA 6 True Ending",
+      "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-true-ending-how-to-get/",
+      "accessed": "2026-12-31"
+    },
+    "loadout-endings": {
+      "title": "The Loadout, GTA 6 Endings",
+      "url": "https://theloadout.com/gta-6/endings",
+      "accessed": "2026-12-31"
+    },
+    "vgc-profile": {
+      "title": "Video Games Chronicle, GTA 6 Criminal Profiles",
+      "url": "https://www.videogameschronicle.com/guide/gta-6-criminal-profiles-explained/",
+      "accessed": "2026-12-31"
+    },
+    "pindrop-profile": {
+      "title": "Pindrop, GTA 6 Criminal Profile",
+      "url": "https://pindrop.gg/gta-6/guides/criminal-profile",
+      "accessed": "2026-12-31"
+    },
+    "neon-relationship": {
+      "title": "NeonLightsMedia, GTA 6 Relationship Guide",
+      "url": "https://www.neonlightsmedia.com/blog/gta-6-jason-lucia-relationship-guide",
+      "accessed": "2026-12-31"
+    },
+    "repo-2026-12-15": {
+      "title": "Sources of the first data set, see SOURCES.md",
+      "url": "SOURCES.md",
+      "accessed": "2026-12-15"
+    }
+  },
+  "relationship": {
+    "levels": [
+      "Running on Empty",
+      "Not So Hot",
+      "Crazy in Love",
+      "Hot Together"
+    ],
+    "target": 4,
+    "note": "Most guides want level 4. Timesaver says level 3 is enough. Some guides call level 2 Partners in Crime.",
+    "tip": "Both of them have to make an effort. Go out together, answer texts, hold hands, sleep at home, and play as the one you use less.",
+    "sources": [
+      "timesaver-endings",
+      "neon-endings",
+      "gamesgg-ending",
+      "neon-relationship"
+    ],
+    "confidence": "disputed"
+  },
+  "profile": {
+    "levels": [
+      "Professional",
+      "Hardened",
+      "Violent",
+      "Psycho",
+      "Irredeemable"
+    ],
+    "target": "Professional",
+    "note": "Professional is the safe target. Timesaver and NeonLightsMedia say Hardened is enough for both. One of them at Violent or worse is not.",
+    "tip": "Choke people from behind, shoot arms and legs, leave people who are down alone, and do not hurt civilians or animals.",
+    "sources": [
+      "timesaver-endings",
+      "neon-endings",
+      "loadout-endings",
+      "vgc-profile",
+      "pindrop-profile"
+    ],
+    "confidence": "disputed"
+  },
+  "money": [
+    {
+      "id": "savings-chapter-1",
+      "account": "familySavings",
+      "label": "Family Savings",
+      "goal": 5000,
+      "before": "tourist-trap",
+      "note": "Cash and checking are lost at the end of Chapter 1.",
+      "sources": [
+        "repo-2026-12-15"
+      ]
+    },
+    {
+      "id": "savings-finale",
+      "account": "familySavings",
+      "label": "Family Savings",
+      "goal": 2000000,
+      "before": "protective-custody",
+      "note": "You cannot take money out of Family Savings. The limit rises with the story.",
+      "sources": [
+        "timesaver-endings",
+        "neon-endings",
+        "gamesgg-ending",
+        "loadout-endings"
+      ]
+    },
+    {
+      "id": "checking-finale",
+      "account": "checking",
+      "label": "Checking",
+      "goal": 150000,
+      "before": "protective-custody",
+      "note": "A fee late in the story, on top of Family Savings.",
+      "sources": [
+        "timesaver-endings",
+        "neon-endings"
+      ]
+    }
+  ],
+  "finale": {
+    "warning": "These are ending spoilers.",
+    "chapter": 5,
+    "steps": [
+      {
+        "mission": "protective-custody",
+        "text": "This is the last point of no return. Choose Postpone if something is missing."
+      },
+      {
+        "mission": "protective-custody",
+        "text": "At the end, press Shoot. Do not wait for Take Deal."
+      },
+      {
+        "mission": "the-end-of-the-road",
+        "text": "On the bridge choose Swim for It, not No Surrender."
+      },
+      {
+        "mission": "the-end-of-the-road",
+        "text": "When Exit shows up, press it before the timer runs out."
+      }
+    ],
+    "sources": [
+      "timesaver-endings",
+      "gamesgg-ending",
+      "loadout-endings",
+      "neon-endings"
+    ],
+    "confidence": "confirmed"
+  }
+}
