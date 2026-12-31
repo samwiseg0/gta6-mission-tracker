@@ -39,7 +39,7 @@ function routes(tracker) {
   return [
     ["GET", "/api/items", ({ q }) => { const items = tracker.listItems({ ...q, ...spoil(q) }); return { count: items.length, items }; }],
     ["GET", "/api/items/:id", ({ p, q }) => tracker.getItem(p.id, spoil(q))],
-    ["PUT", "/api/items/:id/done", ({ p, q, body }) => tracker.setDone(p.id, true, { upToHere: body.upToHere === true, ...spoil(q) })],
+    ["PUT", "/api/items/:id/done", ({ p, q, body }) => tracker.setDone(p.id, true, { upToHere: body.upToHere === true, alreadyCounted: body.alreadyCounted, ...spoil(q) })],
     ["DELETE", "/api/items/:id/done", ({ p, q }) => tracker.setDone(p.id, false, spoil(q))],
     ["PUT", "/api/items/:id/count", ({ p, q, body }) => {
       if ((body.count === undefined) === (body.add === undefined)) throw new InputError("Send either count or add.");

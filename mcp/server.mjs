@@ -9,8 +9,9 @@
  *   next_up        next missions, what they close, open side content and the
  *                  nearest gate, from the shared save, a progress object or
  *                  a last-completed mission name/id
- *   list_items     missions, side content, 100% requirements and trophies
- *   mark_done      mark a mission or item done, or set its count
+ *   list_items     missions, side content, collectible cards, 100%
+ *                  requirements and trophies
+ *   mark_done      mark a mission, item or card done, or set a count
  *   mark_undone    take that back
  *   get_progress_history / list_markers / add_marker
  *                  progress-photo history and map markers
@@ -29,7 +30,7 @@
  * Names from chapters the player has not reached need spoilers: true.
  */
 import { savePaths } from "../lib/store.mjs";
-import { ANIMAL_GROUPS, CATEGORIES, LEVELS, MARKER_TYPES, openTracker, VEHICLE_CLASSES } from "../lib/tracker.mjs";
+import { ANIMAL_GROUPS, CATEGORIES, LEVELS, LIST_CATEGORIES, MARKER_TYPES, openTracker, VEHICLE_CLASSES } from "../lib/tracker.mjs";
 import readline from "node:readline";
 
 const tracker = openTracker(savePaths());
@@ -67,21 +68,23 @@ const TOOLS = [
       spoilers,
     } } },
   { name: "list_items",
-    description: "List missions, side missions, Strangers & Freaks, random events, one-time pickups, unique weapons (weapon), Kenton's dive sites (treasure), collectibles, stunts, 100% requirements and trophies, with progress, deadline, sources and confidence. Trophies and 100% requirements are separate categories, because their targets differ. Names from later chapters are hidden.",
+    description: "List missions, side missions, Strangers & Freaks, random events, one-time pickups, unique weapons (weapon), Kenton's dive sites (treasure), collectibles, stunts, 100% requirements and trophies, with progress, deadline, sources and confidence. Trophies and 100% requirements are separate categories, because their targets differ. The 480 collectible cards are the category card, with the set, region, location and needs (a locked door, a boat) of each. They only come along with a set, region, search or that category. For the cards near the user, send category card, status todo and the region. Names from later chapters are hidden.",
     inputSchema: { type: "object", properties: {
-      search: { type: "string", description: "Words from the name or the map label" },
-      category: { type: "string", enum: CATEGORIES }, chapter: { type: "integer", minimum: 1, maximum: 5 },
+      search: { type: "string", description: "Words from the name or the map label. For a card also the color, the set and the number" },
+      set: { type: "string", description: "Only the cards of this set, by name or id, such as Pounders" },
+      category: { type: "string", enum: LIST_CATEGORIES }, chapter: { type: "integer", minimum: 1, maximum: 5 },
       status: { type: "string", enum: ["done", "todo"] }, missable: { type: "boolean" }, countsToward100: { type: "boolean" },
-      region: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 400, default: 25 }, spoilers,
+      region: { type: "string", description: "Part of the region, such as Key Lento, Keys, Grassrivers or Vice City" }, limit: { type: "integer", minimum: 1, maximum: 480, default: 25 }, spoilers,
     } } },
   { name: "mark_done",
-    description: "Mark a mission or any other item done in the shared save, by name, map label or id. For an item with a target, count sets the number the game shows (12 of 50, or dollars) and add raises it. Without either, the item is complete. Set up_to_here=true to also mark every mission before it. If the name fits several entries, nothing is saved and the candidates come back: ask the user which one. nowClosed lists undone things the mission closed: ask whether the user did them.",
+    description: "Mark a mission, a collectible card or any other item done in the shared save, by name, map label or id. A card takes its color and set too, such as Laki Maivia bronze, and raises the count of its set. For an item with a target, count sets the number the game shows (12 of 50, or dollars) and add raises it. Without either, the item is complete. Set up_to_here=true to also mark every mission before it. If the name fits several entries, nothing is saved and the candidates come back: ask the user which one. An answer that a set has cards without a name also saves nothing: ask whether this card was already counted, then send already_counted. nowClosed lists undone things the mission closed: ask whether the user did them.",
     inputSchema: { type: "object", properties: {
       mission: { type: "string", description: "Name, map label or id of a mission or item" },
       item: { type: "string", description: "Same as mission" },
       count: { type: "integer", minimum: 0, description: "The total so far, as the game shows it" },
       add: { type: "integer", description: "How many more since the last time" },
       undetected: { type: "boolean", description: "For a mission: whether the user finished it without being seen. Leave it out if the user did not say." },
+      already_counted: { type: "boolean", description: "For a card of a set whose typed count has cards without a name: true when this card is one of them, false when it is new. Ask the user." },
       up_to_here: { type: "boolean", default: false }, spoilers } } },
   { name: "set_status",
     description: "Record the relationship level, a criminal profile or money, and get the best-ending dashboard: on track or at risk, why, and what is still missing. Send only what the user told you. Without any field it changes nothing and only answers. The thresholds come from fan guides, not from Rockstar: say so. If a profile has an alarm, tell the user first.",
@@ -117,7 +120,7 @@ const TOOLS = [
       x: { type: "number", minimum: 0, maximum: 1000 },
       y: { type: "number", minimum: 0, maximum: 1000 } } } },
   { name: "mark_undone",
-    description: "Mark a mission or item not done, by name, map label or id. An item with a count goes back to 0, and the answer has the previous count.",
+    description: "Mark a mission or item not done, by name, map label or id. An item with a count goes back to 0, and the answer has the previous count. A card lowers the count of its set by one.",
     inputSchema: { type: "object", properties: {
       mission: { type: "string", description: "Name, map label or id of a mission or item" },
       item: { type: "string", description: "Same as mission" }, spoilers } } },
@@ -154,13 +157,13 @@ function callTool(name, args = {}) {
     case "mark_done": case "mark_undone":
       return { progressFile: tracker.progressPath,
         ...tracker.setDone(args.mission ?? args.item, name === "mark_done", { upToHere: args.up_to_here === true, spoilers: args.spoilers,
-          ...(name === "mark_done" && { count: args.count, add: args.add, undetected: args.undetected }) }) };
+          ...(name === "mark_done" && { count: args.count, add: args.add, undetected: args.undetected, alreadyCounted: args.already_counted }) }) };
     case "set_status": { const { spoilers: ask, ...fields } = args; return tracker.setStatus(fields, { spoilers: ask }); }
     case "log_choice": return tracker.logChoice(args, { spoilers: args.spoilers });
     case "whats_missable": return tracker.whatsMissable(args);
     case "list_items": {
       const items = tracker.listItems(args);
-      return { total: items.length, items: items.slice(0, Math.min(Math.max(Number(args.limit) || 25, 1), 400)) };
+      return { total: items.length, items: items.slice(0, Math.min(Math.max(Number(args.limit) || 25, 1), 480)) };
     }
     case "get_progress_history":
       return { progressFile: tracker.progressPath, progress: tracker.summary(), history: tracker.history() };

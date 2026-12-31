@@ -444,3 +444,103 @@ test("openapi.json lists every API path the server answers", async () => {
   const described = Object.entries(spec.paths).flatMap(([path, ops]) => Object.keys(ops).filter(m => m !== "parameters").map(m => `${m.toUpperCase()} ${path}`));
   assert.deepEqual(described.sort(), served.sort());
 });
+
+const PANIC = "los-santos-panic-cards", POUNDERS = "los-santos-pounders-cards";
+/** Return a server on an old save that has one card counted in two sets, without a name. */
+function oldCardSave() {
+  const paths = tempPaths();
+  writeFileSync(paths.progressPath, JSON.stringify({ schemaVersion: 2, done: ["prologue"], counts: { [PANIC]: 1, [POUNDERS]: 1 } }));
+  return serve({ paths });
+}
+
+test("an old save with typed card counts reads the same, and a tick asks before it counts a card twice", async () => {
+  const { paths, call } = await oldCardSave(), tool = mcp(paths), saved = () => JSON.parse(readFileSync(paths.progressPath, "utf8"));
+  const set = async id => (await call("GET", `/api/items/${id}`)).body, before = saved();
+  for (const id of [PANIC, POUNDERS]) assert.deepEqual([(await set(id)).count, (await set(id)).typed], [1, 1]);
+  assert.deepEqual(saved(), before, "reading changes nothing");
+
+  const asked = await call("PUT", "/api/items/Laki Maivia bronze/done", {});
+  assert.deepEqual([asked.status, asked.body.needs, asked.body.unnamed], [409, "alreadyCounted", 1]);
+  assert.match((await tool("mark_done", { item: "Laki Maivia bronze" })).data, /already counted/);
+  assert.deepEqual(saved(), before, "the question saves nothing");
+
+  const same = (await call("PUT", "/api/items/Laki Maivia bronze/done", { alreadyCounted: true })).body;
+  assert.deepEqual([same.item.done, same.item.region, same.set.count, same.set.typed, same.previousSet.count], [true, "Cottonmouth Lake, Mariana County", 1, 0, 1]);
+  const fresh = (await tool("mark_done", { item: "Carl Camp", already_counted: false })).data;
+  assert.deepEqual([fresh.set.count, fresh.set.fromLog, fresh.set.typed], [2, 1, 1], "a typed count plus a new tick");
+  assert.deepEqual([(await set(PANIC)).count, (await set(POUNDERS)).count], [2, 1]);
+});
+
+test("a card counts once, whatever is ticked, typed or merged, and in any order", async () => {
+  const { call } = await serve(), id = n => `card-los-santos-panic-${n}`;
+  const tick = async (n, body = {}) => (await call("PUT", `/api/items/${id(n)}/done`, body)).body.set, untick = async n => (await call("DELETE", `/api/items/${id(n)}/done`)).body.set;
+  const type = async count => (await call("PUT", `/api/items/${PANIC}/count`, { count })).body.item;
+  assert.equal((await tick(1)).count, 1);
+  assert.equal((await tick(1)).count, 1, "the same card twice");
+  assert.equal((await tick(2)).count, 2);
+  assert.deepEqual([(await type(5)).count, (await type(5)).typed], [5, 3], "the typed total has the ticked cards in it");
+  assert.equal((await type(1)).count, 2, "a typed number cannot take away a ticked card");
+  await type(5);
+  assert.equal((await tick(3, { alreadyCounted: true })).count, 5);
+  assert.equal((await tick(4, { alreadyCounted: false })).count, 6);
+  assert.deepEqual([(await untick(4)).count, (await untick(4)).count], [5, 5], "a card that is not ticked takes nothing away");
+  const mine = (await call("GET", "/api/export")).body;
+
+  const other = await serve(), otherTick = n => other.call("PUT", `/api/items/${id(n)}/done`, {});
+  for (const n of [1, 2, 3]) await otherTick(n);
+  await other.call("POST", "/api/import?mode=merge", mine);
+  assert.equal((await other.call("GET", `/api/items/${PANIC}`)).body.count, 5, "merging adds no card that both saves have");
+
+  assert.equal((await type(24)).done, true);
+  assert.equal((await call("GET", `/api/items?set=panic&status=done`)).body.count, 24, "a full set has every card");
+  assert.equal((await tick(9)).count, 24, "a full set does not grow");
+  const almost = await untick(7);
+  assert.deepEqual([almost.count, almost.typed], [23, 0]);
+  assert.deepEqual((await call("GET", `/api/items?set=panic&status=todo`)).body.items.map(c => c.number), [7]);
+  assert.equal((await call("PUT", `/api/items/${id(1)}/count`, { count: 1 })).status, 400);
+});
+
+test("a card name that fits several cards or other entries returns the candidates", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const several = (await tool("mark_done", { item: "Laki Maivia" })).data;
+  assert.equal(several.ambiguous, true);
+  assert.deepEqual(several.candidates.map(c => [c.name, c.setName, c.region]), [["Laki Maivia (Bronze)", "Los Santos Pounders cards", "Cottonmouth Lake, Mariana County"],
+    ["Laki Maivia (Silver)", "Los Santos Pounders cards", "Ocean Beach, Vice Beach"], ["Laki Maivia (Gold)", "Los Santos Pounders cards", "Casanova Island, Vice Beach"]]);
+  assert.deepEqual((await call("PUT", "/api/items/Crystal/done", {})).body.candidates.map(c => c.setName), ["America's Next Top Hooker cards", "Delights Dancers cards"]);
+  assert.deepEqual((await call("PUT", "/api/items/Lucky/done", {})).body.candidates.map(c => c.category), ["random-event", "card"]);
+  assert.deepEqual((await call("GET", "/api/export")).body.done, [], "nothing was saved");
+  assert.equal((await tool("mark_done", { item: "Pounders 19" })).data.item.name, "Laki Maivia (Bronze)");
+  assert.equal((await tool("mark_undone", { item: "Laki Maivia bronze" })).data.set.count, 0);
+  assert.equal((await call("GET", "/api/items/Los Santos Pounders cards")).body.category, "collectible", "the name of a set is the set");
+});
+
+test("cards can be listed by region, set and status, and a card from a later chapter stays hidden", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), list = async q => (await call("GET", `/api/items?${q}`)).body.items;
+  const near = { category: "card", status: "todo", region: "Key Lento", limit: 480 };
+  const open = (await tool("list_items", near)).data.items;
+  assert.ok(open.length > 10 && open.every(c => c.region.startsWith("Key Lento") && c.location && !c.done));
+  await tool("mark_done", { item: "Carl Kasey" });
+  assert.deepEqual((await tool("list_items", near)).data.items.map(c => c.id), open.map(c => c.id).filter(id => id !== "card-vice-city-narcos-2"));
+  assert.ok((await list("region=keys&category=card")).length > open.length && (await list("region=grassrivers&category=card")).length > 5);
+  assert.ok((await list("region=Key Lento")).some(i => i.category === "card") && (await list("region=Key Lento")).some(i => i.category !== "card"));
+  assert.equal((await list("")).filter(i => i.category === "card").length, 0, "the plain list stays as it was");
+  assert.equal((await list("set=Backyard Wrestling")).length, 12);
+  assert.equal((await call("GET", "/api/items?set=nothing")).status, 404);
+
+  const later = async q => (await list(`set=delights&${q}`)).find(c => c.number === 15);
+  assert.deepEqual([(await later("")).name, (await later("")).location, (await later("spoilers=1")).name], ["Hidden card", undefined, "Officer XXX (Jason)"]);
+  assert.ok(!JSON.stringify((await call("GET", "/api/catalog")).body).includes("Officer XXX"));
+  assert.equal((await call("GET", "/api/items?search=officer")).body.count, 0);
+});
+
+test("ticked cards and typed counts come back after an export and an import", async () => {
+  const first = await oldCardSave();
+  await first.call("PUT", "/api/items/Carl Camp/done", { alreadyCounted: false });
+  await first.call("PUT", "/api/items/Bryson Powers/done", {});
+  const saved = (await first.call("GET", "/api/export")).body, second = await serve();
+  assert.equal((await second.call("POST", "/api/import", saved)).status, 200);
+  assert.deepEqual({ ...(await second.call("GET", "/api/export")).body, exportedAt: 0 }, { ...saved, exportedAt: 0 });
+  const counts = [PANIC, POUNDERS, "vice-city-narcos-cards"].map(async id => (await second.call("GET", `/api/items/${id}`)).body.count);
+  assert.deepEqual(await Promise.all(counts), [2, 1, 1]);
+  assert.deepEqual((await second.call("GET", "/api/state")).body.cards.sort(), ["card-los-santos-panic-1", "card-vice-city-narcos-1"]);
+});
