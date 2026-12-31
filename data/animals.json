@@ -4,7 +4,8 @@
 "sources": {
 "powerpyx-animals": {"title": "PowerPyx, GTA 6 All Animals", "url": "https://www.powerpyx.com/gta-6-all-animals/", "accessed": "2026-12-31"},
 "dexerto-animals": {"title": "Dexerto, GTA 6 Animals", "url": "https://www.dexerto.com/wikis/gta-6/animals/", "accessed": "2026-12-31"},
-"gta-wiki-animals": {"title": "GTA Wiki, Animals in GTA VI", "url": "https://gta.wiki/w/Animals_in_GTA_VI", "accessed": "2026-12-31"}
+"gta-wiki-animals": {"title": "GTA Wiki, Animals in GTA VI", "url": "https://gta.wiki/w/Animals_in_GTA_VI", "accessed": "2026-12-31"},
+"gtascoop-animals": {"title": "GTA Scoop, GTA 6 Hunting and Fishing Guide", "url": "https://gtascoop.com/guides/gta-6-animals-hunting-fishing/", "accessed": "2026-12-31"}
 },
 "animals": [
 {"id": "ani-albino-american-alligator", "name": "Albino American Alligator", "group": "Hunting", "habitat": "Wetland", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},
@@ -77,7 +78,7 @@
 {"id": "ani-black-grouper", "name": "Black Grouper", "group": "Fish", "habitat": "Marine", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},
 {"id": "ani-bluegill", "name": "Bluegill", "group": "Fish", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},
 {"id": "ani-bluestriped-grunt", "name": "Bluestriped Grunt", "group": "Fish", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},
-{"id": "ani-candy-fish", "name": "Candy Fish", "group": "Fish", "sources": ["powerpyx-animals"], "confidence": "unverified"},
+{"id": "ani-candy-fish", "name": "Candy Fish", "group": "Fish", "sources": ["powerpyx-animals", "gtascoop-animals"], "confidence": "confirmed"},
 {"id": "ani-channel-catfish", "name": "Channel Catfish", "group": "Fish", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},
 {"id": "ani-cobia", "name": "Cobia", "group": "Fish", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},
 {"id": "ani-common-snook", "name": "Common Snook", "group": "Fish", "sources": ["powerpyx-animals", "dexerto-animals", "gta-wiki-animals"], "confidence": "confirmed"},

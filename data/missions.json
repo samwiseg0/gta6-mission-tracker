@@ -58,6 +58,11 @@
       "url": "https://www.gamebrief.net/gta-6/gta-6-stealth-guide",
       "accessed": "2026-12-31"
     },
+    "gtaplaybook-donnie": {
+      "title": "GTA Playbook, Clean Up After Donnie",
+      "url": "https://gtaplaybook.com/gta6/answers/clean-up-after-donnie/",
+      "accessed": "2026-12-31"
+    },
     "beatcopgame-donnie": {
       "title": "BeatCopGame, Clean Up After Donnie Mission Guide",
       "url": "https://beatcopgame.com/gta-6-clean-up-after-donnie-mission-guide/",
@@ -349,27 +354,33 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "The package at the jetty is empty. The cocaine is in the shack down the river.",
+        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
       ],
       "mapLabel": "Donnie's Drop",
-      "stealthPossible": "partly",
-      "forcedCombat": "Two more Kingfishers can come by airboat after you leave the shack.",
-      "stealthTip": "Do not talk to the three at the shack, because every answer ends in a fight. Take them from behind. There is a sniper rifle inside for the airboat.",
+      "stealthPossible": "yes",
+      "forcedCombat": null,
+      "stealthTip": "Land before the shack or walk around it, and climb over the railing at the back. The package is in the cooler under the window. Do not talk to the three men, because every answer ends in a fight. If one is in the way, take him from behind. A fight brings two more by airboat.",
       "stealthSources": [
         "powerpyx-walkthrough",
         "vgc-walkthrough",
         "metaforge-walkthrough",
-        "beatcopgame-donnie"
+        "beatcopgame-donnie",
+        "gtaplaybook-donnie"
       ],
       "stealthConfidence": "disputed",
       "stealthClaims": [
+        {
+          "source": "GTA Playbook",
+          "says": "no shot needed, played on PS5"
+        },
         {
           "source": "Video Games Chronicle",
           "says": "the gang always turns hostile"
         },
         {
           "source": "BeatCopGame",
-          "says": "take all three from behind"
+          "says": "take all three from behind, then two more come by airboat"
         }
       ]
     },

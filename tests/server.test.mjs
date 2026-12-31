@@ -417,7 +417,7 @@ test("whats_missable says what closes, how soon and with which mission", async (
 test("a mission has stealth notes and remembers whether it was done unseen", async () => {
   const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
   const { data } = await tool("mark_done", { mission: "Clean Up After Donnie", undetected: true });
-  assert.deepEqual([data.item.iWasUndetected, data.item.stealthPossible, data.item.done], [true, "partly", true]);
+  assert.deepEqual([data.item.iWasUndetected, data.item.stealthPossible, data.item.done], [true, "yes", true]);
   assert.equal((await get("prologue")).stealthPossible, "unknown");
   assert.equal((await call("PUT", "/api/items/gone-fishing/undetected", { undetected: false })).body.item.iWasUndetected, false);
   assert.deepEqual([(await get("gone-fishing")).iWasUndetected, (await get("gone-fishing")).done], [false, false]);

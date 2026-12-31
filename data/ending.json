@@ -42,6 +42,21 @@
       "title": "Sources of the first data set, see SOURCES.md",
       "url": "SOURCES.md",
       "accessed": "2026-12-15"
+    },
+    "powerpyx-endings": {
+      "title": "PowerPyx, GTA 6 All Endings",
+      "url": "https://www.powerpyx.com/gta-6-all-endings-guide/",
+      "accessed": "2026-12-31"
+    },
+    "metaforge-relationship": {
+      "title": "MetaForge, GTA 6 Relationship Guide",
+      "url": "https://metaforge.app/gta-6/gta-6-relationship-guide-jason-lucia",
+      "accessed": "2026-12-31"
+    },
+    "gtatop-stealth": {
+      "title": "GTA Top, GTA 6 Stealth and Non-Lethal Weapons",
+      "url": "https://gta-top.com/en/guides/gta-6-stealth-non-lethal",
+      "accessed": "2026-12-31"
     }
   },
   "relationship": {
@@ -53,12 +68,14 @@
     ],
     "target": 4,
     "note": "Most guides want level 4. Timesaver says level 3 is enough. Some guides call level 2 Partners in Crime.",
-    "tip": "Both of them have to make an effort. Go out together, answer texts, hold hands, sleep at home, and play as the one you use less.",
+    "tip": "Both of them have to make an effort. Pick every prompt with a heart. Go out together, answer texts, hold hands, sleep at home, and play as the one you use less.",
     "sources": [
       "timesaver-endings",
       "neon-endings",
       "gamesgg-ending",
-      "neon-relationship"
+      "neon-relationship",
+      "powerpyx-endings",
+      "metaforge-relationship"
     ],
     "confidence": "disputed"
   },
@@ -71,14 +88,16 @@
       "Irredeemable"
     ],
     "target": "Professional",
-    "note": "Professional is the safe target. Timesaver and NeonLightsMedia say Hardened is enough for both. One of them at Violent or worse is not.",
+    "note": "Professional is the safe target. Timesaver and NeonLightsMedia say Hardened is enough for both, PowerPyx asks for Professional. One of them at Violent or worse is not enough.",
     "tip": "Choke people from behind, shoot arms and legs, leave people who are down alone, and do not hurt civilians or animals.",
     "sources": [
       "timesaver-endings",
       "neon-endings",
       "loadout-endings",
       "vgc-profile",
-      "pindrop-profile"
+      "pindrop-profile",
+      "powerpyx-endings",
+      "gtatop-stealth"
     ],
     "confidence": "disputed"
   },
