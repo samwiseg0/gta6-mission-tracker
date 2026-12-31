@@ -427,6 +427,11 @@ test("a side mission is not available before it opens, and an unknown start says
   assert.deepEqual([open.available, open.missionsAway, (await get("ring-the-bell")).available], [true, 0, true]);
   await call("PUT", "/api/items/swamped/done", {});
   assert.deepEqual([(await get("ring-the-bell")).closed, await bell()], [true, undefined]);
+  // The prize needs the mission itself, not only the chapter. No guide gives it a deadline.
+  assert.equal((await get("rusty-anchor-t-shirt-and-cap")).available, false);
+  await call("PUT", "/api/items/ring-the-bell/done", {});
+  const prize = await get("rusty-anchor-t-shirt-and-cap");
+  assert.deepEqual([prize.available, prize.opensAfter.name, prize.missable, prize.deadline], [true, "Ring the Bell!", true, null]);
   // One errand can open the next one.
   assert.deepEqual([(await get("steal-the-scooter")).available, (await get("steal-the-scooter")).opensAfter.name], [false, "Get Shirley's Rum"]);
   await call("PUT", "/api/items/get-shirleys-rum/done", {});
@@ -436,6 +441,27 @@ test("a side mission is not available before it opens, and an unknown start says
   assert.ok((await tool("whats_missable")).data.noKnownDeadline.every(i => i.available !== null || i.opensAfter === "unknown"), "an entry without a chapter says it too");
   const { alsoOpen } = (await tool("next_up", { limit: 25 })).data;
   assert.ok(alsoOpen.length && alsoOpen.every(i => i.available === true));
+});
+
+test("one call lists the guns, or the gold guns, that the player can get now", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), junkyard = "wpn-marabunta-grande-kz-59";
+  const rest = async query => (await call("GET", `/api/items?category=weapon&${query}`)).body.items.map(i => i.id);
+  assert.deepEqual([(await call("GET", `/api/items/${junkyard}`)).body.available, await rest("available=true")], [false, []]);
+  await call("PUT", "/api/items/gone-fishing/done", { upToHere: true });
+  assert.equal((await call("GET", `/api/items/${junkyard}`)).body.available, true);
+  assert.ok(!(await rest("gold=true&available=true")).includes("wpn-moneymaker-w-10"), "a store gun needs the bank account first");
+  await call("PUT", "/api/items/day-release/done", { upToHere: true });
+  const now = await rest("gold=true&available=true");
+  assert.deepEqual(now.sort(), ["wpn-kingpin-heathen", "wpn-la-polilla-negra-kz-59", "wpn-la-polilla-negra-vf-g1", junkyard, "wpn-moneymaker-w-10"]);
+  const { items: same } = (await tool("list_items", { category: "weapon", gold: true, available: "true" })).data;
+  assert.deepEqual(same.map(i => i.id).sort(), now);
+  assert.ok((await rest("gold=true&available=unknown")).includes("wpn-the-guardian-es18"));
+  await call("PUT", `/api/items/${junkyard}/done`, {});
+  assert.ok(!(await rest("available=true")).includes(junkyard), "a gun the player has is not offered again");
+  assert.ok((await rest("available=false")).includes("donnies-hl-38"));
+  await call("PUT", "/api/items/don-gone/done", { upToHere: true });
+  assert.ok(!(await rest("available=true")).includes("donnies-hl-38"), "a closed gun is not offered");
+  assert.ok(!(await call("GET", "/api/items?available=unknown")).body.items.some(i => i.category === "mission" || i.hidden));
 });
 
 test("a strand opens one mission at a time, and a start the guides disagree on stays unknown", async () => {

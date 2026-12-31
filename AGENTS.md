@@ -19,11 +19,14 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   Each item: `id`, `category`, `name`, `chapter` (null when no guide says),
   `region`, `missable`, `deadline` (id of the mission that closes it),
   `deadlineWhen` (before|during), `opensAfter` (id of the mission or item that opens it, a list
-  of ids when all of them must be done, or `"unknown"`; every `optional` and `stranger` entry needs one), `countsToward100`, `sources` (keys of the
+  of ids when all of them must be done, or `"unknown"`; every `optional` and `stranger` entry
+  needs one, and so does every `weapon` that does not open with its chapter), `countsToward100`, `sources` (keys of the
   `sources` map), `confidence`. Items with a count have `target`, `of` (how many
   exist) and sometimes `unit: "$"`. `from` says which other entries feed the
   count. `claims` lists what each guide says when they differ. Unique weapons are
   the category `weapon`, and Kenton's sets with the Island Dreams wreck are `treasure`.
+  A weapon with a gold finish has `gold`: `full`, or `part` when only some parts are gold. The gold
+  icon that the game shows on every unique weapon does not count.
 - `data/cards.json` — the 480 collectible cards of the 18 sets in `data/items.json`
   (`from: "cards"`). Each card: `id`, `set`, `number` (its place in the set), `name`,
   `variant` (the color, or Standard), `region` ("Key Lento, Leonida Keys"), `location`,
@@ -90,6 +93,10 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
    Do not send the user to an item with `available: false`. Say what `opensAfter` names.
    When it is a list, all of them must be done first.
    With `opensAfter: "unknown"`, say that its start is unknown.
+   For "which guns can I get now?", call `list_items` once with `category: "weapon"`,
+   `available: "true"` and `limit: 130`. Add `gold: true` for the gold ones, and say which are only
+   part gold. The notes say whether a place is guarded. `available: "unknown"` lists the
+   guns whose start the guides do not agree on. Offer those as worth a look, not as open.
 4. "Best way" questions: answer from `best_way` + `warnings.json` +
    `docs/best-way-to-play.md`, spoiler-light, and flag unsourced/uncertain tips.
 

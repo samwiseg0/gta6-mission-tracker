@@ -78,7 +78,7 @@ const bar = (n, of, label) => `<div class="progress" role="progressbar" aria-lab
 const STEALTH = { yes: "You can stay out of the fight.", partly: "You can do part of it quietly.", no: "You cannot do it quietly." };
 /** The stealth notes of a mission, or nothing when no guide says. */
 const stealth = m => !STEALTH[m.stealthPossible] ? "" : `<p><b>Stealth:</b> ${STEALTH[m.stealthPossible]}${m.stealthConfidence === "confirmed" ? "" : ` <span class="tag opt">${m.stealthConfidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}</p>
-  ${list([m.forcedCombat && `Always happens: ${esc(m.forcedCombat)}`, esc(m.stealthTip), m.stealthClaims && `Guides differ: ${m.stealthClaims.map(c => `${esc(c.source)} says ${esc(c.says)}`).join(", ")}`,
+  ${list([m.forcedCombat && `Always happens: ${esc(m.forcedCombat)}`, esc(m.stealthTip), m.stealthClaims && `Guides differ: ${m.stealthClaims.map(c => `${esc(c.source)} ${c.source.includes(" and ") ? "say" : "says"} ${esc(c.says)}`).join(", ")}`,
     `Sources: ${links(m.stealthSources)}`].filter(Boolean))}`;
 const links = keys => keys.map(k => `<a href="${esc(S.sources[k].url)}" target="_blank" rel="noopener noreferrer">${esc(S.sources[k].title)}</a>`).join("; ");
 
@@ -113,7 +113,7 @@ function cardRow(c, inSearch) {
 function itemRow(i, where) {
   const id = `${where}-${i.id}`, show = n => i.unit === "$" ? money(n) : n.toLocaleString("en-US");
   const noTag = i.done || ("csg".includes(where) && i.deadlineWhen === "before"); // the heading above already names the mission
-  const name = `${esc(i.name)} ${noTag ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
+  const name = `${esc(i.name)} ${i.gold ? `<span class="tag gold">${i.gold === "full" ? "Gold" : "Part gold"}</span>` : ""} ${noTag ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
     ${i.done || i.closed || i.available || !startText(i) || ["requirement", "trophy"].includes(i.category) ? "" : `<span class="tag opt">${startText(i)}</span>`}
     ${i.confidence === "confirmed" ? "" : `<span class="tag opt">${i.confidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}
     ${i.mapLabel ? `<br><span class="hint">On the map: ${esc(i.mapLabel)}</span>` : ""}`;
@@ -126,7 +126,7 @@ function itemRow(i, where) {
   const facts = [i.region && `Where: ${esc(i.region)}`, i.strand && `Story of ${esc(i.strand)}`, i.character && `Play as ${esc(i.character)}`,
     startText(i), i.of > i.target && `The game has ${show(i.of)}. You need ${show(i.target)}.`,
     i.fromLog > 0 && i.typed > 0 && !cards.length && `${show(i.fromLog)} from your other entries and ${show(i.typed)} typed in`, i.automatic && "Ticked because what it depends on is done",
-    i.claims && `Guides differ: ${i.claims.map(c => `${esc(c.source)} says ${esc(c.says)}`).join(", ")}`].filter(Boolean);
+    i.claims && `Guides differ: ${i.claims.map(c => `${esc(c.source)} ${c.source.includes(" and ") ? "say" : "says"} ${esc(c.says)}`).join(", ")}`].filter(Boolean);
   return `<li class="${i.done ? "done" : ""}">${row}
     <details class="more" data-k="${id}"><summary aria-label="${cards.length ? "Cards in" : "Details for"} ${esc(i.name)}">${cards.length ? "Cards" : "Details"}</summary>
       ${i.notes ? `<p>${esc(i.notes)}</p>` : ""}${facts.length ? list(facts) : ""}
