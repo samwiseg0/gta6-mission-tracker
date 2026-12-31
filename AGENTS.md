@@ -11,20 +11,28 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   story missions and short story tasks (`countsAsMain: false`). Each mission:
   `id`, `name`, `chapter`, `order` (global sequence), `mainOrder` (1–91 or
   null), `character`, `gate` (gate id or null), `notes`, `best_way` (array of
-  mechanical tips).
+  mechanical tips), `mapLabel` (what the game map shows, " / " between two labels).
+- `data/items.json` — side content, the 100% list (`requirement`) and trophies.
+  Each item: `id`, `category`, `name`, `chapter` (null when no guide says),
+  `region`, `missable`, `deadline` (id of the mission that closes it),
+  `deadlineWhen` (before|during), `countsToward100`, `sources` (keys of the
+  `sources` map), `confidence`. Items with a count have `target`, `of` (how many
+  exist) and sometimes `unit: "$"`. `from` says which other entries feed the
+  count. `claims` lists what each guide says when they differ.
 - `data/warnings.json` — chapter gates: `triggerMissionId`, `trigger`,
   `lost`, `kept`, `checklist`, `missables` (with deadlines), `disagreements`.
 - `data/data.js` — generated from the JSON. Never edit by hand; after editing
   JSON run `node scripts/sync-data.mjs`.
 - `lib/store.mjs` — the shared save: lock, atomic write, migration, import.
-  `lib/tracker.mjs` — every operation the API and the MCP tools offer.
+  `lib/items.mjs` — how far each item is. `lib/tracker.mjs` — every operation the
+  API and the MCP tools offer.
 - `server.mjs` — web page, REST API and live updates. `openapi.json` describes
   every API path, and a test checks that it matches the server.
 - `index.html` / `app.js` / `styles.css` — the page, without dependencies (tabs:
   Next Up / Missions / Log / Warnings / More). Photos stay in the browser.
 - `mcp/server.mjs` — dependency-free MCP server (stdio). Tools:
-  `list_missions`, `get_warnings`, `next_up`, `mark_done`, `mark_undone`,
-  `get_progress_history`, `list_markers`, `add_marker`, `log_vehicle`,
+  `list_missions`, `list_items`, `get_warnings`, `next_up`, `mark_done`,
+  `mark_undone`, `get_progress_history`, `list_markers`, `add_marker`, `log_vehicle`,
   `log_animal`.
 - `progress.json` — the user's save (may not exist yet, which means 0%). Change it
   through the tools or the API, never by hand while the server runs. Format:
@@ -38,9 +46,9 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   fates, no endings, no "what happens in this mission" beyond mechanical prep
   already in `best_way`/`notes`.
 - If the user asks for spoilers, that is their call — but do not volunteer them.
-- Tools and API hide mission names from chapters the user has not reached. Pass
+- Tools and API hide names from chapters the user has not reached. Pass
   `spoilers` only when the user asks for it, and do not read the names from
-  `data/missions.json` to get around this.
+  `data/missions.json` or `data/items.json` to get around this.
 - Flag uncertainty: where `disagreements` exist or a `best_way` entry says it is
   general prep, say so instead of presenting it as verified mission detail.
 
@@ -51,15 +59,22 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
    finished and pass it as `last_completed`, or offer to record it.
 2. Without MCP or the API, compute from JSON: next not-done main mission, the
    nearest gate at/after it, main missions until that gate.
-3. Answer with: next mission + its `best_way`, distance to the nearest gate,
-   that gate's checklist items not yet done, and any missables whose deadline
-   is sooner than the gate (e.g. Ring the Bell! before Swamped, Bad Driver!
-   before Power Play). Keep it short; collapse detail.
+3. Lead with `warning` and `closesNext`, the undone things that starting the next
+   mission closes. Then give the next mission with its map label and `best_way`,
+   what is in `closesSoon`, the distance to the nearest gate and that gate's
+   checklist items not yet done. Keep it short; collapse detail.
 4. "Best way" questions: answer from `best_way` + `warnings.json` +
    `docs/best-way-to-play.md`, spoiler-light, and flag unsourced/uncertain tips.
 
 ## Recording what the user tells you
 
+- "Scooter done" is `mark_done` with `item: "scooter"`. It takes a name, a map
+  label or an id, and any words of a name that fit only one entry.
+- For a count, pass the total the user reads in the game as `count`, or the new
+  ones as `add`. Without either, `mark_done` sets the full target.
+- If the answer has `nowClosed`, ask whether the user did those things. They may
+  only be missing a tick.
+- Say so when an item is `unverified` or `disputed`.
 - "Scanned a Coquette" is `log_vehicle`, "studied a heron" is `log_animal`. Only
   the name is required. Record it at once, then mention what is still missing.
 - Do not guess `isBaseModel`. Leave it out when the user did not say.
@@ -84,13 +99,16 @@ Users may hand you a photo of their save/progress screen or map.
 
 ## Updating mission data
 
-- Edit only `data/missions.json` / `data/warnings.json`, then run
+- Edit only `data/missions.json`, `data/warnings.json` and `data/items.json`, then run
   `node scripts/sync-data.mjs` and `npm test`.
 - Keep `order` gapless, `mainOrder` 1–91 gapless, ids stable (progress files
   reference them — never rename an id).
 - Cite new facts in `SOURCES.md` with URL + access date. Record guide
   disagreements in `disagreements`/`notes` instead of silently picking one.
-- Do not invent missions, tips, or deadlines. Unsourced `best_way` entries must
+- A new item needs two independent sources to be `confirmed`. With one source it is
+  `unverified`. When sources give different numbers it is `disputed`: list each
+  one in `claims` and use the higher number as `target`.
+- Do not invent missions, items, counts, tips, or deadlines. Unsourced `best_way` entries must
   say they are general prep.
 - No game assets, no personal data, no seeded progress: shipped state is 0%.
 
@@ -99,4 +117,4 @@ Users may hand you a photo of their save/progress screen or map.
 `npm test` runs `tests/validate.mjs` (counts, cross-refs, data.js sync, 0%
 example), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server) and
 `tests/server.test.mjs` (API, migration, token, simultaneous writes, hidden
-names). All must pass before committing data or code changes.
+names, counts and deadlines). All must pass before committing data or code changes.
