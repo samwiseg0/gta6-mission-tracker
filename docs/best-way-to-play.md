@@ -49,7 +49,7 @@ in the web app; gate checklists live in `data/warnings.json`.
 ## Progress-photo routine
 
 - After a session, photograph the save/progress screen and update the tracker
-  (Photos/Map tab: type the %, last mission, checking/cash; confirm; it logs
+  (More tab: type the %, last mission, checking/cash; confirm; it logs
   history and marks missions done). Or hand the photo to your AI client and
   import the JSON it writes — confirm its reading first either way.
 - Photograph the map when markers pile up and chart pins (type, label, linked

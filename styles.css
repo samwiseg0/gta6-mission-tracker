@@ -16,6 +16,7 @@ a{color:var(--accent)}
 .eyebrow{color:var(--accent);font-size:.85rem;font-weight:600;margin:0}
 .summary{display:flex;flex-wrap:wrap;gap:6px}
 .chip{background:var(--card);border:1px solid var(--border);border-radius:99px;padding:3px 10px;font-size:.85rem}
+@media (max-width:848px){#login{margin:10px 14px}}
 .banner{background:#2a1e10;border:1px solid var(--warn);border-radius:10px;padding:10px 14px;margin:10px 14px}
 .card,details.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:10px 0}
 .card.next h2{font-size:1.5rem}
@@ -78,6 +79,7 @@ ul.missions>li:last-child{border-bottom:0}
 #toast span{flex:1}
 #toast button{background:none;border:0;color:#a80f45;font-weight:600;white-space:nowrap}
 dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:14px}
+dialog h2:focus{outline:0}
 dialog::backdrop{background:#000a}
 
 .photo{max-width:100%;border-radius:10px;margin:10px 0;display:block}

@@ -57,6 +57,19 @@ guide-reported; disagreements are recorded in the data.
 Where no mission-specific tip was reliably sourced, `best_way` in
 `data/missions.json` contains general chapter prep and says so.
 
+## Vehicle and animal logs
+
+- Targets (200 of 277 base models, 100 of 255 animals), vehicle classes, animal
+  groups, "driving once also logs it", and the scan and study buttons:
+  PowerPyx, "GTA 6 All Vehicles (Cars)", https://www.powerpyx.com/gta-6-all-vehicles-cars/ ;
+  "GTA 6 All Animals", https://www.powerpyx.com/gta-6-all-animals/ ;
+  "GTA 6 100% Completion Checklist & Guide",
+  https://www.powerpyx.com/gta-6-100-completion-checklist-guide/ .
+- Study buttons and the 255 total: The Droid Guy, which cites GamesRadar,
+  https://thedroidguy.com/gta-6-animals-list-1303064 .
+
+Accessed December 31, 2026.
+
 ## Known disagreements (also recorded in the data)
 
 - Total count: 91 main vs. 93/94 (optional story) vs. 101/109/122 (story tasks).
@@ -69,4 +82,4 @@ Where no mission-specific tip was reliably sourced, `best_way` in
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
 - Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
 
-All URLs accessed December 15, 2026.
+All URLs accessed December 15, 2026, unless a section says otherwise.

@@ -194,7 +194,7 @@ function renderLog() {
 function openEditor(id) {
   const log = LOG[kind], e = S[kind].find(x => x.id === id);
   if (!e) return;
-  $("editor-form").innerHTML = `<h2>${esc(e.name)}</h2>` + log.fields.map(([key, label, type]) => {
+  $("editor-form").innerHTML = `<h2 tabindex="-1" autofocus>${esc(e.name)}</h2>` + log.fields.map(([key, label, type]) => {
     const value = e[key] ?? "", name = `name="${key}"`;
     if (type === "tick") return `<label class="check"><input type="checkbox" ${name} ${value ? "checked" : ""}><span>${label}</span></label>`;
     const options = type === "groups" ? [["", "Not set"], ...log.groups().map(g => [g, g])] : Array.isArray(type) ? type : null;
@@ -233,6 +233,7 @@ function renderMore() {
 function render() { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderMore(); }
 
 function showTab(name) {
+  $("toast").hidden = true;
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== `tab-${name}`; });
   history.replaceState(null, "", "#" + name); scrollTo(0, 0);
@@ -258,7 +259,7 @@ document.addEventListener("click", e => {
   if (d.tab) showTab(d.tab);
   if (d.done) markDone(d.done);
   if (d.upto) markUpTo(d.upto);
-  if (d.kind) { kind = d.kind; logTab = ""; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
+  if (d.kind) { kind = d.kind; logTab = ""; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
   if (d.logtab) { logTab = logTab === d.logtab ? "" : d.logtab; renderLog(); }
   if (d.edit) openEditor(d.edit);
   if (d.setbase) change("PATCH", `/api/vehicles/${encodeURIComponent(d.id)}`, { isBaseModel: d.setbase === "true" });
@@ -274,7 +275,8 @@ $("log-form").onsubmit = async e => {
   const base = new FormData(e.target).get("base"), body = { name: $("log-name").value.trim() };
   if (kind === "vehicles" && base) body.isBaseModel = base === "true";
   const one = LOG[kind].one, result = await change("POST", `/api/${kind}`, body, r =>
-    [`${r.created ? "Logged" : "Already in the log:"} ${r[one].name}. ${r.progress.counted} of ${r.progress.target}.`, "Add details", () => openEditor(r[one].id)]);
+    [`${r.created ? "Logged" : "Already in the log:"} ${r[one].name}. ${kind === "vehicles" && r[one].isBaseModel == null
+      ? "It counts once you set its type." : `${r.progress.counted} of ${r.progress.target}.`}`, "Add details", () => openEditor(r[one].id)]);
   if (result) { e.target.reset(); $("log-name").focus(); }
 };
 $("bulk-apply").onclick = () => markUpTo($("bulk-select").value);
