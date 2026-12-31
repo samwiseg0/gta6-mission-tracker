@@ -270,14 +270,11 @@ Pages that are not linked above:
 
 How these were used:
 
-- FinalBoss and Pixel Twelve say free roam starts after Gone Fishing. The four Chapter 1
-  weapons that lie in the open have that start, because no guide names a later one.
+- FinalBoss and Pixel Twelve say free roam starts after Gone Fishing.
 - A pickup that is only possible during a mission opens after the mission before it. Those
   starts follow from the mission order.
 - Unknown in Chapter 1: Check In with Kenton (after the first dive sites, which are three for
-  PowerPyx and Magic Game World and two for NoobFeed), the yard sale, A missing wife, and the
-  weapons Gun Nut SMS-01, Marabunta Grande Hobo and Hunter's Laird 350, which depend on
-  random events.
+  PowerPyx and Magic Game World and two for NoobFeed), the yard sale and A missing wife.
 
 ### Strangers & Freaks from Chapter 2 on
 
@@ -367,6 +364,58 @@ How these were used:
 - The page shows source titles and links in every chapter. A source whose page title names a
   later mission is listed in the data by the site's guide index.
 
+### Unique weapons
+
+Read on December 31, 2026:
+
+- Games.gg, Golden Weapon Locations: https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/
+- Grand Leonida, Golden Weapons: https://grandleonida.com/guides/gta-6-golden-weapons-all-locations/
+- GTABase, one page per weapon: https://www.gtabase.com/gta-6/weapons/
+- MetaForge: https://metaforge.app/gta-6/gta-6-unique-weapons-locations
+- GTA Playbook: https://gtaplaybook.com/gta6/weapons/ , https://gtaplaybook.com/gta6/robberies/ ,
+  https://gtaplaybook.com/gta6/chapters/chapter-1/ , https://gtaplaybook.com/gta6/guides/buying-weapons-and-ammo/ ,
+  https://gtaplaybook.com/gta6/guides/bank-account/
+- GTA6Heists, free guns and one page per robbery: https://www.gta6heists.com/money/free-guns ,
+  https://www.gta6heists.com/robberies
+- Timesaver: https://timesaver.gg/blog/gta-6-when-can-you-free-roam , https://timesaver.gg/blog/gta-6-illegal-operations
+- GTA Top: https://gta-top.com/en/gta-6/unique-weapons
+- GTA BOOM: https://www.gtaboom.com/10-best-free-early-game-weapons-in-gta-vi-e01f
+- Space4Games: https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/
+- AllThings.How: https://allthings.how/gta-6-unique-weapons/
+- Robbery sites: https://conquestcapped.com/guides/gta-6/gang-hideouts/ , https://gamerheadlines.com/gta-6-illegal-operations/ ,
+  https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations ,
+  https://www.theclick.gg/gta-6-all-illegal-gang-operations-locations/ , https://duuro.net/blog/gta-6-junkyard-locations
+
+Gold guns. Games.gg lists these 12, and its list also counts gold parts and rose gold:
+
+| Weapon | Gold | Also described as gold by |
+|---|---|---|
+| La Polilla Negra KZ-59, La Polilla Negra VF-G1, Marabunta Grande KZ-59, Tyrone's W-10 | full | GTABase, Grand Leonida |
+| Marabunta Grande Type 9, Monty's 1922 | full | GTABase, Roonby |
+| San4San Gorse 425 | full, rose gold | GTABase, Roonby |
+| Moneymaker W-10 | the barrel | GTABase, Roonby |
+| The Guardian ES18 | gold and silver | GTABase, Grand Leonida, Roonby |
+| Kingpin Heathen | the magazine, the trigger and the barrel | Roonby |
+| Tallaloko Knife | the handle | Roonby |
+| San4San K17 | parts, but see below | Roonby |
+
+When the weapons open:
+
+- Timesaver says the whole map is open after Gone Fishing, and Output Lag lists the free pickups under
+  free roam. A pickup opens after Gone Fishing when neither names a later start.
+- GTA Playbook says that a gun above about $1,000 needs the bank account from Buck Me. All 26 store
+  guns without another condition cost more. Space4Games and AllThings.How saw that line on the
+  Mahi Nipper .38 and The Silver 1922. No guide checked the stock of the other 24 in Chapter 1.
+- GTA Playbook lists all 39 robbery sites as open from Chapter 1. A site opens after Gone Fishing here
+  when a second guide says so or describes a visit in Chapter 1. The other sites have an unknown start.
+- "From Chapter 2" means after What's in the Bag? here, and "from Chapter 3" means after Welcome to
+  Vice City. Each is the first mission of its chapter.
+- The Conspiracist Type 9 opens after Building a Life for GTA Top. The others only say Chapter 1.
+- Random events and range medals have no mission that opens them, so their start is unknown.
+- MetaForge repeats the GTABase descriptions, so the two count as one source.
+- Donnie's H&L .38 is the only weapon that can be lost in Chapter 1. No guide names a weapon that is
+  lost at Tourist Trap.
+
 ## Known disagreements (also recorded in the data)
 
 - Total count: 91 main vs. 93/94 (optional story) vs. 101/109/122 (story tasks).
@@ -426,6 +475,15 @@ How these were used:
 - Sisters of the Sea: any chapter (PowerPyx) vs. Chapter 1 after Mandy's rent (gta6.house) or
   Chapter 3 (Discover Leonida).
 - Scarlet Sun: any chapter (PowerPyx) vs. Chapter 2 (GTABase).
+- Robbery sites in Chapter 1: Nova Auto Junkyard, Manatee Motel, Industrial Weed Grow, Brooks Boatworks,
+  Stash House and La Cascara Motel are open (GTA Playbook, GTA6Heists) vs. from Chapter 2 (The Click,
+  Nexzy). Most other sites are open from Chapter 1 (GTA Playbook) vs. from Chapter 2 (Conquest Capped)
+  or, for the Guardia Brothers, Chapter 3 (GamerHeadlines).
+- Sunrise RV Park: from Chapter 2 (GTA6Heists, The Click) vs. Chapter 1 (GTA Playbook).
+- Black Eagle Import M306 TMR: Jason gets it with the forklift in Chapter 1 (GTA BOOM) vs. only Lucia
+  can reach it (GTABase, GTA6Heists, Output Lag).
+- Island Poacher FF-50: with free roam vs. from Chapter 2. GTA Playbook says both.
+- San4San K17: gold parts (Games.gg, Roonby) vs. urban camouflage (GTABase).
 - Attend Eddie Acosta's Party: only possible at this point in Chapter 4 (GTABase) vs. not missable.
   PowerPyx says a mission it does not mark as missable stays open after the story, and it does not
   mark this one. BeatCopGame calls it recoverable, and SixStarsWanted says it cannot be missed.

@@ -151,6 +151,31 @@
       }
      },
      {
+      "name": "gold",
+      "in": "query",
+      "description": "true or false. true returns only the unique weapons with a gold finish.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     },
+     {
+      "name": "available",
+      "in": "query",
+      "description": "true returns what is open now and not done. false returns what is not open yet, closed or done. unknown returns what no guide is sure about. Story missions are in none of them.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false",
+        "unknown"
+       ]
+      }
+     },
+     {
       "name": "spoilers",
       "in": "query",
       "description": "1 shows names from chapters the player has not reached.",
@@ -1960,6 +1985,14 @@
      },
      "missable": {
       "type": "boolean"
+     },
+     "gold": {
+      "type": "string",
+      "enum": [
+       "full",
+       "part"
+      ],
+      "description": "On unique weapons with a gold finish. part means that only some parts are gold."
      },
      "deadline": {
       "type": [

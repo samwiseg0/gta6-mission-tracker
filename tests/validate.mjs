@@ -59,6 +59,9 @@ check(warnings.gates.every(g => g.checklist.every(c => (c.items || []).every(id 
 
 // Unique weapons, Kenton's treasure, stealth notes and ending thresholds
 const inCategory = c => items.filter(i => i.category === c);
+every(i => i.category !== "weapon" || i.opensAfter || i.chapter, "every weapon says what opens it, or opens with its chapter");
+const gold = items.filter(i => "gold" in i);
+check(gold.length === 12 && gold.every(i => i.category === "weapon" && ["full", "part"].includes(i.gold)), `12 gold weapons, each full or part (got ${gold.length})`);
 check(inCategory("weapon").length === 130, `130 unique weapons (got ${inCategory("weapon").length})`);
 check([...inCategory("weapon"), ...inCategory("treasure")].every(i => !i.countsToward100), "unique weapons and treasures do not count toward 100% by themselves");
 const sets = items.find(i => i.id === "req-kentons-treasure-sets").from.complete.map(id => items.find(i => i.id === id));

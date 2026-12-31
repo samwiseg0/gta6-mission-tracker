@@ -438,6 +438,27 @@ test("a side mission is not available before it opens, and an unknown start says
   assert.ok(alsoOpen.length && alsoOpen.every(i => i.available === true));
 });
 
+test("one call lists the guns, or the gold guns, that the player can get now", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), junkyard = "wpn-marabunta-grande-kz-59";
+  const rest = async query => (await call("GET", `/api/items?category=weapon&${query}`)).body.items.map(i => i.id);
+  assert.deepEqual([(await call("GET", `/api/items/${junkyard}`)).body.available, await rest("available=true")], [false, []]);
+  await call("PUT", "/api/items/gone-fishing/done", { upToHere: true });
+  assert.equal((await call("GET", `/api/items/${junkyard}`)).body.available, true);
+  assert.ok(!(await rest("gold=true&available=true")).includes("wpn-moneymaker-w-10"), "a store gun needs the bank account first");
+  await call("PUT", "/api/items/day-release/done", { upToHere: true });
+  const now = await rest("gold=true&available=true");
+  assert.deepEqual(now.sort(), ["wpn-kingpin-heathen", "wpn-la-polilla-negra-kz-59", "wpn-la-polilla-negra-vf-g1", junkyard, "wpn-moneymaker-w-10"]);
+  const { items: same } = (await tool("list_items", { category: "weapon", gold: true, available: "true" })).data;
+  assert.deepEqual(same.map(i => i.id).sort(), now);
+  assert.ok((await rest("gold=true&available=unknown")).includes("wpn-the-guardian-es18"));
+  await call("PUT", `/api/items/${junkyard}/done`, {});
+  assert.ok(!(await rest("available=true")).includes(junkyard), "a gun the player has is not offered again");
+  assert.ok((await rest("available=false")).includes("donnies-hl-38"));
+  await call("PUT", "/api/items/don-gone/done", { upToHere: true });
+  assert.ok(!(await rest("available=true")).includes("donnies-hl-38"), "a closed gun is not offered");
+  assert.ok(!(await call("GET", "/api/items?available=unknown")).body.items.some(i => i.category === "mission" || i.hidden));
+});
+
 test("a strand opens one mission at a time, and a start the guides disagree on stays unknown", async () => {
   const { call } = await serve(), get = async id => (await call("GET", `/api/items/${id}`)).body;
   const farm = async () => [(await get("check-out-mckittrick-farm")).available, (await get("collect-chemicals-for-kyle")).available];
