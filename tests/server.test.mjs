@@ -11,6 +11,7 @@ import { openTracker } from "../lib/tracker.mjs";
 import { createTrackerServer, lanToken } from "../server.mjs";
 
 const missions = JSON.parse(readFileSync(join(root, "data/missions.json"), "utf8")).missions;
+const items = JSON.parse(readFileSync(join(root, "data/items.json"), "utf8")).items;
 const cleanup = [];
 after(() => cleanup.forEach(fn => fn()));
 
@@ -230,7 +231,8 @@ test("a name that fits several missions returns the candidates and saves nothing
 test("names from later chapters stay hidden until asked for or reached", async () => {
   const { paths, call } = await serve(), tool = mcp(paths);
   // Names that are also ordinary words or part of an earlier name are left out of the text search.
-  const later = missions.filter(m => m.chapter > 1).flatMap(m => [m.id, m.name]).filter(n => n.length > 8);
+  const alsoPlaces = ["Ocean Beach"];
+  const later = [...missions, ...items].filter(m => m.chapter > 1).flatMap(m => [m.id, m.name]).filter(n => n.length > 8 && !alsoPlaces.includes(n));
   const leaks = data => { const text = JSON.stringify(data); return later.filter(n => text.includes(n)); };
   for (const path of ["/api/items", "/api/next?limit=25&lastCompleted=recalibration", "/api/warnings", "/api/state", "/api/items/mission-60"])
     assert.deepEqual(leaks((await call("GET", path)).body), [], path);
@@ -243,6 +245,78 @@ test("names from later chapters stay hidden until asked for or reached", async (
   assert.ok(names.filter(m => m.chapter === 2).every(m => !m.hidden) && names.filter(m => m.chapter === 3).every(m => m.hidden));
   await call("PUT", "/api/settings", { showLaterChapters: true });
   assert.ok((await call("GET", "/api/items")).body.items.every(m => !m.hidden));
+});
+
+test("Meet Brian returns every visible mission with that map label, and a label alone finds a mission", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const { data } = await tool("mark_done", { item: "Meet Brian" });
+  assert.deepEqual(data.candidates.map(c => c.name), ["Hey Arnold!", "Down to Earth", "Swamped"]);
+  assert.equal((await call("PUT", "/api/items/Meet%20Brian/done", {})).status, 409);
+  assert.deepEqual(openStore(paths).read().done, []);
+  assert.equal((await tool("mark_done", { mission: "Work for Kenton" })).data.item.id, "island-dreams");
+  assert.equal((await tool("mark_done", { item: "scooter" })).data.item.id, "steal-the-scooter");
+  assert.equal((await tool("mark_undone", { item: "scooter" })).data.item.done, false);
+});
+
+test("counts and dollar totals can be set, raised, and cleared", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const first = (await tool("mark_done", { item: "Stick Ups", count: 12 })).data.item;
+  assert.deepEqual([first.count, first.target, first.done, first.confidence, first.claims.length], [12, 100, false, "disputed", 2]);
+  assert.equal((await call("PUT", "/api/items/req-stick-ups/count", { add: 3 })).body.item.count, 15);
+  assert.equal((await call("PUT", "/api/items/req-marked-bills-fenced/count", { count: 90_000 })).body.item.remaining, 160_000);
+  for (const body of [{ count: -1 }, { count: 1.5 }, { count: "9" }, { count: 5000 }, { count: 1, add: 1 }, {}])
+    assert.equal((await call("PUT", "/api/items/req-stick-ups/count", body)).status, 400, JSON.stringify(body));
+  assert.equal((await call("PUT", "/api/items/steal-the-scooter/count", { count: 1 })).status, 400);
+  assert.equal((await call("PUT", "/api/items/prologue/count", { count: 1 })).status, 400);
+  const undone = (await tool("mark_undone", { item: "Stick Ups" })).data;
+  assert.deepEqual([undone.previous.count, undone.item.count], [15, 0]);
+  assert.equal((await tool("mark_done", { item: "Stick Ups" })).data.item.done, true);
+});
+
+test("a total follows its parts and the logs, without counting anything twice", async () => {
+  const { call } = await serve(), set = (id, body) => call("PUT", `/api/items/${id}/count`, body);
+  const count = async id => (await call("GET", `/api/items/${id}`)).body.count;
+  await set("req-stunts", { count: 45 });
+  await set("stunt-jumps", { count: 20 });
+  assert.equal(await count("req-stunts"), 45, "a part typed later was already in the total");
+  await set("stunt-jumps", { add: 1 });
+  assert.equal(await count("req-stunts"), 46, "a new one raises the total");
+  await set("req-base-model-vehicles-scanned", { count: 60 });
+  await call("POST", "/api/vehicles", { name: "Test Car", isBaseModel: true });
+  await call("POST", "/api/vehicles", { name: "Test Special", isBaseModel: false });
+  assert.equal(await count("req-base-model-vehicles-scanned"), 61, "a Standout does not count");
+  assert.equal((await call("GET", "/api/items/trophy-whip-it-good")).body.target, 100, "the trophy has its own target");
+  await call("PUT", "/api/items/gone-fishing/done", { upToHere: true });
+  assert.equal((await call("GET", "/api/items/trophy-just-like-paradise")).body.done, true);
+});
+
+test("next_up warns about everything the next mission closes", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  await tool("mark_done", { mission: "Feng Shui", up_to_here: true });
+  await tool("mark_done", { item: "Buy Flowers" });
+  const { data } = await tool("next_up"), names = data.closesNext.map(i => i.id);
+  assert.equal(data.next.id, "coming-home");
+  assert.deepEqual(names.sort(), items.filter(i => i.deadline === "coming-home" && i.id !== "buy-flowers").map(i => i.id).sort());
+  assert.match(data.warning, /Starting Coming Home closes 5 things/);
+  assert.ok(data.closesSoon.every((i, n, all) => i.missionsAway > 0 && (!n || i.missionsAway >= all[n - 1].missionsAway)));
+  const closed = (await tool("mark_done", { mission: "Coming Home" })).data.nowClosed.map(i => i.id);
+  assert.deepEqual(closed.sort(), names);
+  assert.equal((await call("GET", "/api/items/house-repairs")).body.closed, true);
+  await tool("mark_done", { mission: "Recalibration", up_to_here: true });
+  assert.match((await call("GET", "/api/next")).body.warning, /point of no return.*manual save/);
+});
+
+test("a checklist line and the items it stands for stay in step", async () => {
+  const paths = tempPaths(), line = "ch1-tourist-trap:shirley";
+  writeFileSync(paths.progressPath, JSON.stringify({ schemaVersion: 1, done: [], checklist: { [line]: true } }));
+  const { call } = await serve({ paths }), checklist = async () => (await call("GET", "/api/state")).body.checklist[line];
+  assert.equal((await call("GET", "/api/items/steal-the-scooter")).body.done, true, "a tick from an older save counts for its items");
+  await call("DELETE", "/api/items/steal-the-scooter/done");
+  assert.equal(await checklist(), false);
+  assert.equal((await call("GET", "/api/items/get-shirleys-rum")).body.done, true);
+  await call("PUT", "/api/checklist/ch1-tourist-trap/shirley", { done: true });
+  assert.equal(await checklist(), true);
+  assert.equal((await call("GET", "/api/items/steal-the-scooter")).body.done, true);
 });
 
 test("openapi.json lists every API path the server answers", async () => {

@@ -9,7 +9,7 @@ const money = n => "$" + Number(n).toLocaleString("en-US");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 let S = null, lastText = "";       // the state from the server, and its text to spot changes
-let kind = "vehicles", logTab = "";
+let kind = "vehicles", logTab = "", view = "story";
 const missions = () => S.missions;
 const missionById = id => S.missions.find(m => m.id === id);
 
@@ -51,6 +51,7 @@ function toast(text, action, run) {
   $("toast-text").textContent = text;
   $("toast-action").hidden = !action;
   if (action) { $("toast-action").textContent = action; $("toast-action").onclick = () => { $("toast").hidden = true; run(); }; }
+  (document.querySelector("dialog[open]") ?? document.body).append($("toast")); // an open dialog covers everything outside it
   $("toast").hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 6000);
 }
@@ -75,13 +76,38 @@ function missionRow(m, where) {
     <label class="tick"><input type="checkbox" id="${where}-${m.id}" data-mission="${esc(m.id)}" ${m.done ? "checked" : ""}>
       <span class="name">${m.mainOrder && !m.hidden ? m.mainOrder + ". " : ""}${esc(m.name)}
       ${m.gate ? `<span class="tag">Point of no return</span>` : ""}
-      ${m.category !== "mission" ? `<span class="tag opt">${m.category === "optional" ? "Optional" : "Story task"}</span>` : ""}</span></label>
+      ${m.category !== "mission" ? `<span class="tag opt">${m.category === "optional" ? "Optional" : "Story task"}</span>` : ""}
+      ${m.mapLabel ? `<br><span class="hint">On the map: ${esc(m.mapLabel)}</span>` : ""}</span></label>
     ${m.hidden ? "" : `<details class="more" data-k="${where}-${m.id}"><summary aria-label="Details for ${esc(m.name)}">Details</summary>
       ${m.character ? `<p>Play as ${esc(m.character)}.</p>` : ""}${m.notes ? `<p>${esc(m.notes)}</p>` : ""}
       ${m.best_way?.length ? list(m.best_way.map(esc)) : ""}
       ${m.done ? "" : `<button class="small" data-upto="${esc(m.id)}">Mark everything up to here done</button>`}</details>`}
   </li>`;
 }
+const closesText = i => `${i.closed ? "Closed at" : i.deadlineWhen === "during" ? "Only during" : "Closes at"} ${esc(i.deadlineMission.name)}`;
+/** One side item, 100% line or trophy. An item with a target gets a number field instead of a tick. */
+function itemRow(i, where) {
+  const id = `${where}-${i.id}`, show = n => i.unit === "$" ? money(n) : n.toLocaleString("en-US");
+  const noTag = i.done || ("csg".includes(where) && i.deadlineWhen === "before"); // the heading above already names the mission
+  const name = `${esc(i.name)} ${noTag ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
+    ${i.confidence === "confirmed" ? "" : `<span class="tag opt">${i.confidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}
+    ${i.mapLabel ? `<br><span class="hint">On the map: ${esc(i.mapLabel)}</span>` : ""}`;
+  const field = `<input id="${id}" type="number" inputmode="numeric" min="0" value="${i.count}" data-count="${esc(i.id)}" aria-label="How many: ${esc(i.name)}">`;
+  const more = `<button id="${id}-add" data-add="${esc(i.id)}" aria-label="One more: ${esc(i.name)}">+1</button>`;
+  const typedIn = i.id !== "req-main-story"; // the story line only counts missions
+  const row = i.target ? `<div class="tick count"><span class="name">${name}</span>${typedIn ? field : show(i.count)} <span class="hint">of ${show(i.target)}</span> ${typedIn && i.unit !== "$" ? more : ""}</div>`
+    : `<label class="tick"><input type="checkbox" id="${id}" data-mission="${esc(i.id)}" ${i.done ? "checked" : ""} ${i.automatic ? "disabled" : ""}><span class="name">${name}</span></label>`;
+  const facts = [i.region && `Where: ${esc(i.region)}`, i.strand && `Story of ${esc(i.strand)}`, i.character && `Play as ${esc(i.character)}`,
+    i.opensAfter && `Opens after ${esc(i.opensAfter.name)}`, i.of > i.target && `The game has ${show(i.of)}. You need ${show(i.target)}.`,
+    i.fromLog > 0 && i.typed > 0 && `${show(i.fromLog)} from your other entries and ${show(i.typed)} typed in`, i.automatic && "Ticked because what it depends on is done",
+    i.claims && `Guides differ: ${i.claims.map(c => `${esc(c.source)} says ${esc(c.says)}`).join(", ")}`].filter(Boolean);
+  return `<li class="${i.done ? "done" : ""}">${row}
+    <details class="more" data-k="${id}"><summary aria-label="Details for ${esc(i.name)}">Details</summary>
+      ${i.notes ? `<p>${esc(i.notes)}</p>` : ""}${facts.length ? list(facts) : ""}
+      <p>Sources: ${i.sources.map(k => `<a href="${esc(S.sources[k].url)}" target="_blank" rel="noopener noreferrer">${esc(S.sources[k].title)}</a>`).join("; ")}</p></details>
+    ${i.target ? bar(i.count, i.target, i.name) : ""}</li>`;
+}
+const itemRows = (items, where) => `<ul class="missions">${items.map(i => itemRow(i, where)).join("")}</ul>`;
 const checkRow = (gate, item, where) => {
   const done = !!S.checklist[`${gate.id}:${item.id}`];
   return `<label class="check ${done ? "done" : ""}"><input type="checkbox" id="${where}-${gate.id}-${item.id}"
@@ -92,12 +118,13 @@ function renderSummary() {
   const s = S.summary, ch = s.chapters.find(c => c.number === s.reachedChapter);
   $("summary").innerHTML = `<span class="chip">Chapter ${ch.number}: <b>${ch.done}/${ch.total}</b></span>
     <span class="chip">Story: <b>${s.mainDone}/${s.mainTotal}</b></span>
+    <span class="chip">100% list: <b>${s.hundredPercent.done}/${s.hundredPercent.total}</b></span>
     <span class="chip">Vehicles: <b>${s.vehicles.counted}/${s.vehicles.target}</b></span>
     <span class="chip">Animals: <b>${s.animals.counted}/${s.animals.target}</b></span>`;
 }
 
 function renderNext() {
-  const { next, nearestGate: gate, upcoming } = S.next;
+  const { next, nearestGate: gate, upcoming, warning, closesNext, closesSoon, alsoOpen, alsoOpenTotal } = S.next;
   if (!next) return draw("next-up", `<div class="card"><h2>Story complete</h2><p class="hint">All ${S.summary.mainTotal} main missions are done.</p></div>`);
   const left = gate ? gate.checklist.filter(c => !c.done) : [];
   const atGate = gate && gate.mainMissionsAway === 0;
@@ -105,34 +132,75 @@ function renderNext() {
     <h2>${gate.hidden ? "The next point of no return is in a later chapter"
       : atGate ? `${esc(gate.triggerMission.name)} is a point of no return` : `Before ${esc(gate.triggerMission.name)}`}</h2>
     <p>${gate.hidden ? `It is ${plural(gate.mainMissionsAway, "main mission")} away.`
-      : atGate ? "Finish this list before you start it." : `${plural(gate.mainMissionsAway, "main mission")} until the point of no return.`}</p>
-    ${gate.hidden ? "" : left.length ? left.map(c => checkRow(gate, c, "n")).join("") : `<p><b>Everything on the list is done.</b></p>`}
-    ${gate.missables?.length ? `<details data-k="closes"><summary>What closes, and when (${gate.missables.length})</summary>${
-      list(gate.missables.map(x => `<b>${esc(x.name)}</b>: ${esc(x.deadline)}${x.note ? `. ${esc(x.note)}` : ""}`))}</details>` : ""}
+      : atGate ? `<button class="primary" data-opengate="1">Open the full checklist</button>` : `${plural(gate.mainMissionsAway, "main mission")} until the point of no return.`}</p>
+    ${gate.hidden || atGate ? "" : left.length ? `<details data-k="gate-list"><summary>Checklist, ${left.length} left</summary>${left.map(c => checkRow(gate, c, "n")).join("")}</details>`
+      : `<p><b>Everything on the list is done.</b></p>`}
   </div>`;
-  draw("next-up", `${atGate ? gateCard : ""}
+  const closeCard = !closesNext.length ? "" : `<div class="card alarm"><h2>Before you start ${esc(next.name)}</h2><p>${esc(warning)}</p>${itemRows(closesNext, "c")}</div>`;
+  const soon = Object.entries(Object.groupBy(closesSoon, i => `${i.deadlineMission.name}, in ${plural(i.missionsAway, "main mission")}`));
+  draw("next-up", `${atGate ? gateCard : ""}${closeCard}
     <div class="card next"><p class="eyebrow">Next up</p><h2>${esc(next.name)}</h2>
+      ${next.mapLabel ? `<p class="big">On the map: ${esc(next.mapLabel)}</p>` : ""}
       <p class="hint">Chapter ${next.chapter}${next.character ? `, play as ${esc(next.character)}` : ""}</p>
       ${next.notes ? `<p>${esc(next.notes)}</p>` : ""}
       ${next.best_way?.length ? list(next.best_way.map(esc)) : ""}
       <button class="primary wide" id="next-done" data-done="${esc(next.id)}">Mark ${esc(next.name)} done</button></div>
+    ${closesNext.length ? "" : `<p class="hint">${esc(next.name)} closes nothing that is still open on your list.</p>`}
+    ${soon.length ? `<div class="card warn"><h2>Closes soon</h2>${soon.map(([mission, items]) =>
+      `<h3>${esc(mission)}</h3>${itemRows(items, "s")}`).join("")}</div>` : ""}
     ${atGate ? "" : gateCard}
-    <div class="card"><h2>Coming up</h2><ul class="missions">${upcoming.filter(m => m.id !== next.id).map(m => missionRow(m, "n")).join("")}</ul></div>`);
+    <div class="card"><h2>Coming up</h2><ul class="missions">${upcoming.filter(m => m.id !== next.id).map(m => missionRow(m, "n")).join("")}</ul></div>
+    ${alsoOpen.length ? `<div class="card"><h2>Also open now</h2><p class="hint">None of these has a deadline.${alsoOpenTotal > alsoOpen.length ? ` ${alsoOpenTotal - alsoOpen.length} more are in Missions, under Side.` : ""}</p>${itemRows(alsoOpen, "a")}</div>` : ""}`);
+  drawGate(atGate && !gate.hidden ? gate : null, next, closesNext);
 }
 
+/** The full-screen checklist. It opens by itself once when a point of no return is the next mission. */
+let gateShown = "";
+function drawGate(gate, next, closesNext) {
+  if (!gate) { gateShown = ""; return $("gate").close(); }
+  const listed = new Set(gate.checklist.flatMap(c => c.items ?? [])), rest = closesNext.filter(i => !listed.has(i.id));
+  const left = gate.checklist.filter(c => !c.done).length + rest.length;
+  draw("gate-body", `<p class="eyebrow">Point of no return</p><h2 id="gate-title" tabindex="-1" autofocus>Stop before ${esc(next.name)}</h2>
+    ${next.mapLabel ? `<p class="big">On the map: ${esc(next.mapLabel)}</p>` : ""}
+    <p class="banner"><b>Make a manual save in its own slot now.</b> The game has no mission replay.</p>
+    <p>${esc(gate.trigger)}</p>
+    <h3>Checklist</h3>${gate.checklist.map(c => checkRow(gate, c, "g")).join("")}
+    ${rest.length ? `<h3>Also closes</h3>${itemRows(rest, "g")}` : ""}
+    <h3>You lose</h3>${list(gate.lost.map(esc))}<h3>You keep</h3>${list(gate.kept.map(esc))}
+    <p><b>${left ? `${plural(left, "line")} not ticked.` : "Everything is ticked."}</b></p>
+    <button class="primary wide" data-closegate="1">${left ? "Go back and finish these" : `Ready for ${esc(next.name)}`}</button>`);
+  if (gateShown !== gate.id && !document.querySelector("dialog[open]")) { gateShown = gate.id; $("gate").showModal(); }
+}
+
+const SIDE = [["optional", "Side missions"], ["stranger", "Strangers & Freaks"], ["random-event", "Random events"], ["one-time", "One-time pickups"],
+  ["collectible", "Collectibles"], ["stunt", "Stunts"]];
+/** The groups of each list on the Missions tab: key, title and entries. */
+const VIEWS = {
+  story: () => S.chapters.map(c => ({ key: `ch${c.number}`, title: `Chapter ${c.number}${c.name ? `: ${c.name}` : ""}`,
+    open: c.number === S.summary.reachedChapter, all: missions().filter(m => m.chapter === c.number), counts: m => m.countsAsMain })),
+  side: () => SIDE.map(([category, title]) => ({ key: category, title, open: category === "optional", all: S.items.filter(i => i.category === category) })),
+  goal: () => [...new Set(S.items.filter(i => i.category === "requirement").map(i => i.group))].map(group =>
+    ({ key: group, title: group, open: true, all: S.items.filter(i => i.category === "requirement" && i.group === group) })),
+  trophy: () => [{ key: "trophies", title: "Trophies", open: true, all: S.items.filter(i => i.category === "trophy") }],
+};
+const plain = text => text.normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase();
 function renderMissions() {
-  const q = $("search").value.trim().toLowerCase(), ch = $("filter-chapter").value, st = $("filter-status").value;
-  const match = m => (!q || m.name.toLowerCase().includes(q)) && (!ch || m.chapter === Number(ch)) &&
-    (!st || (st === "done" && m.done) || (st === "todo" && !m.done) || (st === "gate" && m.gate) || (st === "optional" && !m.countsAsMain));
-  const filtered = !!(q || ch || st);
-  draw("mission-list", S.chapters.map(c => {
-    const ms = missions().filter(m => m.chapter === c.number && match(m)), s = S.summary.chapters.find(x => x.number === c.number);
-    if (!ms.length) return "";
-    return `<details class="card" data-k="ch${c.number}${filtered ? "f" : ""}" ${filtered || c.number === S.summary.reachedChapter ? "open" : ""}>
-      <summary>Chapter ${c.number}${c.name ? `: ${esc(c.name)}` : ""} <span class="hint">${s.done}/${s.total}</span></summary>
-      ${bar(s.done, s.total, `Chapter ${c.number}`)}
-      <ul class="missions">${ms.map(m => missionRow(m, "m")).join("")}</ul></details>`;
-  }).join("") || `<p class="hint">No missions match.</p>`);
+  const words = plain($("search").value).split(/\s+/).filter(Boolean), ch = $("filter-chapter").value, st = $("filter-status").value;
+  const match = e => words.every(w => plain(`${e.name} ${e.mapLabel ?? ""}`).includes(w)) && !(words.length && e.hidden) && (!ch || e.chapter === Number(ch)) &&
+    (!st || (st === "done" ? e.done : st === "todo" ? !e.done : st === "closed" ? e.closed : e.missable));
+  const filtered = !!(words.length || ch || st), groups = words.length ? Object.values(VIEWS).flatMap(make => make()) : VIEWS[view]();
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(!words.length && b.dataset.view === view)));
+  const intro = words.length ? "" : { goal: "What the game asks for 100%. Type the number the game shows. Nothing on this list can be missed for good, per guides.",
+    trophy: "Trophies have their own targets, so a trophy can be done before the 100% line." }[view] ?? "";
+  draw("mission-list", (intro ? `<p class="hint">${intro}</p>` : "") + (groups.map(g => {
+    const found = g.all.filter(match), shown = found.filter(e => !e.hidden || e.order), counted = g.all.filter(g.counts ?? (() => true)), done = counted.filter(e => e.done).length;
+    if (!found.length) return "";
+    return `<details class="card" data-k="${esc(g.key)}${filtered ? "f" : ""}" ${filtered || g.open ? "open" : ""}>
+      <summary>${esc(g.title)} <span class="hint">${done}/${counted.length}</span></summary>
+      ${bar(done, counted.length, g.title)}
+      <ul class="missions">${shown.map(e => e.order ? missionRow(e, "m") : itemRow(e, "m")).join("")}</ul>
+      ${found.length > shown.length ? `<p class="hint">${found.length - shown.length} more from later chapters are hidden.</p>` : ""}</details>`;
+  }).join("") || `<p class="hint">Nothing matches.</p>`));
 }
 
 function renderWarnings() {
@@ -242,13 +310,16 @@ function showTab(name) {
 /* ---- Input ---- */
 const missionPath = id => `/api/items/${encodeURIComponent(id)}/done`;
 const markDone = id => change("PUT", missionPath(id), {}, r =>
-  [`${r.item.name} is done.`, "Undo", () => change("DELETE", missionPath(r.item.id))]);
+  [`${r.item.name} is done.${r.nowClosed ? ` It closed ${plural(r.nowClosed.length, "thing")} you had not ticked. See Missions, Side.` : ""}`, "Undo", () => change("DELETE", missionPath(r.item.id))]);
 function markUpTo(id) {
   const m = missionById(id);
   if (confirm(`Mark ${m.name} and every mission before it done?`)) change("PUT", missionPath(id), { upToHere: true }, () => `Everything up to ${m.name} is done.`);
 }
+const setCount = (id, body) => change("PUT", `/api/items/${encodeURIComponent(id)}/count`, body, r =>
+  [`${r.item.name}: ${r.item.count.toLocaleString("en-US")} of ${r.item.target.toLocaleString("en-US")}.${r.note ? ` ${r.note}` : ""}`, "Undo", () => setCount(id, { count: r.previous.count })]);
 document.addEventListener("change", e => {
-  const { mission, gate, item, entry } = e.target.dataset;
+  const { mission, gate, item, entry, count } = e.target.dataset;
+  if (count) setCount(count, { count: e.target.value === "" ? 0 : Number(e.target.value) });
   if (mission) e.target.checked ? markDone(mission) : change("DELETE", missionPath(mission));
   if (gate) change("PUT", `/api/checklist/${gate}/${item}`, { done: e.target.checked });
   if (entry) change("PATCH", `/api/${kind}/${encodeURIComponent(entry)}`,
@@ -259,6 +330,10 @@ document.addEventListener("click", e => {
   if (d.tab) showTab(d.tab);
   if (d.done) markDone(d.done);
   if (d.upto) markUpTo(d.upto);
+  if (d.add) setCount(d.add, { add: 1 });
+  if (d.opengate) $("gate").showModal();
+  if (d.closegate) $("gate").close();
+  if (d.view) { view = d.view; $("search").value = ""; renderMissions(); }
   if (d.kind) { kind = d.kind; logTab = ""; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
   if (d.logtab) { logTab = logTab === d.logtab ? "" : d.logtab; renderLog(); }
   if (d.edit) openEditor(d.edit);
@@ -289,7 +364,7 @@ $("import").onchange = async e => {
     if (mode === "merge" || confirm("Replace your current progress with this file? The server keeps a backup.")) {
       const r = await api("POST", `/api/import?mode=${mode}`, data);
       await refresh(true);
-      msg.textContent = `Imported. The save has ${plural(r.done, "finished mission")}, ${plural(r.vehicles, "vehicle")}, ${plural(r.animals, "animal")} and ${plural(r.markers, "marker")}.`;
+      msg.textContent = `Imported. The save has ${r.done} done, ${plural(r.vehicles, "vehicle")}, ${plural(r.animals, "animal")} and ${plural(r.markers, "marker")}.`;
     }
   } catch (err) { msg.textContent = `The file was not imported. ${err.message}`; }
   e.target.value = "";

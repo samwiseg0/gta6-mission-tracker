@@ -1,7 +1,7 @@
 # GTA 6 Mission Tracker
 
-A spoiler-light tracker for the *Grand Theft Auto VI* story: which missions you have
-done, which are still to do, and — the important part — **warnings before each
+A spoiler-light tracker for *Grand Theft Auto VI*: story missions, side content, the
+100% list and the trophies, what is still to do, and — the important part — **warnings before each
 chapter advancement**, so you do not cross a point of no return and lose money,
 side jobs, or one-time items without knowing.
 
@@ -35,9 +35,11 @@ Open <http://localhost:4646>. Only this computer can reach the page.
 
 With `npm start`, put `--` before the options, as in `npm start -- --port 5000`.
 
-The page has five tabs. **Next Up** shows the next mission, how to prepare for it
-and what to finish before the next point of no return. **Missions** lists every
-mission with search and filters. **Log** records vehicles and animals.
+The page has five tabs. **Next Up** shows the next mission, how to prepare for it,
+what closes when you start it and what closes soon after. When a point of no
+return comes next, a full-screen checklist opens first. **Missions** has four
+lists: Story, Side, 100% and Trophies. Its search looks through all of them, by
+name or by the label the game map shows. **Log** records vehicles and animals.
 **Warnings** shows what each point of no return costs you. **More** has export,
 import, progress history, photos and map markers.
 
@@ -95,15 +97,16 @@ same one. Otherwise each has its own save.
 
 | Tool | What it does |
 |---|---|
-| `next_up` | The next missions and the nearest point of no return with its checklist |
-| `list_missions`, `get_warnings` | Look up missions and points of no return |
-| `mark_done`, `mark_undone` | Record a mission |
+| `next_up` | The next missions, what they close, open side content and the nearest point of no return with its checklist |
+| `list_missions`, `list_items`, `get_warnings` | Look up missions, side content, 100% lines, trophies and points of no return |
+| `mark_done`, `mark_undone` | Record a mission or an item. `count` sets a total such as 12 of 50 or $90,000, and `add` raises it. |
 | `log_vehicle`, `log_animal` | Record a scanned vehicle or a studied animal. Only the name is required. |
 | `get_progress_history`, `list_markers`, `add_marker` | Progress photos and map markers |
 
 Then ask things like "what do I do next, and will I miss anything?" or "I scanned
-a Coquette by the marina". When a name fits several missions, the tool returns the
-candidates and saves nothing.
+a Coquette by the marina" or "stick ups, 12 so far". When a name fits several
+entries, the tool returns the candidates and saves nothing. For example, several
+missions show on the map as "Meet Brian".
 
 [`AGENTS.md`](AGENTS.md) tells an AI client how to answer, including the spoiler
 rules.
@@ -115,6 +118,27 @@ In the game, hold D-pad Up and press R1 to scan a vehicle with WAiNK. Guides say
 neither does a vehicle you logged without a type, so the page asks for the type
 later. Driving a vehicle also logs it in the game, and the log has a tick for
 that. Animals need 100 of 255.
+
+## Side content, 100% and trophies
+
+An item is either a tick or a count. On the 100% list, type the number the game
+shows. Some lines also count by themselves: base models from the vehicle log,
+stunts from stunt jumps and the other stunt types, and so on. Details on each
+line says how much was logged and how much was typed.
+
+Trophies are a separate list, because their targets differ. One trophy asks for
+100 vehicles while the 100% list asks for 200 base models.
+
+Every item shows its sources and how sure they are:
+
+- No tag: two or more guides agree.
+- Unverified: only one guide has it.
+- Guides differ: the guides give different numbers. Details shows each one, and
+  the target is the higher number.
+
+"Can be missed" and "counts toward 100%" are separate facts. Guides say nothing on
+the 100% list can be missed for good, while many one-time pickups can be missed
+and do not count.
 
 ## Backups
 
@@ -149,7 +173,10 @@ Save slots, money and pacing are in
   optional story missions and short story tasks flagged `countsAsMain: false`.
 - `data/warnings.json` — the chapter gates: trigger, what is lost/kept,
   pre-flight checklist, missables with deadlines, and where guides disagree.
-- `data/data.js` — generated from the JSON. After editing JSON, run
+- `data/items.json` — side missions, Strangers & Freaks, random events, one-time
+  pickups, collectibles, stunts, the 35 lines of the 100% list and 55 trophies,
+  each with its sources and confidence.
+- `data/data.js` — generated from the mission and warning JSON. After editing JSON, run
   `node scripts/sync-data.mjs`.
 
 **Count caveat:** Rockstar has not published an official mission count. 91 is
@@ -167,7 +194,7 @@ Mission names and mechanical warnings only — what you lose, what to bank, what
 expires when. No plot summaries, no character fates, no endings. If you
 contribute data, keep it that way (see `AGENTS.md`).
 
-Mission names from chapters you have not reached are hidden in the page, the API
+Names from chapters you have not reached are hidden in the page, the API
 and MCP. A setting on the More tab shows them, and so does `spoilers` in one API
 or MCP call.
 

@@ -1,7 +1,7 @@
 # GTA 6 Mission Tracker
 
-> Spoiler-light Grand Theft Auto VI story tracker: missions done / still to do,
-> per-chapter progress, best-way tips, and warnings before chapter advancement
+> Spoiler-light Grand Theft Auto VI tracker: missions, side content, the 100% list
+> and trophies done / still to do, per-chapter progress, best-way tips, and warnings before chapter advancement
 > (points of no return, missables, money/save checklists). Web page,
 > REST API and dependency-free MCP server on one shared save.
 > Everyone starts at 0%. Mission names and mechanical warnings only — no plot,
@@ -17,12 +17,15 @@
   each with id, name, chapter, order, character, gate, notes, best_way tips.
 - [data/warnings.json](data/warnings.json): 6 chapter gates with trigger,
   lost/kept, pre-flight checklist, missables with deadlines, disagreements.
+- [data/items.json](data/items.json): side missions, Strangers & Freaks, random
+  events, pickups, collectibles, stunts, 35 lines for 100% and 55 trophies, each
+  with deadline, target, sources and confidence.
 - [docs/best-way-to-play.md](docs/best-way-to-play.md): save-slot discipline,
   money routine, pacing, progress-photo routine, example AI prompts.
 - [docs/progress-format.md](docs/progress-format.md): the save (done[],
-  checklist, history, markers, vehicles, animals, settings).
+  counts, checklist, history, markers, vehicles, animals, settings).
 - [mcp/server.mjs](mcp/server.mjs): MCP server (Node, stdio, zero deps).
-  Tools: list_missions, get_warnings, next_up, mark_done, mark_undone,
+  Tools: list_missions, list_items, get_warnings, next_up, mark_done, mark_undone,
   get_progress_history, list_markers, add_marker, log_vehicle, log_animal.
 - [server.mjs](server.mjs): web page, REST API and live updates on the same save.
 - [openapi.json](openapi.json): the REST API.

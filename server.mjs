@@ -37,12 +37,16 @@ function routes(tracker) {
     ["DELETE", `/api/${kind}/:id`, ({ p }) => tracker.deleteEntry(kind, p.id)],
   ];
   return [
-    ["GET", "/api/items", ({ q }) => { const items = tracker.listMissions({ ...q, ...spoil(q), main_only: false }); return { count: items.length, items }; }],
-    ["GET", "/api/items/:id", ({ p, q }) => tracker.getMission(p.id, spoil(q))],
+    ["GET", "/api/items", ({ q }) => { const items = tracker.listItems({ ...q, ...spoil(q) }); return { count: items.length, items }; }],
+    ["GET", "/api/items/:id", ({ p, q }) => tracker.getItem(p.id, spoil(q))],
     ["PUT", "/api/items/:id/done", ({ p, q, body }) => tracker.setDone(p.id, true, { upToHere: body.upToHere === true, ...spoil(q) })],
     ["DELETE", "/api/items/:id/done", ({ p, q }) => tracker.setDone(p.id, false, spoil(q))],
+    ["PUT", "/api/items/:id/count", ({ p, q, body }) => {
+      if ((body.count === undefined) === (body.add === undefined)) throw new InputError("Send either count or add.");
+      return tracker.setDone(p.id, true, { count: body.count, add: body.add, ...spoil(q) });
+    }],
     ["GET", "/api/summary", () => tracker.summary()],
-    ["GET", "/api/next", ({ q }) => tracker.nextUp({ limit: q.limit, last_completed: q.lastCompleted, ...spoil(q) })],
+    ["GET", "/api/next", ({ q }) => tracker.nextUp({ limit: q.limit, last_completed: q.lastCompleted, category: q.category, ...spoil(q) })],
     ["GET", "/api/warnings", ({ q }) => tracker.warnings({ ...q, ...spoil(q) })],
     ["PUT", "/api/checklist/:gate/:item", ({ p, body }) => tracker.setCheck(p.gate, p.item, body.done)],
     ["GET", "/api/history", () => ({ history: tracker.history() })],

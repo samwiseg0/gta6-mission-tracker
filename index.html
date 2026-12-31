@@ -30,15 +30,21 @@
   </section>
 
   <section id="tab-missions" role="tabpanel" aria-labelledby="t-missions" hidden>
+    <div class="segments small" role="group" aria-label="What to list">
+      <button data-view="story" aria-pressed="true">Story</button>
+      <button data-view="side" aria-pressed="false">Side</button>
+      <button data-view="goal" aria-pressed="false">100%</button>
+      <button data-view="trophy" aria-pressed="false">Trophies</button>
+    </div>
     <div class="filters">
-      <input id="search" type="search" placeholder="Search missions" aria-label="Search missions">
+      <input id="search" type="search" placeholder="Search everything, by name or map label" aria-label="Search everything, by name or map label">
       <select id="filter-chapter" aria-label="Filter by chapter"><option value="">All chapters</option></select>
       <select id="filter-status" aria-label="Filter by status">
         <option value="">Done and to do</option>
         <option value="todo">Still to do</option>
         <option value="done">Done</option>
-        <option value="gate">Points of no return</option>
-        <option value="optional">Optional and story tasks</option>
+        <option value="missable">Can be missed</option>
+        <option value="closed">Closed, not done</option>
       </select>
     </div>
     <div id="mission-list"></div>
@@ -81,7 +87,7 @@
       <summary>Progress, export and import</summary>
       <label>Last mission finished <select id="bulk-select"></select></label>
       <button id="bulk-apply">Mark everything up to here done</button>
-      <label class="check"><input id="show-later" type="checkbox"><span>Show mission names from chapters I have not reached (spoilers)</span></label>
+      <label class="check"><input id="show-later" type="checkbox"><span>Show names from chapters I have not reached (spoilers)</span></label>
       <div class="row">
         <a class="button" href="/api/export" download="gta6-progress.json">Export progress</a>
         <label class="button">Import a file<input id="import" type="file" accept="application/json,.json" class="visually-hidden"></label>
@@ -148,6 +154,7 @@
   <button role="tab" id="t-more" data-tab="more" aria-controls="tab-more" aria-selected="false">More</button>
 </nav>
 
+<dialog id="gate" class="full" aria-labelledby="gate-title"><div id="gate-body"></div></dialog>
 <div id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button id="toast-action" hidden></button></div>
 
 <dialog id="editor"><form method="dialog" id="editor-form"></form></dialog>

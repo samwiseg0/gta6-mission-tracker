@@ -13,7 +13,8 @@ change through the API.
   "schemaVersion": 2,
   "game": "Grand Theft Auto VI",
   "done": ["prologue", "gone-fishing"],
-  "checklist": { "ch1-tourist-trap:savings": true },
+  "counts": { "req-stick-ups": 12 },
+  "checklist": { "ch1-tourist-trap:save": true },
   "history": [
     {
       "date": "2026-12-15",
@@ -38,11 +39,16 @@ change through the API.
 }
 ```
 
-- `done`: mission `id`s from `data/missions.json` (main, optional, and story
-  tasks all allowed). Fresh start = `[]` (0%). The example above is
+- `done`: `id`s from `data/missions.json` and of the items in `data/items.json`
+  that are a tick. Fresh start = `[]` (0%). The example above is
   illustrative only; `progress.example.json` ships empty.
+- `counts`: a whole number for each item with a target, in dollars where the item
+  has `unit: "$"`. When other entries feed the item, this is only the part that was
+  typed in. The tracker adds the rest, so 60 typed vehicles and one new entry in
+  the log show as 61.
 - `checklist`: gate checklist state, keyed `"<gateId>:<itemId>"` from
-  `data/warnings.json`.
+  `data/warnings.json`. A line with `items` in that file has no state of its own.
+  It follows those items, and an older tick on it moves to them.
 - `history`: progress-photo log, oldest first. `percent` is the in-game
   percentage; `checking` is the BuckMe checking balance (purple icon), `cash`
   is pocket cash (green wallet). `source` is `"progress-photo"` or `"manual"`.
@@ -53,10 +59,10 @@ change through the API.
   vehicle because the player drove it. A vehicle counts toward 100% when it is a
   base model and was scanned or driven.
 - `animals`: animals the player studied. Only `id` and `name` are always there.
-- `settings.showLaterChapters`: shows mission names from chapters the player has
+- `settings.showLaterChapters`: shows names from chapters the player has
   not reached.
 
-Format 1 had no `vehicles`, `animals` or `settings`. The tracker reads it and
+Format 1 had no `counts`, `vehicles`, `animals` or `settings`. The tracker reads it and
 writes format 2 at the next change. Fields it does not know stay in the file.
 An export is the same object with `exportedAt` added.
 

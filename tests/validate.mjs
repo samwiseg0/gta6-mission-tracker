@@ -31,6 +31,24 @@ check(warnings.gates.length === 6, `6 gates (got ${warnings.gates.length})`);
 check(warnings.gates.every(g => g.checklist.length > 0), "every gate has a checklist");
 check(Array.isArray(example.done) && example.done.length === 0, "progress.example.json starts at 0% (empty done[])");
 
+// Side content, 100% requirements and trophies
+const side = JSON.parse(readFileSync(join(root, "data/items.json"), "utf8")), items = side.items;
+const itemIds = new Set(items.map(i => i.id)), known = id => itemIds.has(id) || missionIds.has(id);
+const every = (test, msg) => { const bad = items.filter(i => !test(i)).map(i => i.id); check(!bad.length, msg + (bad.length ? `: ${bad.join(", ")}` : "")); };
+check(itemIds.size === items.length && !items.some(i => missionIds.has(i.id)), "item ids unique and different from mission ids");
+every(i => ["id", "category", "name", "chapter", "region", "missable", "deadline", "countsToward100", "sources", "confidence"].every(f => f in i), "every item has the common fields");
+every(i => i.sources.length && i.sources.every(s => side.sources[s]?.url && side.sources[s]?.accessed), "every item source is listed with a url and an access date");
+every(i => ["confirmed", "unverified", "disputed"].includes(i.confidence), "every item has a known confidence");
+every(i => i.confidence !== "confirmed" || i.sources.length >= 2, "confirmed items have two or more sources");
+every(i => i.confidence !== "disputed" || i.claims?.length >= 2 || i.strandCounts === "disputed", "disputed items show what each source says");
+every(i => (!i.deadline || missionIds.has(i.deadline)) && (!i.opensAfter || missionIds.has(i.opensAfter)), "item deadlines and openings point at missions");
+every(i => !i.missable || i.deadline || /deadline|miss|stop showing/.test(i.notes), "every missable item says which mission closes it, or that no guide knows");
+every(i => typeof i.from !== "object" || Object.values(i.from).flat().every(known), "counted-from links exist");
+const requirements = items.filter(i => i.category === "requirement");
+check(requirements.length === 35 && requirements.every(i => i.countsToward100 && i.target > 0), `35 requirements for 100%, each with a target (got ${requirements.length})`);
+check(items.filter(i => i.category === "trophy").every(i => !i.countsToward100), "trophies are kept apart from the 100% requirements");
+check(warnings.gates.every(g => g.checklist.every(c => (c.items || []).every(id => itemIds.has(id)))), "checklist lines link to items that exist");
+
 // data.js in sync + loads and exposes the same counts
 const src = readFileSync(join(root, "data/data.js"), "utf8");
 const window = {};
