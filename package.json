@@ -7,11 +7,11 @@
     "start": "node server.mjs",
     "mcp": "node mcp/server.mjs",
     "sync-data": "node scripts/sync-data.mjs",
-    "test": "node tests/validate.mjs && node tests/mcp-smoke.mjs && node --test tests/server.test.mjs"
+    "test": "node tests/validate.mjs && node tests/mcp-smoke.mjs && node --test tests/server.test.mjs tests/capture.test.mjs"
   },
   "type": "module",
   "version": "2.0.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12"
   }
 }

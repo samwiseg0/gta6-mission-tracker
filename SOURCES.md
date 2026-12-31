@@ -120,6 +120,66 @@ How these were used:
 - No guide has a full list of random events. The nine here are the ones described
   in detail.
 
+## Vehicle and animal lists, weapons, treasure
+
+Read on December 31, 2026:
+
+- Dexerto, GTA 6 Animals: https://www.dexerto.com/wikis/gta-6/animals/
+- GamingProMax, GTA 6 All Vehicles List: https://gamingpromax.com/gta-6-all-vehicles/
+- GTA Scoop, GTA 6 Hunting and Fishing Guide: https://gtascoop.com/guides/gta-6-animals-hunting-fishing/
+- GTA Wiki, Animals in GTA VI: https://gta.wiki/w/Animals_in_GTA_VI
+- GTA Wiki, Vehicles in GTA VI: https://gta.wiki/w/Vehicles_in_GTA_VI
+- GTAVice.net, Kenton's Treasures: https://www.gtavice.net/guides/kentons-treasures
+- Magic Game World, Nuestra Señora del Ocio Doubloons: https://www.magicgameworld.com/gta-6-nuestra-senora-del-ocio-doubloons/
+- NeonLightsMedia, GTA 6 Kenton's Treasures: https://www.neonlightsmedia.com/blog/gta-6-kentons-treasures
+- NoobFeed, GTA 6 Kenton's Treasure: https://www.noobfeed.com/articles/gta-6-45-kentons-treasure
+- Output Lag, GTA 6 Unique Weapons: https://outputlag.com/guides/gta-6-unique-weapons-locations/
+- Overgear, GTA 6 Unique Weapons Locations: https://overgear.com/guides/gta-6/unique-weapons-locations/
+- Pindrop, Kenton's Treasures: https://pindrop.gg/gta-6/checklists/kentons-treasures
+- PowerPyx, GTA 6 All Kenton Sets Locations: https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/
+- PowerPyx, GTA 6 All Weapon Variants Locations: https://www.powerpyx.com/gta-6-all-weapon-variants-locations/
+- Roonby, All 120+ Legendary Weapon Locations in GTA 6: https://roonby.com/2026/11/30/all-120-legendary-weapon-locations-in-gta-6-complete-guide/
+- Timesaver, GTA 6 Unique Weapons: https://timesaver.gg/blog/gta-6-unique-weapons
+
+How these were used:
+
+- `data/vehicles.json` has the base models of PowerPyx, GamingProMax and GTA Wiki. All
+  277 are in at least two of them. The 281 Standouts come from the PowerPyx page of
+  each set and the same two lists. GTABase was meant to fill gaps and there were none.
+- `data/animals.json` has the species of PowerPyx, Dexerto and GTA Wiki. The totals per
+  group (61, 35, 18, 34, 6, 60, 18, 23) also match GTA Scoop. The first five
+  totals and the 18 coupes also match the game's own screens. Eleven species are in one
+  list only and are marked unverified.
+- The rows follow PowerPyx, which follows the game's Progress screens. The game showed
+  the Stoplight Parrotfish at place 31 of 35 and the Short-Beaked Common Dolphin at 16
+  of 18, the same as in the data.
+- All 130 unique weapons are in PowerPyx and in at least two other guides.
+
+## Stealth, ending, relationship and profiles
+
+Read on December 31, 2026:
+
+- BeatCopGame, Clean Up After Donnie Mission Guide: https://beatcopgame.com/gta-6-clean-up-after-donnie-mission-guide/
+- GameBrief, GTA 6 Stealth Guide: https://www.gamebrief.net/gta-6/gta-6-stealth-guide
+- Games.gg, GTA 6 True Ending: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-true-ending-how-to-get/
+- GTA Playbook, Clean Up After Donnie: https://gtaplaybook.com/gta6/answers/clean-up-after-donnie/
+- GTA Top, GTA 6 Stealth and Non-Lethal Weapons: https://gta-top.com/en/guides/gta-6-stealth-non-lethal
+- MetaForge, GTA 6 mission walkthroughs: https://metaforge.app/gta-6/gta-6-gone-fishing-walkthrough
+- MetaForge, GTA 6 Relationship Guide: https://metaforge.app/gta-6/gta-6-relationship-guide-jason-lucia
+- NeonLightsMedia, GTA 6 Endings Explained: https://www.neonlightsmedia.com/blog/gta-6-endings-explained
+- NeonLightsMedia, GTA 6 Relationship Guide: https://www.neonlightsmedia.com/blog/gta-6-jason-lucia-relationship-guide
+- Pindrop, GTA 6 Criminal Profile: https://pindrop.gg/gta-6/guides/criminal-profile
+- PowerPyx, GTA 6 All Endings: https://www.powerpyx.com/gta-6-all-endings-guide/
+- The Loadout, GTA 6 Endings: https://theloadout.com/gta-6/endings
+- Timesaver, GTA 6 Endings: https://timesaver.gg/blog/gta-6-endings
+- Video Games Chronicle, GTA 6 Criminal Profiles: https://www.videogameschronicle.com/guide/gta-6-criminal-profiles-explained/
+- Video Games Chronicle, GTA 6 mission walkthroughs: https://www.videogameschronicle.com/guide/gta-6-gone-fishing-mission-walkthrough/
+
+- The stealth notes cover Chapter 1 only. Video Games Chronicle and MetaForge have a page
+  per mission, and the links above are the first of each.
+- `data/ending.json` says which part Rockstar confirmed. The numbers come from the
+  guides above.
+
 ## Known disagreements (also recorded in the data)
 
 - Total count: 91 main vs. 93/94 (optional story) vs. 101/109/122 (story tasks).
@@ -137,6 +197,19 @@ How these were used:
   Rising.
 - Whether missing the deck meditation in Chapter 1 costs the meditation trophy.
   PowerPyx says it does not.
+- Relationship for the best ending: level 4 (PowerPyx, MetaForge, Games.gg,
+  NeonLightsMedia) vs. level 3 is enough (Timesaver). Level 2 is Not So Hot or Partners
+  in Crime.
+- Criminal profile for the best ending: Professional (PowerPyx, Games.gg, The Loadout)
+  vs. Hardened is enough (Timesaver, NeonLightsMedia).
+- Clean Up After Donnie: possible without a shot (GTA Playbook, with its own screenshots) vs.
+  the gang always turns hostile (Video Games Chronicle) or has to be taken from behind
+  (BeatCopGame).
+- Standouts count toward 100% (GTA Wiki) vs. they do not (PowerPyx and the others).
+- Donnie's offer in the bathroom in Coming Home: no effect (PowerPyx, GTABase) vs. Lucia
+  is not happy about it (Output Lag).
+- Number of endings: 7 to 14, because guides count variants differently. The tracker only
+  follows the best one.
 - Chapter 3 gate: The Cartel Heist as hard point of no return vs. chapter end.
 - Del Rio garage deadline: before The Cartel Heist vs. before Ocean Beach.
 - Chapter 4 gate: Sunset vs. Power Play.

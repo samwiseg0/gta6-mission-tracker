@@ -4,5 +4,9 @@
 !/progress.example.json
 /markers*.json
 /.lan-token
+
+# Local settings, and pictures of your own stream.
+/.env
+/captures/
 node_modules/
 .DS_Store

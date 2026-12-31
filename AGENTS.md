@@ -12,28 +12,39 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   `id`, `name`, `chapter`, `order` (global sequence), `mainOrder` (1–91 or
   null), `character`, `gate` (gate id or null), `notes`, `best_way` (array of
   mechanical tips), `mapLabel` (what the game map shows, " / " between two labels).
+  Chapter 1 missions also have `stealthPossible` (yes|partly|no), `forcedCombat`,
+  `stealthTip`, `stealthSources` and `stealthConfidence`. A mission without them
+  answers `stealthPossible: "unknown"`.
 - `data/items.json` — side content, the 100% list (`requirement`) and trophies.
   Each item: `id`, `category`, `name`, `chapter` (null when no guide says),
   `region`, `missable`, `deadline` (id of the mission that closes it),
   `deadlineWhen` (before|during), `countsToward100`, `sources` (keys of the
   `sources` map), `confidence`. Items with a count have `target`, `of` (how many
   exist) and sometimes `unit: "$"`. `from` says which other entries feed the
-  count. `claims` lists what each guide says when they differ.
+  count. `claims` lists what each guide says when they differ. Unique weapons are
+  the category `weapon`, and Kenton's sets with the Island Dreams wreck are `treasure`.
+- `data/vehicles.json`, `data/animals.json` — every vehicle and animal the guides
+  name. The rows follow the order of the game's Progress screens.
+- `data/ending.json` — what the best ending needs: relationship, profiles, money.
+  `finale` holds the last choices of the story and spoils the ending.
 - `data/warnings.json` — chapter gates: `triggerMissionId`, `trigger`,
   `lost`, `kept`, `checklist`, `missables` (with deadlines), `disagreements`.
 - `data/data.js` — generated from the JSON. Never edit by hand; after editing
   JSON run `node scripts/sync-data.mjs`.
 - `lib/store.mjs` — the shared save: lock, atomic write, migration, import.
-  `lib/items.mjs` — how far each item is. `lib/tracker.mjs` — every operation the
+  `lib/items.mjs` — how far each item is. `lib/catalog.mjs` — matches a log entry to
+  its row in the vehicle or animal list. `lib/tracker.mjs` — every operation the
   API and the MCP tools offer.
 - `server.mjs` — web page, REST API and live updates. `openapi.json` describes
   every API path, and a test checks that it matches the server.
 - `index.html` / `app.js` / `styles.css` — the page, without dependencies (tabs:
-  Next Up / Missions / Log / Warnings / More). Photos stay in the browser.
+  Next Up / Missions / Log / Ending / Warnings / More). Photos stay in the browser.
 - `mcp/server.mjs` — dependency-free MCP server (stdio). Tools:
-  `list_missions`, `list_items`, `get_warnings`, `next_up`, `mark_done`,
-  `mark_undone`, `get_progress_history`, `list_markers`, `add_marker`, `log_vehicle`,
-  `log_animal`.
+  `list_missions`, `list_items`, `get_warnings`, `next_up`, `whats_missable`,
+  `mark_done`, `mark_undone`, `set_status`, `log_choice`, `get_progress_history`,
+  `list_markers`, `add_marker`, `log_vehicle`, `log_animal`.
+- `scripts/capture.mjs` — saves one frame or a clip of the user's Twitch stream. The
+  README says what it needs.
 - `progress.json` — the user's save (may not exist yet, which means 0%). Change it
   through the tools or the API, never by hand while the server runs. Format:
   `docs/progress-format.md`.
@@ -45,6 +56,9 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
 - Mission names and mechanical warnings only. No plot summaries, no character
   fates, no endings, no "what happens in this mission" beyond mechanical prep
   already in `best_way`/`notes`.
+- The finale choices come only with `spoilers: true` on `set_status`, or with
+  `GET /api/status?spoilers=1`. Ask for them only when the user wants to know how the
+  story ends. Do not read `finale` in `data/ending.json` to get around this.
 - If the user asks for spoilers, that is their call — but do not volunteer them.
 - Tools and API hide names from chapters the user has not reached. Pass
   `spoilers` only when the user asks for it, and do not read the names from
@@ -63,6 +77,7 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
    mission closes. Then give the next mission with its map label and `best_way`,
    what is in `closesSoon`, the distance to the nearest gate and that gate's
    checklist items not yet done. Keep it short; collapse detail.
+   For "what can I still miss?", `whats_missable` returns the whole list.
 4. "Best way" questions: answer from `best_way` + `warnings.json` +
    `docs/best-way-to-play.md`, spoiler-light, and flag unsourced/uncertain tips.
 
@@ -79,6 +94,13 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   the name is required. Record it at once, then mention what is still missing.
 - Do not guess `isBaseModel`. Leave it out when the user did not say.
 - WAiNK locations are a different requirement. Never log one as a vehicle.
+- The answer to `log_vehicle` or `log_animal` says which row of the list matched. A
+  name without a match stays as the user's own unverified entry.
+- "We are at Crazy in Love, and Jason is Hardened" is `set_status`. Send only what the
+  user said. Lead with an `alarm` or `risks` in the answer, and say that the numbers
+  come from fan guides.
+- "I let him go" is `log_choice`. Only `choice` is required. Do not guess the effect.
+- "Nobody saw me" is `undetected: true` on `mark_done`.
 - When a tool returns `ambiguous` with candidates, nothing was saved. Ask the user
   which one they mean, then call again with the id.
 
@@ -95,12 +117,17 @@ Users may hand you a photo of their save/progress screen or map.
   0–1000 across the photo. Link `mission_id` only when the marker clearly
   corresponds to a mission in the data. Confirm the list with the user before
   writing; coordinates from a photo are estimates.
+- **Twitch stream:** when the user streams and asks you to look, run
+  `node scripts/capture.mjs` or add `--clip 90` for a list. The stream runs some
+  seconds behind the game. Read the frames, show the user what you read, and save it
+  only after they confirm. Captures are personal. Never commit one, and never write
+  the channel name in the repo.
 - The page does not OCR photos, and you should not pretend it does.
 
 ## Updating mission data
 
-- Edit only `data/missions.json`, `data/warnings.json` and `data/items.json`, then run
-  `node scripts/sync-data.mjs` and `npm test`.
+- Edit only the JSON files in `data/`, then run `node scripts/sync-data.mjs` and
+  `npm test`.
 - Keep `order` gapless, `mainOrder` 1–91 gapless, ids stable (progress files
   reference them — never rename an id).
 - Cite new facts in `SOURCES.md` with URL + access date. Record guide
@@ -115,6 +142,7 @@ Users may hand you a photo of their save/progress screen or map.
 ## Testing
 
 `npm test` runs `tests/validate.mjs` (counts, cross-refs, data.js sync, 0%
-example), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server) and
+example), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server),
 `tests/server.test.mjs` (API, migration, token, simultaneous writes, hidden
-names, counts and deadlines). All must pass before committing data or code changes.
+names, counts, deadlines, status and choices) and `tests/capture.test.mjs` (the
+capture script, with stand-ins for yt-dlp and ffmpeg). All must pass before committing data or code changes.

@@ -9,7 +9,8 @@ const money = n => "$" + Number(n).toLocaleString("en-US");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 let S = null, lastText = "";       // the state from the server, and its text to spot changes
-let kind = "vehicles", logTab = "", view = "story";
+let C = null, finale = null;       // the lists of known vehicles and animals, and the finale choices once revealed
+let kind = "vehicles", logTab = 0, view = "story";
 const missions = () => S.missions;
 const missionById = id => S.missions.find(m => m.id === id);
 
@@ -71,6 +72,13 @@ function draw(id, html) {
 const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 const bar = (n, of, label) => `<div class="progress" role="progressbar" aria-label="${esc(label)}" aria-valuenow="${n}" aria-valuemax="${of}"><div style="width:${Math.min(100, n / of * 100)}%"></div></div>`;
 
+const STEALTH = { yes: "You can stay out of the fight.", partly: "You can do part of it quietly.", no: "You cannot do it quietly." };
+/** The stealth notes of a mission, or nothing when no guide says. */
+const stealth = m => !STEALTH[m.stealthPossible] ? "" : `<p><b>Stealth:</b> ${STEALTH[m.stealthPossible]}${m.stealthConfidence === "confirmed" ? "" : ` <span class="tag opt">${m.stealthConfidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}</p>
+  ${list([m.forcedCombat && `Always happens: ${esc(m.forcedCombat)}`, esc(m.stealthTip), m.stealthClaims && `Guides differ: ${m.stealthClaims.map(c => `${esc(c.source)} says ${esc(c.says)}`).join(", ")}`,
+    `Sources: ${links(m.stealthSources)}`].filter(Boolean))}`;
+const links = keys => keys.map(k => `<a href="${esc(S.sources[k].url)}" target="_blank" rel="noopener noreferrer">${esc(S.sources[k].title)}</a>`).join("; ");
+
 function missionRow(m, where) {
   return `<li class="${m.done ? "done" : ""} ${m.hidden ? "secret" : ""}">
     <label class="tick"><input type="checkbox" id="${where}-${m.id}" data-mission="${esc(m.id)}" ${m.done ? "checked" : ""}>
@@ -80,7 +88,8 @@ function missionRow(m, where) {
       ${m.mapLabel ? `<br><span class="hint">On the map: ${esc(m.mapLabel)}</span>` : ""}</span></label>
     ${m.hidden ? "" : `<details class="more" data-k="${where}-${m.id}"><summary aria-label="Details for ${esc(m.name)}">Details</summary>
       ${m.character ? `<p>Play as ${esc(m.character)}.</p>` : ""}${m.notes ? `<p>${esc(m.notes)}</p>` : ""}
-      ${m.best_way?.length ? list(m.best_way.map(esc)) : ""}
+      ${m.best_way?.length ? list(m.best_way.map(esc)) : ""}${stealth(m)}
+      <label class="check"><input type="checkbox" id="${where}-${m.id}-unseen" data-unseen="${esc(m.id)}" ${m.iWasUndetected ? "checked" : ""}><span>I was not detected${m.iWasUndetected === false ? ` <span class="hint">(logged as detected)</span>` : ""}</span></label>
       ${m.done ? "" : `<button class="small" data-upto="${esc(m.id)}">Mark everything up to here done</button>`}</details>`}
   </li>`;
 }
@@ -104,7 +113,7 @@ function itemRow(i, where) {
   return `<li class="${i.done ? "done" : ""}">${row}
     <details class="more" data-k="${id}"><summary aria-label="Details for ${esc(i.name)}">Details</summary>
       ${i.notes ? `<p>${esc(i.notes)}</p>` : ""}${facts.length ? list(facts) : ""}
-      <p>Sources: ${i.sources.map(k => `<a href="${esc(S.sources[k].url)}" target="_blank" rel="noopener noreferrer">${esc(S.sources[k].title)}</a>`).join("; ")}</p></details>
+      <p>Sources: ${links(i.sources)}</p></details>
     ${i.target ? bar(i.count, i.target, i.name) : ""}</li>`;
 }
 const itemRows = (items, where) => `<ul class="missions">${items.map(i => itemRow(i, where)).join("")}</ul>`;
@@ -120,7 +129,8 @@ function renderSummary() {
     <span class="chip">Story: <b>${s.mainDone}/${s.mainTotal}</b></span>
     <span class="chip">100% list: <b>${s.hundredPercent.done}/${s.hundredPercent.total}</b></span>
     <span class="chip">Vehicles: <b>${s.vehicles.counted}/${s.vehicles.target}</b></span>
-    <span class="chip">Animals: <b>${s.animals.counted}/${s.animals.target}</b></span>`;
+    <span class="chip">Animals: <b>${s.animals.counted}/${s.animals.target}</b></span>
+    <span class="chip ${S.ending.status === "at risk" ? "bad" : ""}">Best ending: <b>${S.ending.status}</b></span>`;
 }
 
 function renderNext() {
@@ -143,7 +153,7 @@ function renderNext() {
       ${next.mapLabel ? `<p class="big">On the map: ${esc(next.mapLabel)}</p>` : ""}
       <p class="hint">Chapter ${next.chapter}${next.character ? `, play as ${esc(next.character)}` : ""}</p>
       ${next.notes ? `<p>${esc(next.notes)}</p>` : ""}
-      ${next.best_way?.length ? list(next.best_way.map(esc)) : ""}
+      ${next.best_way?.length ? list(next.best_way.map(esc)) : ""}${stealth(next)}
       <button class="primary wide" id="next-done" data-done="${esc(next.id)}">Mark ${esc(next.name)} done</button></div>
     ${closesNext.length ? "" : `<p class="hint">${esc(next.name)} closes nothing that is still open on your list.</p>`}
     ${soon.length ? `<div class="card warn"><h2>Closes soon</h2>${soon.map(([mission, items]) =>
@@ -173,12 +183,13 @@ function drawGate(gate, next, closesNext) {
 }
 
 const SIDE = [["optional", "Side missions"], ["stranger", "Strangers & Freaks"], ["random-event", "Random events"], ["one-time", "One-time pickups"],
+  ["weapon", "Unique weapons in Chapter 1", i => i.chapter === 1], ["weapon", "Other unique weapons", i => i.chapter !== 1], ["treasure", "Kenton's treasure"],
   ["collectible", "Collectibles"], ["stunt", "Stunts"]];
 /** The groups of each list on the Missions tab: key, title and entries. */
 const VIEWS = {
   story: () => S.chapters.map(c => ({ key: `ch${c.number}`, title: `Chapter ${c.number}${c.name ? `: ${c.name}` : ""}`,
     open: c.number === S.summary.reachedChapter, all: missions().filter(m => m.chapter === c.number), counts: m => m.countsAsMain })),
-  side: () => SIDE.map(([category, title]) => ({ key: category, title, open: category === "optional", all: S.items.filter(i => i.category === category) })),
+  side: () => SIDE.map(([category, title, test = () => true]) => ({ key: title, title, open: category === "optional", all: S.items.filter(i => i.category === category && test(i)) })),
   goal: () => [...new Set(S.items.filter(i => i.category === "requirement").map(i => i.group))].map(group =>
     ({ key: group, title: group, open: true, all: S.items.filter(i => i.category === "requirement" && i.group === group) })),
   trophy: () => [{ key: "trophies", title: "Trophies", open: true, all: S.items.filter(i => i.category === "trophy") }],
@@ -222,42 +233,56 @@ function renderWarnings() {
 
 /* ---- Log tab ---- */
 const LOG = {
-  vehicles: { one: "vehicle", group: "class", groups: () => S.options.vehicleClasses, all: "All classes", flag: "scanned",
-    tabs: [["Base models", e => e.isBaseModel === true], ["Standout", e => e.isBaseModel === false], ["Not sure", e => e.isBaseModel == null]],
-    how: "Hold D-pad Up and press R1 to scan with WAiNK. Driving a vehicle once also logs it in the game. Only base models count toward 200.",
+  vehicles: { one: "vehicle", group: "class", groups: () => S.options.vehicleClasses, flag: "scanned",
+    tabs: () => [["Base models", e => e.isBaseModel === true], ["Standout", e => e.isBaseModel === false], ["Not sure", e => e.isBaseModel == null]],
+    how: "Hold D-pad Up and press R1 to scan with WAiNK. Driving a vehicle once also logs it in the game: tick it, then change it under Edit. Boats and aircraft count, Standouts do not.",
     fields: [["name", "Name"], ["isBaseModel", "Type", [["", "Not sure"], ["true", "Base model"], ["false", "Standout"]]], ["class", "Class", "groups"],
       ["scanned", "Scanned with WAiNK", "tick"], ["driven", "Driven, not scanned", "tick"], ["whereFound", "Where I found it"], ["dateLogged", "Date", "date"], ["notes", "Notes"]] },
-  animals: { one: "animal", group: "group", groups: () => S.options.animalGroups, all: "All groups", flag: "studied",
-    tabs: null,
-    how: "Aim at the animal with L2 or the binoculars and hold R1. Under water, swim close, hold L2, then hold R1. You do not have to hunt.",
+  animals: { one: "animal", group: "group", groups: () => S.options.animalGroups, flag: "studied",
+    tabs: () => S.options.animalGroups.map(g => [g, e => (e.group ?? "Other") === g]),
+    how: "On land, aim at the animal with L2 or the binoculars and hold R1. Under water, swim close and do the same without binoculars. You do not have to hunt. A fish also counts when you catch it.",
     fields: [["name", "Name"], ["group", "Group", "groups"], ["studied", "Studied", "tick"], ["region", "Region"], ["habitat", "Habitat"],
       ["timeOfDay", "Time of day"], ["dateLogged", "Date", "date"], ["notes", "Notes"]] },
 };
+/** Every known vehicle or animal, with the player's entry when there is one, and then the player's own entries. */
+/** Return the catalog in the order of the game's own list, then the entries the catalog does not have. */
+function logRows() {
+  const byId = new Map(S[kind].map(e => [e.listId, e]));
+  return [...C[kind].map(r => ({ ...r, id: null, notes: null, about: r.notes, ...byId.get(r.id) })), ...S[kind].filter(e => !e.listId)];
+}
+function logRow(e, i) {
+  const group = kind === "vehicles" || $("log-search").value.trim() ? e[LOG[kind].group] ?? e.set : null, own = !e.listId && e.id;
+  return `<li class="entry"><label class="tick"><input type="checkbox" id="e-${i}-${esc(e.id ?? e.name)}" ${e.id ? `data-entry="${esc(e.id)}"` : `data-log="${esc(e.name)}"`} ${e.logged ? "checked" : ""}>
+      <span class="name">${esc(e.name)} ${group ? `<span class="tag opt">${esc(group)}</span>` : ""}
+      ${e.confidence === "unverified" ? `<span class="tag">${own ? "Unverified, my own entry" : "Unverified"}</span>` : ""}
+      ${e.driven && !e.scanned ? `<span class="tag opt">Driven</span>` : ""}
+      ${[e.habitat && `Lives in: ${e.habitat}`, e.about, e.couldBe && `Could be ${e.couldBe.join(" or ")}`, e.whereFound && `Found: ${e.whereFound}`, e.region, e.timeOfDay, e.notes]
+        .filter(Boolean).map(t => `<br><span class="hint">${esc(t)}</span>`).join("")}</span></label>
+    ${e.id ? `<button class="small" data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.name)}">Edit</button>` : ""}
+    ${kind === "vehicles" && e.isBaseModel == null ? `<div class="segments small ask"><button data-setbase="true" data-id="${esc(e.id)}">Base model</button><button data-setbase="false" data-id="${esc(e.id)}">Standout</button></div>` : ""}</li>`;
+}
 function renderLog() {
-  const log = LOG[kind], entries = S[kind], p = S.summary[kind];
+  const log = LOG[kind], p = S.summary[kind], rows = logRows(), tabs = log.tabs();
   document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
-  $("log-label").textContent = kind === "vehicles" ? "Vehicle name" : "Animal name";
-  $("log-type").hidden = kind !== "vehicles";
   $("log-how").textContent = log.how;
+  $("log-search").placeholder = `Find or add ${kind === "vehicles" ? "a vehicle" : "an animal"}`;
   draw("log-progress", `<div class="card"><p class="big"><b>${p.counted}</b> of ${p.target} ${kind === "vehicles" ? "base models" : "animals"}</p>
     ${bar(p.counted, p.target, `${kind} logged`)}
-    <p class="hint">${p.of} exist, per guides. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. ${plural(p.notSure, "vehicle")} with no type yet.` : ""}</p></div>`);
-  draw("log-tabs", log.tabs ? log.tabs.map(([name, test], i) =>
-    `<button id="lt-${i}" data-logtab="${i}" aria-pressed="${logTab === String(i)}">${name} (${entries.filter(test).length})</button>`).join("") : "");
-  const filter = $("log-filter").value;
-  $("log-filter").innerHTML = `<option value="">${log.all}</option>` + log.groups().map(g => `<option ${g === filter ? "selected" : ""}>${esc(g)}</option>`).join("");
-  const q = $("log-search").value.trim().toLowerCase(), group = $("log-filter").value;
-  const shown = entries.filter(e => (!q || e.name.toLowerCase().includes(q)) && (!group || e[log.group] === group) &&
-    (!log.tabs || logTab === "" || log.tabs[logTab][1](e))).sort((a, b) => a.name.localeCompare(b.name));
-  draw("log-list", shown.length ? `<ul class="missions card">${shown.map(e => `<li class="entry">
-    <label class="tick"><input type="checkbox" id="e-${esc(e.id)}" data-entry="${esc(e.id)}" ${e.logged ? "checked" : ""}>
-      <span class="name">${esc(e.name)} ${e[log.group] ? `<span class="tag opt">${esc(e[log.group])}</span>` : ""}
-      ${kind === "vehicles" && e.isBaseModel === false ? `<span class="tag">Standout</span>` : ""}
-      ${e.driven && !e.scanned ? `<span class="tag opt">Driven</span>` : ""}
-      ${[e.whereFound, e.region, e.notes].filter(Boolean).map(t => `<br><span class="hint">${esc(t)}</span>`).join("")}</span></label>
-    <button class="small" data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.name)}">Edit</button>
-    ${kind === "vehicles" && e.isBaseModel == null ? `<div class="segments small ask"><button data-setbase="true" data-id="${esc(e.id)}">Base model</button><button data-setbase="false" data-id="${esc(e.id)}">Standout</button></div>` : ""}
-  </li>`).join("")}</ul>` : `<p class="hint">${entries.length ? "Nothing matches." : `No ${kind} yet. Type a name above.`}</p>`);
+    <p class="hint">${p.of} exist, per guides. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. They do not count toward 100%.` : ""}</p></div>`);
+  const typed = $("log-search").value.trim(), words = plain(typed).split(/\s+/).filter(Boolean), status = $("log-status").value;
+  draw("log-tabs", tabs.map(([name, test], i) => {
+    const all = rows.filter(test), done = all.filter(e => e.logged).length;
+    return all.length ? `<button id="lt-${i}" data-logtab="${i}" aria-pressed="${!words.length && logTab === i}">${esc(name)} ${done}/${all.length}</button>` : "";
+  }).join(""));
+  const inTab = words.length ? rows : rows.filter(tabs[logTab][1]), groupOf = e => e[log.group] ?? e.set;
+  const groups = kind === "vehicles" && !words.length ? [...new Set(inTab.map(groupOf).filter(Boolean))] : [], chosen = $("log-filter").value;
+  $("log-filter").hidden = !groups.length;
+  $("log-filter").innerHTML = `<option value="">All ${logTab === 1 ? "sets" : "classes"}</option>` + groups.map(g => `<option ${g === chosen ? "selected" : ""}>${esc(g)}</option>`).join("");
+  const group = $("log-filter").value;
+  const shown = inTab.filter(e => words.every(w => plain(e.name).includes(w)) && (!group || groupOf(e) === group) && (!status || (status === "done") === !!e.logged));
+  const exact = rows.some(e => plain(e.name) === plain(typed));
+  draw("log-list", (shown.length ? `<ul class="missions card">${shown.map(logRow).join("")}</ul>` : `<p class="hint">Nothing matches.</p>`) +
+    (typed && !exact ? `<button class="wide" id="log-own" data-log="${esc(typed)}">Not in the list? Log “${esc(typed)}” as my own entry</button>` : ""));
 }
 function openEditor(id) {
   const log = LOG[kind], e = S[kind].find(x => x.id === id);
@@ -285,11 +310,47 @@ function openEditor(id) {
   dialog.showModal();
 }
 
+/* ---- Ending tab ---- */
+const standing = status => `<span class="tag ${{ "at risk": "shut", "on track": "good" }[status] ?? "opt"}">${{ "one step below": "One step below the target", "not set": "Not set", "to do": "Still to do", "at risk": "At risk", "on track": "On track" }[status]}</span>`;
+function renderEnding() {
+  const e = S.ending, { relationship: r, profiles, money: m } = e, levels = S.options.levels, label = { relationship: "the relationship", jason: "Jason's profile", lucia: "Lucia's profile", familySavings: "Family Savings" };
+  const wanted = e.stillMissing.filter(k => label[k]).map(k => label[k]);
+  const alarms = Object.values(profiles).map(p => p.alarm).filter(Boolean);
+  draw("ending", `<div class="card ${e.status === "at risk" ? "alarm" : ""}"><p class="eyebrow">Best ending</p>
+      <h2>${{ "on track": "On track", "at risk": "At risk", "not set": "Not known yet" }[e.status]}</h2>
+      ${alarms.map(a => `<p class="banner"><b>${esc(a)}</b></p>`).join("")}
+      ${e.risks.length ? list(e.risks.map(x => `At risk: ${esc(x)}`)) : ""}${wanted.length ? `<p>Fill in ${new Intl.ListFormat("en").format(wanted)} below.</p>` : ""}
+      <p class="hint">${esc(e.basis)}</p></div>
+    <div class="card"><h2>Relationship ${standing(r.status)}</h2>
+      <div class="levels" role="group" aria-label="Relationship level">${levels.relationship.map((name, i) => `<button id="rel-${i}" data-status="relationship" data-value="${i + 1}" aria-pressed="${r.level === i + 1}">${i + 1}. ${name}</button>`).join("")}</div>
+      <p>Target: ${r.target}, ${esc(r.targetName)}. ${esc(r.tip)}</p><p class="hint">${esc(r.note)} In the game, hold D-pad Right to see the level.</p></div>
+    <div class="card"><h2>Criminal profiles</h2>
+      <div class="grid">${Object.entries(profiles).map(([who, p]) => `<label>${who === "jason" ? "Jason" : "Lucia"} ${standing(p.status)}
+        <select id="st-${who}" data-status="${who}"><option value="">Not set</option>${levels.profile.map(l => `<option ${l === p.level ? "selected" : ""}>${l}</option>`).join("")}</select></label>`).join("")}</div>
+      <p>Target: Professional for both. ${esc(e.profileTip)}</p><p class="hint">${esc(e.profileNote)}</p></div>
+    <div class="card"><h2>Money</h2>
+      <div class="grid">${[["cash", "Pocket cash $"], ["checking", "BuckMe checking $"], ["familySavings", "Family Savings $"]].map(([key, text]) =>
+        `<label>${text}<input id="st-${key}" type="number" inputmode="numeric" min="0" step="1" value="${m[key] ?? ""}" data-status="${key}"></label>`).join("")}</div>
+      ${m.goals.map(g => `<h3>${esc(g.label)}: ${money(g.goal)} ${standing(g.status)}</h3>${bar(g.have ?? 0, g.goal, `${g.label} goal`)}
+        <p class="hint">${g.remaining ? `${money(g.remaining)} to go` : "Done"}, before ${g.before.hidden ? `a mission in Chapter ${g.before.chapter}` : esc(g.before.name)}, ${plural(g.missionsAway, "main mission")} away. ${esc(g.note)}</p>`).join("")}</div>`);
+  draw("choice-list", e.choices.length ? `<ul class="missions">${e.choices.map(c => `<li><span class="name"><b>${esc(c.choice)}</b>${c.mission ? `<br><span class="hint">${esc(c.mission)}</span>` : ""}
+      ${c.effect ? `<br><span class="hint">Effect: ${esc(c.effect)}</span>` : ""}</span>
+      <button class="small" data-edit-choice="${esc(c.id)}">Edit</button><button class="small" data-del-choice="${esc(c.id)}">Delete</button></li>`).join("")}</ul>` : `<p class="hint">No choices yet.</p>`);
+  draw("finale", finale ? `<p class="banner">${esc(finale.warning)}</p><ol>${finale.steps.map(x => `<li><b>${esc(x.mission)}:</b> ${esc(x.text)}</li>`).join("")}</ol><p>Sources: ${links(finale.sources)}</p><button data-finale="hide">Hide them again</button>`
+    : `<p>The last choices of the story also decide the ending. They are hidden, because they spoil it.</p><button class="danger" data-finale="show">Reveal the finale choices</button>`);
+}
+let editingChoice = null;
+function editChoice(c) {
+  editingChoice = c?.id ?? null;
+  $("ch-mission").value = c?.missionId ?? ""; $("ch-choice").value = c?.choice ?? ""; $("ch-effect").value = c?.effect ?? "";
+  $("ch-cancel").hidden = !c;
+}
+
 /* ---- More tab ---- */
 function renderMore() {
   const visible = missions().filter(m => !m.hidden);
   const options = visible.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (Chapter ${m.chapter})</option>`).join("");
-  for (const [id, first] of [["bulk-select", ""], ["pf-mission", `<option value="">None</option>`], ["mk-mission", `<option value="">None</option>`]]) {
+  for (const [id, first] of [["bulk-select", ""], ["pf-mission", `<option value="">None</option>`], ["mk-mission", `<option value="">None</option>`], ["ch-mission", `<option value="">Not set</option>`]]) {
     const value = $(id).value; $(id).innerHTML = first + options; if (value) $(id).value = value;
   }
   $("show-later").checked = !!S.settings.showLaterChapters;
@@ -298,7 +359,7 @@ function renderMore() {
     <span class="hint">${esc(h.date || "")}</span></li>`).join("")}</ul>` : `<p class="hint">No entries yet. A progress photo adds one.</p>`);
   renderPins();
 }
-function render() { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderMore(); }
+function render() { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderEnding(); renderMore(); }
 
 function showTab(name) {
   $("toast").hidden = true;
@@ -317,8 +378,16 @@ function markUpTo(id) {
 }
 const setCount = (id, body) => change("PUT", `/api/items/${encodeURIComponent(id)}/count`, body, r =>
   [`${r.item.name}: ${r.item.count.toLocaleString("en-US")} of ${r.item.target.toLocaleString("en-US")}.${r.note ? ` ${r.note}` : ""}`, "Undo", () => setCount(id, { count: r.previous.count })]);
+const logIt = name => change("POST", `/api/${kind}`, { name }, r => {
+  const e = r[LOG[kind].one], api = `/api/${kind}/${encodeURIComponent(e.id)}`;
+  return [`Logged ${e.name}. ${kind === "vehicles" && e.isBaseModel == null ? "It counts once you set its type." : `${r.progress.counted} of ${r.progress.target}.`}`, r.created && "Undo", () => change("DELETE", api)];
+});
+const setStatus = (key, value) => change("PATCH", "/api/status", { [key]: value === "" ? null : ["jason", "lucia"].includes(key) ? value : Number(value) });
 document.addEventListener("change", e => {
-  const { mission, gate, item, entry, count } = e.target.dataset;
+  const { mission, gate, item, entry, count, log, unseen, status } = e.target.dataset;
+  if (log) logIt(log);
+  if (status) setStatus(status, e.target.value);
+  if (unseen) change("PUT", `/api/items/${encodeURIComponent(unseen)}/undetected`, { undetected: e.target.checked || null });
   if (count) setCount(count, { count: e.target.value === "" ? 0 : Number(e.target.value) });
   if (mission) e.target.checked ? markDone(mission) : change("DELETE", missionPath(mission));
   if (gate) change("PUT", `/api/checklist/${gate}/${item}`, { done: e.target.checked });
@@ -334,26 +403,31 @@ document.addEventListener("click", e => {
   if (d.opengate) $("gate").showModal();
   if (d.closegate) $("gate").close();
   if (d.view) { view = d.view; $("search").value = ""; renderMissions(); }
-  if (d.kind) { kind = d.kind; logTab = ""; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
-  if (d.logtab) { logTab = logTab === d.logtab ? "" : d.logtab; renderLog(); }
+  if (d.kind) { kind = d.kind; logTab = 0; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
+  if (d.logtab) { logTab = Number(d.logtab); $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
+  if (e.target.id === "log-own") { $("log-search").value = ""; logTab = kind === "vehicles" ? 2 : S.options.animalGroups.indexOf("Other"); logIt(d.log); }
+  if (d.status && d.value) setStatus(d.status, d.value);
+  if (d.editChoice) { editChoice(S.ending.choices.find(c => c.id === d.editChoice)); $("ch-choice").focus(); }
+  if (d.delChoice && confirm("Delete this choice?")) change("DELETE", `/api/choices/${encodeURIComponent(d.delChoice)}`);
+  if (d.finale === "hide") { finale = null; renderEnding(); }
+  if (d.finale === "show" && confirm("This spoils how the story ends. Show it?")) api("GET", "/api/status?spoilers=1").then(r => {
+    finale = { ...r.finale }; renderEnding(); }, err => toast(err.message));
   if (d.edit) openEditor(d.edit);
   if (d.setbase) change("PATCH", `/api/vehicles/${encodeURIComponent(d.id)}`, { isBaseModel: d.setbase === "true" });
   if (d.delMarker && confirm("Delete this marker?")) change("DELETE", `/api/markers/${encodeURIComponent(d.delMarker)}`);
   if (d.editMarker) startMarkerEdit(d.editMarker);
 });
 ["search", "filter-chapter", "filter-status"].forEach(id => $(id).addEventListener("input", renderMissions));
-["log-search", "log-filter"].forEach(id => $(id).addEventListener("input", renderLog));
+["log-search", "log-filter", "log-status"].forEach(id => $(id).addEventListener("input", renderLog));
 $("filter-chapter").innerHTML += [1, 2, 3, 4, 5].map(n => `<option value="${n}">Chapter ${n}</option>`).join("");
 
-$("log-form").onsubmit = async e => {
+$("choice-form").onsubmit = async e => {
   e.preventDefault();
-  const base = new FormData(e.target).get("base"), body = { name: $("log-name").value.trim() };
-  if (kind === "vehicles" && base) body.isBaseModel = base === "true";
-  const one = LOG[kind].one, result = await change("POST", `/api/${kind}`, body, r =>
-    [`${r.created ? "Logged" : "Already in the log:"} ${r[one].name}. ${kind === "vehicles" && r[one].isBaseModel == null
-      ? "It counts once you set its type." : `${r.progress.counted} of ${r.progress.target}.`}`, "Add details", () => openEditor(r[one].id)]);
-  if (result) { e.target.reset(); $("log-name").focus(); }
+  const body = { mission: $("ch-mission").value || null, choice: $("ch-choice").value.trim(), effect: $("ch-effect").value.trim() || null };
+  const saved = editingChoice ? await change("PATCH", `/api/choices/${encodeURIComponent(editingChoice)}`, body, () => "Choice saved.") : await change("POST", "/api/choices", body, () => "Choice saved.");
+  if (saved) editChoice(null);
 };
+$("ch-cancel").onclick = () => editChoice(null);
 $("bulk-apply").onclick = () => markUpTo($("bulk-select").value);
 $("show-later").onchange = e => change("PUT", "/api/settings", { showLaterChapters: e.target.checked });
 $("import").onchange = async e => {
@@ -461,6 +535,7 @@ async function login(token) {
 }
 let events;
 async function start() {
+  C ??= await api("GET", "/api/catalog");
   await refresh(true);
   events?.close(); events = new EventSource("/api/events");
   const update = () => refresh().catch(() => {});
@@ -476,6 +551,6 @@ if (location.protocol === "file:") {
 } else {
   const given = location.hash.match(/^#token=(.+)$/)?.[1], tab = location.hash.slice(1);
   if (given) history.replaceState(null, "", "/");
-  if (["next", "missions", "log", "warnings", "more"].includes(tab)) showTab(tab);
+  if (["next", "missions", "log", "ending", "warnings", "more"].includes(tab)) showTab(tab);
   if (given) login(decodeURIComponent(given)); else start().catch(e => { if ($("login").hidden) toast(e.message); });
 }

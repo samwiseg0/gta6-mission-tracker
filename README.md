@@ -1,7 +1,7 @@
 # GTA 6 Mission Tracker
 
 A spoiler-light tracker for *Grand Theft Auto VI*: story missions, side content, the
-100% list and the trophies, what is still to do, and — the important part — **warnings before each
+100% list, the trophies and the best ending, what is still to do, and — the important part — **warnings before each
 chapter advancement**, so you do not cross a point of no return and lose money,
 side jobs, or one-time items without knowing.
 
@@ -17,7 +17,7 @@ step, no telemetry, and it works without internet. Everyone starts at **0%**.
 
 ## Setup
 
-You need [Node](https://nodejs.org) 20 or later.
+You need [Node](https://nodejs.org) 20.12 or later.
 
 ```sh
 git clone https://github.com/samwiseg0/gta6-mission-tracker
@@ -35,11 +35,12 @@ Open <http://localhost:4646>. Only this computer can reach the page.
 
 With `npm start`, put `--` before the options, as in `npm start -- --port 5000`.
 
-The page has five tabs. **Next Up** shows the next mission, how to prepare for it,
+The page has six tabs. **Next Up** shows the next mission, how to prepare for it,
 what closes when you start it and what closes soon after. When a point of no
 return comes next, a full-screen checklist opens first. **Missions** has four
 lists: Story, Side, 100% and Trophies. Its search looks through all of them, by
-name or by the label the game map shows. **Log** records vehicles and animals.
+name or by the label the game map shows. **Log** is a checklist of vehicles and
+animals. **Ending** shows whether you are on track for the best ending.
 **Warnings** shows what each point of no return costs you. **More** has export,
 import, progress history, photos and map markers.
 
@@ -98,8 +99,11 @@ same one. Otherwise each has its own save.
 | Tool | What it does |
 |---|---|
 | `next_up` | The next missions, what they close, open side content and the nearest point of no return with its checklist |
+| `whats_missable` | Everything you can still miss from where you are, the soonest first |
+| `set_status` | Record the relationship level, a criminal profile or money, and see whether the best ending is on track |
+| `log_choice` | Record a story choice and its effect |
 | `list_missions`, `list_items`, `get_warnings` | Look up missions, side content, 100% lines, trophies and points of no return |
-| `mark_done`, `mark_undone` | Record a mission or an item. `count` sets a total such as 12 of 50 or $90,000, and `add` raises it. |
+| `mark_done`, `mark_undone` | Record a mission or an item. `count` sets a total such as 12 of 50 or $90,000, and `add` raises it. `undetected` records a stealth run. |
 | `log_vehicle`, `log_animal` | Record a scanned vehicle or a studied animal. Only the name is required. |
 | `get_progress_history`, `list_markers`, `add_marker` | Progress photos and map markers |
 
@@ -113,11 +117,44 @@ rules.
 
 ## Log vehicles and animals
 
+The Log tab lists all 277 base models, 281 Standout vehicles and 255 animals that
+guides name. Tick what the game shows as discovered. The lists follow the order of
+the game's own Progress screens, so you can go through both side by side. The
+search looks through every group.
+
 In the game, hold D-pad Up and press R1 to scan a vehicle with WAiNK. Guides say
-100% needs 200 of the 277 base models. Standout vehicles do not count, and
-neither does a vehicle you logged without a type, so the page asks for the type
-later. Driving a vehicle also logs it in the game, and the log has a tick for
-that. Animals need 100 of 255.
+100% needs 200 of the base models and 100 of the animals. Standouts have their own
+list and do not count. Driving a vehicle also logs it in the game, and Edit has a
+tick for that.
+
+You can log a name the list does not have. The entry stays yours, with the tag
+"Unverified, my own entry". The page asks whether a vehicle like that is a base
+model or a Standout, and counts it once you say.
+
+## The best ending
+
+Rockstar says that story choices, the relationship, the criminal profiles and
+Family Savings count toward the ending. The exact numbers come from fan guides,
+and the page says where the guides differ. On the Ending tab you set:
+
+- the relationship level, from 1 to 4
+- the criminal profile of Jason and of Lucia
+- pocket cash, BuckMe checking and Family Savings
+- the story choices you made, with their effect if you saw one
+
+The page then says "On track", "At risk" with the reason, or "Not known yet". The
+last choices of the story stay hidden until you press the reveal button and
+confirm it.
+
+## Stealth, unique weapons and treasure
+
+The details of a Chapter 1 mission say whether you can do it quietly, which fight
+always happens and one tip. You can tick "I was not detected". Later missions have
+no stealth notes yet.
+
+Missions > Side also lists the 130 unique weapons, with the ones in Chapter 1
+first, and Kenton's seven treasure sets. The doubloons at the Island Dreams wreck
+are a line of their own, because they are not one of the seven sets.
 
 ## Side content, 100% and trophies
 
@@ -140,6 +177,35 @@ Every item shows its sources and how sure they are:
 the 100% list can be missed for good, while many one-time pickups can be missed
 and do not count.
 
+## Let an agent see your Twitch stream
+
+If you stream the game on Twitch, `scripts/capture.mjs` saves what the stream
+shows. An AI client can then read a Progress screen or your balances from the
+picture. It should show you what it read before it saves anything.
+
+Only this script needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) and
+[ffmpeg](https://ffmpeg.org). Put the name of your channel in a file named `.env`
+in the project folder:
+
+```sh
+GTA6_TWITCH_CHANNEL=your_channel
+```
+
+```sh
+node scripts/capture.mjs             # one frame, as PNG
+node scripts/capture.mjs --clip      # a clip of 15 seconds, as MP4
+node scripts/capture.mjs --clip 90   # a clip of 90 seconds
+```
+
+The script prints the path of the new file in `captures/`. Git ignores that folder
+and `.env`. When the channel is not live, the script says so and stops with exit
+code 1.
+
+Twitch shows the picture some seconds after the game does. Open a screen, wait
+about 15 seconds, and only then take the frame. For a list, start the clip first
+and then scroll slowly. Twitch can also show an ad to a new viewer. The script
+waits up to two minutes for the ad to end.
+
 ## Backups
 
 Everything is in one file, `progress.json`. Copy that file, or use Export on the
@@ -149,7 +215,7 @@ More tab. Import takes an export, an older `progress.json` or a `markers.json`.
   `progress.backup-<time>.json`.
 - Add only adds what the file has and your save does not.
 
-Reset keeps the same kind of copy. Git ignores the save, its backups and the token.
+Reset keeps the same kind of copy. Git ignores the save, its backups, the token, `.env` and the captures.
 
 An older `progress.json` in the project folder works as it is. A `markers.json`
 next to it moves into the save the next time the tracker runs, and the old file
@@ -174,8 +240,11 @@ Save slots, money and pacing are in
 - `data/warnings.json` — the chapter gates: trigger, what is lost/kept,
   pre-flight checklist, missables with deadlines, and where guides disagree.
 - `data/items.json` — side missions, Strangers & Freaks, random events, one-time
-  pickups, collectibles, stunts, the 35 lines of the 100% list and 55 trophies,
-  each with its sources and confidence.
+  pickups, collectibles, stunts, unique weapons, treasure, the 35 lines of the 100%
+  list and 55 trophies, each with its sources and confidence.
+- `data/vehicles.json` and `data/animals.json` — the lists behind the Log tab.
+- `data/ending.json` — what the best ending needs, with sources. The part named
+  `finale` spoils the end of the story.
 - `data/data.js` — generated from the mission and warning JSON. After editing JSON, run
   `node scripts/sync-data.mjs`.
 
@@ -191,12 +260,13 @@ the data rather than hidden.
 ## Spoiler policy
 
 Mission names and mechanical warnings only — what you lose, what to bank, what
-expires when. No plot summaries, no character fates, no endings. If you
+expires when. No plot summaries and no character fates. The only ending details are
+the finale choices, and nothing shows them until you ask for them. If you
 contribute data, keep it that way (see `AGENTS.md`).
 
 Names from chapters you have not reached are hidden in the page, the API
 and MCP. A setting on the More tab shows them, and so does `spoilers` in one API
-or MCP call.
+or MCP call. That setting does not show the finale choices.
 
 ## Contributing
 
@@ -208,7 +278,7 @@ do not add plot details or game assets (screenshots, logos, audio).
 ## Tests
 
 ```sh
-npm test   # data checks, MCP smoke test, and server tests
+npm test   # data checks, MCP smoke test, server tests and capture tests
 ```
 
 ## Disclaimer
