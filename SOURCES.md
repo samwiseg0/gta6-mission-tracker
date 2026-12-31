@@ -336,10 +336,28 @@ Pages, apart from those linked above:
 - Spawning Point: https://spawningpoint.com/article/gta-6-side-missions-strangers-and-freaks-guide-2026
 - Discover Leonida: https://discoverleonida.app/guides/dodos-rising-protesters/
 - gta6.house: https://gta6.house/guides/gta-6-check-out-the-protest-dodos-rising
+- RankedBoost, missables: https://rankedboost.com/gta/missables/
+- PatchCrazy: https://patchcrazy.co.uk/all-missables-and-points-of-no-return-in-gta-6/
+- BeatCopGame: https://beatcopgame.com/gta-6-chapter-4-missables-and-items-to-get-before-it-ends/
+- SixStarsWanted: https://sixstarswanted.com/gta6-side-mission-attend-eddie-acosta-s-party.html
+
+Entries of this group that can be missed:
+
+| Entry | How you miss it | Sources |
+|---|---|---|
+| Race Against Yago | its hourglass runs out | PowerPyx, GTABase, RankedBoost, GameRiv |
+| Yasmani's ATM Jobs | the ATMs are full for one in-game day | PowerPyx, GTABase, RankedBoost |
+| Steal the Gold Blammer | Yasmani may skip it once That's Where the Money Is… is done | PowerPyx, GTABase |
+| Yasmani's Bank Jobs | the same | PowerPyx, GTABase |
+| Attend Eddie Acosta's Party | only GTABase says so | see below |
+| Brother to Brother | Race Against Yago was missed, but the guides differ | see below |
+
+No guide names a story mission that closes the last five, so they have no deadline in the data.
 
 How these were used:
 
-- NoobFeed repeats sentences from GTABase, so the two count as one source.
+- NoobFeed repeats sentences from GTABase, so the two count as one source. TechWiser, Nightdrive,
+  Informant and GTA 6 Choices do the same on Attend Eddie Acosta's Party.
 - GTABase files each mission under a chapter, but its text sometimes describes an earlier start.
   The text decides here.
 - An entry can name several starts, and all of them must be done. A count is not a start, so the
@@ -408,6 +426,11 @@ How these were used:
 - Sisters of the Sea: any chapter (PowerPyx) vs. Chapter 1 after Mandy's rent (gta6.house) or
   Chapter 3 (Discover Leonida).
 - Scarlet Sun: any chapter (PowerPyx) vs. Chapter 2 (GTABase).
+- Attend Eddie Acosta's Party: only possible at this point in Chapter 4 (GTABase) vs. not missable.
+  PowerPyx says a mission it does not mark as missable stays open after the story, and it does not
+  mark this one. BeatCopGame calls it recoverable, and SixStarsWanted says it cannot be missed.
+- Brother to Brother after a missed Race Against Yago: lost (RankedBoost, PatchCrazy) vs. still
+  possible (GameRiv, from players on Reddit). PowerPyx says every story for the trophy stays open.
 - Dale Mamba: Photo/Shoot (Games.gg, GTA Playbook) vs. all of Chapter 4 up to Making Gainz
   (PowerPyx). GTABase files it under Chapter 3, and its commenters correct that. GTA 6 Zoom calls
   the start unconfirmed. Some players needed more than
