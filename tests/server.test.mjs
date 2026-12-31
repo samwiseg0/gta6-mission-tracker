@@ -438,6 +438,19 @@ test("a side mission is not available before it opens, and an unknown start says
   assert.ok(alsoOpen.length && alsoOpen.every(i => i.available === true));
 });
 
+test("a strand opens one mission at a time, and a start the guides disagree on stays unknown", async () => {
+  const { call } = await serve(), get = async id => (await call("GET", `/api/items/${id}`)).body;
+  const farm = async () => [(await get("check-out-mckittrick-farm")).available, (await get("collect-chemicals-for-kyle")).available];
+  await call("PUT", "/api/items/discharge-time/done", { upToHere: true });
+  assert.deepEqual(await farm(), [false, false], "Chapter 2 alone does not open it");
+  await call("PUT", "/api/items/whats-in-the-bag/done", { upToHere: true });
+  assert.deepEqual(await farm(), [true, false]);
+  await call("PUT", "/api/items/check-out-mckittrick-farm/done", {});
+  assert.equal((await get("collect-chemicals-for-kyle")).available, true);
+  const tips = await get("dunks-robbery-tips");
+  assert.deepEqual([tips.available, tips.opensAfter, tips.confidence, tips.claims.length], [null, "unknown", "disputed", 2]);
+});
+
 test("a mission has stealth notes and remembers whether it was done unseen", async () => {
   const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
   const { data } = await tool("mark_done", { mission: "Clean Up After Donnie", undetected: true });

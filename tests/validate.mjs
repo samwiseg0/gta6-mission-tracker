@@ -43,6 +43,8 @@ every(i => i.confidence !== "confirmed" || i.sources.length >= 2, "confirmed ite
 every(i => i.confidence !== "disputed" || i.claims?.length >= 2 || i.strandCounts === "disputed", "disputed items show what each source says");
 every(i => (!i.deadline || missionIds.has(i.deadline)) && [undefined, "unknown"].concat([...missionIds, ...itemIds]).includes(i.opensAfter), "item deadlines point at missions, and openings at a mission, an item or unknown");
 every(i => !["optional", "stranger"].includes(i.category) || i.opensAfter, "every side mission says what opens it, or that its start is unknown");
+every(i => i.category !== "stranger" || i.opensAfter !== "unknown" || i.notes || i.claims, "every stranger with an unknown start says why");
+every(i => !i.chapter || !((ms.find(m => m.id === i.opensAfter) ?? items.find(o => o.id === i.opensAfter))?.chapter > i.chapter), "nothing is listed in a chapter before the one that opens it");
 const orderOf = id => ms.find(m => m.id === id)?.order ?? (itemIds.has(id) ? orderOf(items.find(i => i.id === id).opensAfter) : 0);
 every(i => !i.deadline || orderOf(i.opensAfter) < orderOf(i.deadline), "nothing closes before it opens");
 every(i => !i.missable || i.deadline || /deadline|miss|stop showing/.test(i.notes), "every missable item says which mission closes it, or that no guide knows");
