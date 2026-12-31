@@ -9,7 +9,8 @@ const money = n => "$" + Number(n).toLocaleString("en-US");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 let S = null, lastText = "";       // the state from the server, and its text to spot changes
-let C = null, finale = null;       // the lists of known vehicles and animals, and the finale choices once revealed
+let C = null, finale = null;       // the lists of known vehicles, animals and cards, and the finale choices once revealed
+let askCard = null;                // the card the player ticked while its set has cards without a name
 let kind = "vehicles", logTab = 0, view = "story";
 const missions = () => S.missions;
 const missionById = id => S.missions.find(m => m.id === id);
@@ -34,6 +35,8 @@ function offline(yes) {
 async function refresh(force = false) {
   const state = await api("GET", "/api/state"), text = JSON.stringify(state);
   if (text === lastText && !force) return;
+  const sees = `${state.summary.reachedChapter} ${state.settings.showLaterChapters}`; // the lists hide names from later chapters
+  if (C?.sees !== sees) C = { ...await api("GET", "/api/catalog"), sees };
   S = state; lastText = text;
   $("login").hidden = true; $("app").hidden = false; document.querySelector(".tabs").hidden = false;
   render();
@@ -94,6 +97,17 @@ function missionRow(m, where) {
   </li>`;
 }
 const closesText = i => `${i.closed ? "Closed at" : i.deadlineWhen === "during" ? "Only during" : "Closes at"} ${esc(i.deadlineMission.name)}`;
+const setOf = c => S.items.find(i => i.id === c.set);
+const cardDone = c => S.cards.includes(c.id) || setOf(c).done;
+/** One collectible card. Ticking it in a set with cards without a name first asks whether it is one of those. */
+function cardRow(c, inSearch) {
+  const done = cardDone(c), set = setOf(c);
+  return `<li class="${done ? "done" : ""} ${c.hidden ? "secret" : ""}"><label class="tick"><input type="checkbox" id="${esc(c.id)}" data-card="${esc(c.id)}" ${done ? "checked" : ""}>
+      <span class="name">${c.number}. ${esc(c.name)} ${c.needs && !done ? `<span class="tag opt">${esc(c.needs)}</span>` : ""}${c.confidence === "unverified" ? ` <span class="tag opt">Unverified</span>` : ""}
+      ${[inSearch && c.setName, c.region, c.location].filter(Boolean).map(t => `<br><span class="hint">${esc(t)}</span>`).join("")}</span></label>
+    ${askCard === c.id && set.typed > 0 && !done ? `<p class="ask">You counted ${plural(set.typed, "card")} of this set without a name. Is this one of them?</p>
+      <div class="segments small ask"><button data-counted="true" data-id="${esc(c.id)}">Yes, counted</button><button data-counted="false" data-id="${esc(c.id)}">No, new card</button></div>` : ""}</li>`;
+}
 /** One side item, 100% line or trophy. An item with a target gets a number field instead of a tick. */
 function itemRow(i, where) {
   const id = `${where}-${i.id}`, show = n => i.unit === "$" ? money(n) : n.toLocaleString("en-US");
@@ -104,15 +118,17 @@ function itemRow(i, where) {
   const field = `<input id="${id}" type="number" inputmode="numeric" min="0" value="${i.count}" data-count="${esc(i.id)}" aria-label="How many: ${esc(i.name)}">`;
   const more = `<button id="${id}-add" data-add="${esc(i.id)}" aria-label="One more: ${esc(i.name)}">+1</button>`;
   const typedIn = i.id !== "req-main-story"; // the story line only counts missions
+  const cards = where === "m" ? C.cards.filter(c => c.set === i.id) : [];
   const row = i.target ? `<div class="tick count"><span class="name">${name}</span>${typedIn ? field : show(i.count)} <span class="hint">of ${show(i.target)}</span> ${typedIn && i.unit !== "$" ? more : ""}</div>`
     : `<label class="tick"><input type="checkbox" id="${id}" data-mission="${esc(i.id)}" ${i.done ? "checked" : ""} ${i.automatic ? "disabled" : ""}><span class="name">${name}</span></label>`;
   const facts = [i.region && `Where: ${esc(i.region)}`, i.strand && `Story of ${esc(i.strand)}`, i.character && `Play as ${esc(i.character)}`,
     i.opensAfter && `Opens after ${esc(i.opensAfter.name)}`, i.of > i.target && `The game has ${show(i.of)}. You need ${show(i.target)}.`,
-    i.fromLog > 0 && i.typed > 0 && `${show(i.fromLog)} from your other entries and ${show(i.typed)} typed in`, i.automatic && "Ticked because what it depends on is done",
+    i.fromLog > 0 && i.typed > 0 && !cards.length && `${show(i.fromLog)} from your other entries and ${show(i.typed)} typed in`, i.automatic && "Ticked because what it depends on is done",
     i.claims && `Guides differ: ${i.claims.map(c => `${esc(c.source)} says ${esc(c.says)}`).join(", ")}`].filter(Boolean);
   return `<li class="${i.done ? "done" : ""}">${row}
-    <details class="more" data-k="${id}"><summary aria-label="Details for ${esc(i.name)}">Details</summary>
+    <details class="more" data-k="${id}"><summary aria-label="${cards.length ? "Cards in" : "Details for"} ${esc(i.name)}">${cards.length ? "Cards" : "Details"}</summary>
       ${i.notes ? `<p>${esc(i.notes)}</p>` : ""}${facts.length ? list(facts) : ""}
+      ${cards.length ? `${i.typed > 0 && !i.done ? `<p>${plural(i.typed, "card")} counted without a name.</p>` : ""}<p>${esc(C.cardNote)}</p><ul class="missions" data-cards>${document.querySelector(`details[data-k="${id}"]`)?.open ? cards.map(c => cardRow(c)).join("") : ""}</ul>` : ""}
       <p>Sources: ${links(i.sources)}</p></details>
     ${i.target ? bar(i.count, i.target, i.name) : ""}</li>`;
 }
@@ -197,11 +213,13 @@ const VIEWS = {
 const plain = text => text.normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase();
 function renderMissions() {
   const words = plain($("search").value).split(/\s+/).filter(Boolean), ch = $("filter-chapter").value, st = $("filter-status").value;
-  const match = e => words.every(w => plain(`${e.name} ${e.mapLabel ?? ""}`).includes(w)) && !(words.length && e.hidden) && (!ch || e.chapter === Number(ch)) &&
+  const cardText = e => e.category === "card" ? `${e.variant ?? ""} ${e.setName} ${e.region} ${e.location}` : "";
+  const match = e => words.every(w => plain(`${e.name} ${e.mapLabel ?? ""} ${cardText(e)}`).includes(w)) && !(words.length && e.hidden) && (!ch || e.chapter === Number(ch)) &&
     (!st || (st === "done" ? e.done : st === "todo" ? !e.done : st === "closed" ? e.closed : e.missable));
-  const filtered = !!(words.length || ch || st), groups = words.length ? Object.values(VIEWS).flatMap(make => make()) : VIEWS[view]();
+  const filtered = !!(words.length || ch || st), groups = words.length ? [...Object.values(VIEWS).flatMap(make => make()), { key: "cards", title: "Cards", all: C.cards.map(c => ({ ...c, done: cardDone(c) })) }] : VIEWS[view]();
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(!words.length && b.dataset.view === view)));
   const intro = words.length ? "" : { goal: "What the game asks for 100%. Type the number the game shows. Nothing on this list can be missed for good, per guides.",
+    side: "To see the cards near you, open Collectibles or search for a place, such as Key Lento.",
     trophy: "Trophies have their own targets, so a trophy can be done before the 100% line." }[view] ?? "";
   draw("mission-list", (intro ? `<p class="hint">${intro}</p>` : "") + (groups.map(g => {
     const found = g.all.filter(match), shown = found.filter(e => !e.hidden || e.order), counted = g.all.filter(g.counts ?? (() => true)), done = counted.filter(e => e.done).length;
@@ -209,7 +227,7 @@ function renderMissions() {
     return `<details class="card" data-k="${esc(g.key)}${filtered ? "f" : ""}" ${filtered || g.open ? "open" : ""}>
       <summary>${esc(g.title)} <span class="hint">${done}/${counted.length}</span></summary>
       ${bar(done, counted.length, g.title)}
-      <ul class="missions">${shown.map(e => e.order ? missionRow(e, "m") : itemRow(e, "m")).join("")}</ul>
+      <ul class="missions">${shown.map(e => e.order ? missionRow(e, "m") : e.category === "card" ? cardRow(e, true) : itemRow(e, words.length ? "f" : "m")).join("")}</ul>
       ${found.length > shown.length ? `<p class="hint">${found.length - shown.length} more from later chapters are hidden.</p>` : ""}</details>`;
   }).join("") || `<p class="hint">Nothing matches.</p>`));
 }
@@ -376,6 +394,16 @@ function markUpTo(id) {
   const m = missionById(id);
   if (confirm(`Mark ${m.name} and every mission before it done?`)) change("PUT", missionPath(id), { upToHere: true }, () => `Everything up to ${m.name} is done.`);
 }
+/** Tick one card. The server asks back when it cannot know whether the count already has the card. */
+async function tickCard(id, alreadyCounted) {
+  const card = C.cards.find(c => c.id === id), set = setOf(card);
+  askCard = set.typed > 0 && !set.done && alreadyCounted === undefined ? id : null;
+  if (askCard) return renderMissions();
+  change("PUT", missionPath(id), { alreadyCounted }, r => [`${r.item.name}. ${r.set.name}: ${r.set.count} of ${r.set.target}.`, "Undo", async () => {
+    await change("DELETE", missionPath(id));
+    setCount(card.set, { count: r.previousSet.count });
+  }]);
+}
 const setCount = (id, body) => change("PUT", `/api/items/${encodeURIComponent(id)}/count`, body, r =>
   [`${r.item.name}: ${r.item.count.toLocaleString("en-US")} of ${r.item.target.toLocaleString("en-US")}.${r.note ? ` ${r.note}` : ""}`, "Undo", () => setCount(id, { count: r.previous.count })]);
 const logIt = name => change("POST", `/api/${kind}`, { name }, r => {
@@ -384,7 +412,8 @@ const logIt = name => change("POST", `/api/${kind}`, { name }, r => {
 });
 const setStatus = (key, value) => change("PATCH", "/api/status", { [key]: value === "" ? null : ["jason", "lucia"].includes(key) ? value : Number(value) });
 document.addEventListener("change", e => {
-  const { mission, gate, item, entry, count, log, unseen, status } = e.target.dataset;
+  const { mission, gate, item, entry, count, log, unseen, status, card } = e.target.dataset;
+  if (card) e.target.checked ? tickCard(card) : change("DELETE", missionPath(card), undefined, r => `${r.set.name}: ${r.set.count} of ${r.set.target}.`);
   if (log) logIt(log);
   if (status) setStatus(status, e.target.value);
   if (unseen) change("PUT", `/api/items/${encodeURIComponent(unseen)}/undetected`, { undetected: e.target.checked || null });
@@ -394,6 +423,8 @@ document.addEventListener("change", e => {
   if (entry) change("PATCH", `/api/${kind}/${encodeURIComponent(entry)}`,
     e.target.checked ? { [LOG[kind].flag]: true } : kind === "vehicles" ? { scanned: false, driven: false } : { studied: false });
 });
+// The cards of a set are only drawn while its list is open. A toggle event does not bubble, so this listens on the way down.
+document.addEventListener("toggle", e => { if (e.target.open && e.target.querySelector("[data-cards]:empty")?.closest("details") === e.target) renderMissions(); }, true);
 document.addEventListener("click", e => {
   const d = e.target.dataset ?? {};
   if (d.tab) showTab(d.tab);
@@ -413,6 +444,7 @@ document.addEventListener("click", e => {
   if (d.finale === "show" && confirm("This spoils how the story ends. Show it?")) api("GET", "/api/status?spoilers=1").then(r => {
     finale = { ...r.finale }; renderEnding(); }, err => toast(err.message));
   if (d.edit) openEditor(d.edit);
+  if (d.counted) tickCard(d.id, d.counted === "true");
   if (d.setbase) change("PATCH", `/api/vehicles/${encodeURIComponent(d.id)}`, { isBaseModel: d.setbase === "true" });
   if (d.delMarker && confirm("Delete this marker?")) change("DELETE", `/api/markers/${encodeURIComponent(d.delMarker)}`);
   if (d.editMarker) startMarkerEdit(d.editMarker);
@@ -535,7 +567,6 @@ async function login(token) {
 }
 let events;
 async function start() {
-  C ??= await api("GET", "/api/catalog");
   await refresh(true);
   events?.close(); events = new EventSource("/api/events");
   const update = () => refresh().catch(() => {});
