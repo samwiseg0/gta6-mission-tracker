@@ -46,13 +46,15 @@ change through the API.
 }
 ```
 
-- `done`: `id`s from `data/missions.json` and of the items in `data/items.json`
-  that are a tick. Fresh start = `[]` (0%). The example above is
+- `done`: `id`s from `data/missions.json`, of the items in `data/items.json` that are
+  a tick, and of the cards in `data/cards.json`. Fresh start = `[]` (0%). The example above is
   illustrative only; `progress.example.json` ships empty.
 - `counts`: a whole number for each item with a target, in dollars where the item
   has `unit: "$"`. When other entries feed the item, this is only the part that was
   typed in. The tracker adds the rest, so 60 typed vehicles and one new entry in
-  the log show as 61.
+  the log show as 61. A card set is different: its number is the whole count, with the
+  ticked cards in it. The set shows that number or the number of ticked cards, the
+  higher of the two. The number goes away once ticked cards make up the whole count.
 - `checklist`: gate checklist state, keyed `"<gateId>:<itemId>"` from
   `data/warnings.json`. A line with `items` in that file has no state of its own.
   It follows those items, and an older tick on it moves to them.

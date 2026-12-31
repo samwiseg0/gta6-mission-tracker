@@ -120,6 +120,46 @@ How these were used:
 - No guide has a full list of random events. The nine here are the ones described
   in detail.
 
+## Collectible cards
+
+Read on December 31, 2026:
+
+- PowerPyx, GTA 6 All Collectible Card Sets Locations, with one page per set:
+  https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/
+- GTA6.fr, Cartes à collectionner: https://www.gta6.fr/guide/cartes-a-collectionner.html
+- ActuGaming, Cartes à collectionner GTA 6, with one page per set:
+  https://www.actugaming.net/cartes-a-collectionner-gta-6-833912/
+- Conquest Capped, GTA 6 Card Locations: https://conquestcapped.com/guides/gta-6/card-locations/
+
+How these were used:
+
+- PowerPyx and GTA6.fr both have all 480 cards, and each card was compared between the
+  two. ActuGaming was used for 126 cards, mostly where the two differ in detail or
+  say little. The locations here are written from the facts in those guides.
+- Street names mostly come from GTA6.fr alone. Gfinity
+  (https://www.gfinityesports.com/article/gta-6-all-collectible-cards-guide-sets-locations-100-rules)
+  has the same details, so the two count as one source.
+- Card names use the spelling most guides agree on. GTA6.fr has Junior Taufua for Tusi
+  Taufua and Amie for Aimie, and PowerPyx has George Macklerath for Georgie Macklerath.
+- PowerPyx calls the plain sports cards White. Beat Cop Game says the Collections menu
+  calls them Standard:
+  https://beatcopgame.com/all-gta-6-vice-city-narcos-basketball-card-locations/
+
+Where one guide names another place, the place two guides agree on is used:
+
+- Blake Balls (Bronze): PowerPyx has the hoop in the front yard, where Jakob Markic
+  (Yellow) is. GTA6.fr and ActuGaming have the back entrance.
+- Carlos Larios (Silver): GTA6.fr has a desk by the entrance. The others have the corkboard.
+- Sione Apa (Silver): GTA6.fr has apartment 21. The others have apartment 23.
+- Lev Volkov (Bronze): PowerPyx has the second floor. The others have the third.
+- Immigrantasma (Red): GTA6.fr has the men's restroom. The others have the women's.
+- Anne Florence (Silver): GTA6.fr has a rescue boat. The others have the lifeguard post.
+- PowerPyx says locked places open only with a tool from Chapter 3. ActuGaming
+  prefers the tool but also breaks doors down.
+- Region names differ on some cards near a border. The region then names both sides,
+  or the one most guides use.
+- The safe code 23554 for Quinton Allen (Gold) is only in ActuGaming.
+
 ## Vehicle and animal lists, weapons, treasure
 
 Read on December 31, 2026:

@@ -20,6 +20,8 @@
 - [data/items.json](data/items.json): side missions, Strangers & Freaks, random
   events, pickups, collectibles, stunts, 130 unique weapons, treasure sets, 35 lines
   for 100% and 55 trophies, each with deadline, target, sources and confidence.
+- [data/cards.json](data/cards.json): the 480 collectible cards in 18 sets, each with
+  region, location, sources and confidence.
 - [data/vehicles.json](data/vehicles.json), [data/animals.json](data/animals.json):
   277 base models, 281 Standouts and 255 animals.
 - [data/ending.json](data/ending.json): what the best ending needs. `finale` spoils it.

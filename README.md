@@ -39,10 +39,10 @@ The page has six tabs. **Next Up** shows the next mission, how to prepare for it
 what closes when you start it and what closes soon after. When a point of no
 return comes next, a full-screen checklist opens first. **Missions** has four
 lists: Story, Side, 100% and Trophies. Its search looks through all of them, by
-name or by the label the game map shows. **Log** is a checklist of vehicles and
-animals. **Ending** shows whether you are on track for the best ending.
-**Warnings** shows what each point of no return costs you. **More** has export,
-import, progress history, photos and map markers.
+name, by the label the game map shows, or by the place a card is in. **Log** is a
+checklist of vehicles and animals. **Ending** shows whether you are on track for the
+best ending. **Warnings** shows what each point of no return costs you. **More** has
+export, import, progress history, photos and map markers.
 
 ## Use it on your phone
 
@@ -102,15 +102,15 @@ same one. Otherwise each has its own save.
 | `whats_missable` | Everything you can still miss from where you are, the soonest first |
 | `set_status` | Record the relationship level, a criminal profile or money, and see whether the best ending is on track |
 | `log_choice` | Record a story choice and its effect |
-| `list_missions`, `list_items`, `get_warnings` | Look up missions, side content, 100% lines, trophies and points of no return |
-| `mark_done`, `mark_undone` | Record a mission or an item. `count` sets a total such as 12 of 50 or $90,000, and `add` raises it. `undetected` records a stealth run. |
+| `list_missions`, `list_items`, `get_warnings` | Look up missions, side content, collectible cards, 100% lines, trophies and points of no return |
+| `mark_done`, `mark_undone` | Record a mission, a card or an item. `count` sets a total such as 12 of 50 or $90,000, and `add` raises it. `undetected` records a stealth run. |
 | `log_vehicle`, `log_animal` | Record a scanned vehicle or a studied animal. Only the name is required. |
 | `get_progress_history`, `list_markers`, `add_marker` | Progress photos and map markers |
 
 Then ask things like "what do I do next, and will I miss anything?" or "I scanned
-a Coquette by the marina" or "stick ups, 12 so far". When a name fits several
-entries, the tool returns the candidates and saves nothing. For example, several
-missions show on the map as "Meet Brian".
+a Coquette by the marina" or "stick ups, 12 so far" or "which cards are still open
+in Key Lento?". When a name fits several entries, the tool returns the candidates and
+saves nothing. For example, several missions show on the map as "Meet Brian".
 
 [`AGENTS.md`](AGENTS.md) tells an AI client how to answer, including the spoiler
 rules.
@@ -130,6 +130,17 @@ tick for that.
 You can log a name the list does not have. The entry stays yours, with the tag
 "Unverified, my own entry". The page asks whether a vehicle like that is a base
 model or a Standout, and counts it once you say.
+
+## Collectible cards
+
+Missions > Side > Collectibles has the 18 card sets. Open Cards under a set to see
+each of its cards with the region, the place and what you need to get there, such as
+a boat. Tick a card when you pick it up, and the count of its set goes up by one.
+Search for a place, such as Key Lento, to see every card there.
+
+You can also type the count of a set without knowing which cards you have. When you
+then tick a card, the page asks whether that card is already in the count, so no card
+counts twice.
 
 ## The best ending
 
@@ -242,6 +253,8 @@ Save slots, money and pacing are in
 - `data/items.json` — side missions, Strangers & Freaks, random events, one-time
   pickups, collectibles, stunts, unique weapons, treasure, the 35 lines of the 100%
   list and 55 trophies, each with its sources and confidence.
+- `data/cards.json` — the 480 collectible cards with set, color, region, location,
+  sources and confidence.
 - `data/vehicles.json` and `data/animals.json` — the lists behind the Log tab.
 - `data/ending.json` — what the best ending needs, with sources. The part named
   `finale` spoils the end of the story.

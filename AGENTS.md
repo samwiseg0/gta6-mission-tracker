@@ -23,6 +23,11 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   exist) and sometimes `unit: "$"`. `from` says which other entries feed the
   count. `claims` lists what each guide says when they differ. Unique weapons are
   the category `weapon`, and Kenton's sets with the Island Dreams wreck are `treasure`.
+- `data/cards.json` — the 480 collectible cards of the 18 sets in `data/items.json`
+  (`from: "cards"`). Each card: `id`, `set`, `number` (its place in the set), `name`,
+  `variant` (the color, or Standard), `region` ("Key Lento, Leonida Keys"), `location`,
+  `needs` (a locked door, a boat, only when a guide says so), `chapter`, `sources`,
+  `confidence`.
 - `data/vehicles.json`, `data/animals.json` — every vehicle and animal the guides
   name. The rows follow the order of the game's Progress screens.
 - `data/ending.json` — what the best ending needs: relationship, profiles, money.
@@ -78,6 +83,9 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
    what is in `closesSoon`, the distance to the nearest gate and that gate's
    checklist items not yet done. Keep it short; collapse detail.
    For "what can I still miss?", `whats_missable` returns the whole list.
+   If you know where the user is, also call `list_items` with `category: "card"`,
+   `status: "todo"` and the `region`, and name the cards near the next step.
+   `region` takes part of a name: "Key Lento", "Keys", "Grassrivers", "Vice City".
 4. "Best way" questions: answer from `best_way` + `warnings.json` +
    `docs/best-way-to-play.md`, spoiler-light, and flag unsourced/uncertain tips.
 
@@ -101,6 +109,12 @@ or the REST API in `openapi.json`. Both work on the same save as the page. Read 
   come from fan guides.
 - "I let him go" is `log_choice`. Only `choice` is required. Do not guess the effect.
 - "Nobody saw me" is `undetected: true` on `mark_done`.
+- "Found the Laki Maivia bronze card" is `mark_done` with that name. The count of the
+  set goes up by itself, so do not also send `count` or `add`.
+- A set can have a typed count that names no card. Then `mark_done` on a card saves
+  nothing and says so. Ask the user whether that card is already counted, and call
+  again with `already_counted` true or false.
+- "I have 5 Pounders cards" without names is `mark_done` on the set with `count: 5`.
 - When a tool returns `ambiguous` with candidates, nothing was saved. Ask the user
   which one they mean, then call again with the id.
 
@@ -144,5 +158,5 @@ Users may hand you a photo of their save/progress screen or map.
 `npm test` runs `tests/validate.mjs` (counts, cross-refs, data.js sync, 0%
 example), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server),
 `tests/server.test.mjs` (API, migration, token, simultaneous writes, hidden
-names, counts, deadlines, status and choices) and `tests/capture.test.mjs` (the
+names, counts, cards, deadlines, status and choices) and `tests/capture.test.mjs` (the
 capture script, with stand-ins for yt-dlp and ffmpeg). All must pass before committing data or code changes.
