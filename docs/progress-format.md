@@ -1,14 +1,16 @@
-# Progress and markers format
+# Save format
 
-Two JSON files describe a player's state. The web app exports/imports the
-progress shape; the MCP server reads/writes both. AI clients may write them
-directly (see `AGENTS.md`, including the confirm-before-apply rule for photos).
+`progress.json` holds everything the tracker knows about one player. The web
+server and the MCP server read and write the same file. Both take a lock file,
+`progress.json.lock`, for the few milliseconds a change needs, so they can run at
+the same time. If you edit the file by hand, stop the server first or make the
+change through the API.
 
 ## progress.json
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "game": "Grand Theft Auto VI",
   "done": ["prologue", "gone-fishing"],
   "checklist": { "ch1-tourist-trap:savings": true },
@@ -23,7 +25,16 @@ directly (see `AGENTS.md`, including the confirm-before-apply rule for photos).
       "source": "progress-photo"
     }
   ],
-  "markers": []
+  "markers": [],
+  "vehicles": [
+    { "id": "v-example", "name": "Example Coupe", "class": "Coupes", "isBaseModel": true,
+      "scanned": true, "dateLogged": "2026-12-20", "whereFound": "Key Lento", "notes": "" }
+  ],
+  "animals": [
+    { "id": "a-example", "name": "Example Heron", "group": "Birds", "studied": true,
+      "region": "Keys", "habitat": "Shore", "timeOfDay": "Morning", "dateLogged": "2026-12-20" }
+  ],
+  "settings": { "showLaterChapters": false }
 }
 ```
 
@@ -35,10 +46,26 @@ directly (see `AGENTS.md`, including the confirm-before-apply rule for photos).
 - `history`: progress-photo log, oldest first. `percent` is the in-game
   percentage; `checking` is the BuckMe checking balance (purple icon), `cash`
   is pocket cash (green wallet). `source` is `"progress-photo"` or `"manual"`.
-- `markers`: same shape as markers.json below; the web app keeps markers here,
-  the MCP server keeps them in `markers.json`. Either location is read.
+- `markers`: map pins, in the shape shown under markers.json below.
+- `vehicles`: vehicles logged with WAiNK. Only `id` and `name` are always there.
+  `isBaseModel` is true for a base model and false for a Standout vehicle, and it
+  is missing when nobody said which. `driven` is true when the game logged the
+  vehicle because the player drove it. A vehicle counts toward 100% when it is a
+  base model and was scanned or driven.
+- `animals`: animals the player studied. Only `id` and `name` are always there.
+- `settings.showLaterChapters`: shows mission names from chapters the player has
+  not reached.
+
+Format 1 had no `vehicles`, `animals` or `settings`. The tracker reads it and
+writes format 2 at the next change. Fields it does not know stay in the file.
+An export is the same object with `exportedAt` added.
 
 ## markers.json
+
+Older versions of the MCP server kept markers in this file. When the tracker
+finds one next to the save, it moves the markers into the save and renames the
+file to `markers.imported-<time>.json`. If a pin has the same id as another pin
+but different content, both stay and one gets a new id.
 
 ```json
 {
@@ -63,7 +90,7 @@ directly (see `AGENTS.md`, including the confirm-before-apply rule for photos).
 - `x` / `y`: normalized coordinates on the user's map photo, 0–1000
   (0,0 = top-left; 1000,1000 = bottom-right), so pins survive resizing.
 - `missionId`: a mission `id` from `data/missions.json`, or `null`.
-- `id`: any unique string; the app/MCP use `mk-<timestamp36>`.
+- `id`: any unique string.
 
 Photos themselves are never stored in these files. In the web app they stay in
 the browser's IndexedDB; nothing is uploaded anywhere.

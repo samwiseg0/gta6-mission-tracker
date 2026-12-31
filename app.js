@@ -1,380 +1,406 @@
 "use strict";
-/* GTA 6 Mission Tracker — zero-dependency static app.
-   Data comes from data/data.js (generated from data/*.json by scripts/sync-data.mjs)
-   so the page works from file:// as well as GitHub Pages.
-   Fresh state is 0%: nothing is done until the user marks it. */
-const DATA = window.GTA6_DATA;
-const MISSIONS = DATA.missions.missions;
-const CHAPTERS = DATA.missions.chapters;
-const GATES = DATA.warnings.gates;
-const byId = new Map(MISSIONS.map(m => [m.id, m]));
-const gateById = new Map(GATES.map(g => [g.id, g]));
-const KEY = "gta6-tracker-progress-v1";
-
-let progress = load();
-function load() {
-  try {
-    const p = JSON.parse(localStorage.getItem(KEY));
-    if (p && Array.isArray(p.done)) return { done: p.done, checklist: p.checklist || {}, history: p.history || [], markers: p.markers || [] };
-  } catch (e) { /* fresh state */ }
-  return { done: [], checklist: {}, history: [], markers: [] };
-}
-function save() { localStorage.setItem(KEY, JSON.stringify(progress)); }
-const isDone = id => progress.done.includes(id);
-function setDone(id, done) {
-  progress.done = done ? [...new Set([...progress.done, id])]
-                       : progress.done.filter(x => x !== id);
-  save(); render();
-}
-const mainMissions = MISSIONS.filter(m => m.countsAsMain);
-const doneMain = () => mainMissions.filter(m => isDone(m.id)).length;
-const nextMission = () => MISSIONS.find(m => m.countsAsMain && !isDone(m.id)) || null;
-function nearestGate() {
-  const next = nextMission();
-  if (!next) return null;
-  return GATES.map(g => ({ gate: g, mission: byId.get(g.triggerMissionId) }))
-    .filter(x => x.mission && !isDone(x.mission.id) && x.mission.order >= next.order)
-    .sort((a, b) => a.mission.order - b.mission.order)[0] || null;
-}
+/* Page for the tracker server. All progress lives in the server's save, so
+   every change goes through the REST API and the page redraws from /api/state.
+   Photos are the exception: they stay in this browser's IndexedDB. */
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => "$" + Number(n).toLocaleString("en-US");
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-function missionRow(m) {
-  const gate = m.gate ? gateById.get(m.gate) : null;
-  return `<li class="${isDone(m.id) ? "done" : ""}">
-    <input type="checkbox" data-mission="${m.id}" ${isDone(m.id) ? "checked" : ""}
-      aria-label="Mark ${esc(m.name)} done">
-    <span class="name">${m.mainOrder ? m.mainOrder + ". " : ""}${esc(m.name)}
-      ${gate ? `<span class="tag">⚠ ${esc(gate.severity.replaceAll("-", " "))}</span>` : ""}
-      ${!m.countsAsMain ? `<span class="tag opt">${esc(m.type)}</span>` : ""}
-      ${m.notes ? `<br><span class="meta" style="white-space:normal">${esc(m.notes)}</span>` : ""}
-      ${m.best_way?.length ? `<details class="bestway"><summary>Best way</summary><ul>${m.best_way.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}
-    </span>
-    <span class="meta">${esc(m.character || "")}</span>
-    <button class="small" data-upto="${m.id}" title="Mark this and everything before it done">✓ up to here</button>
-  </li>`;
+let S = null, lastText = "";       // the state from the server, and its text to spot changes
+let kind = "vehicles", logTab = "";
+const missions = () => S.missions;
+const missionById = id => S.missions.find(m => m.id === id);
+
+/* ---- Talking to the server ---- */
+async function api(method, path, body) {
+  let res;
+  try {
+    res = await fetch(path, { method, headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body) });
+  } catch { offline(true); throw new Error("The tracker server does not answer. Nothing was saved."); }
+  offline(false);
+  if (res.status === 401 && path !== "/api/login") showLogin();
+  const data = await res.json();
+  if (!res.ok) throw Object.assign(new Error(data.error), { data });
+  return data;
+}
+function offline(yes) {
+  $("offline").hidden = !yes;
+  if (yes) $("offline").textContent = "The tracker server does not answer. The page reconnects on its own when the server is back.";
+}
+async function refresh(force = false) {
+  const state = await api("GET", "/api/state"), text = JSON.stringify(state);
+  if (text === lastText && !force) return;
+  S = state; lastText = text;
+  $("login").hidden = true; $("app").hidden = false; document.querySelector(".tabs").hidden = false;
+  render();
+}
+/** Send one change and redraw. The redraw also runs after a failure, so a tick that was not saved goes away. */
+async function change(method, path, body, done) {
+  try {
+    const result = await api(method, path, body);
+    await refresh(true);
+    if (done) toast(...[done(result)].flat());
+    return result;
+  } catch (e) { toast(e.message); if (S) render(); return null; }
+}
+let toastTimer;
+function toast(text, action, run) {
+  $("toast-text").textContent = text;
+  $("toast-action").hidden = !action;
+  if (action) { $("toast-action").textContent = action; $("toast-action").onclick = () => { $("toast").hidden = true; run(); }; }
+  $("toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $("toast").hidden = true; }, 6000);
+}
+function showLogin() {
+  $("login").hidden = false; $("app").hidden = true; document.querySelector(".tabs").hidden = true;
 }
 
+/* ---- Drawing ---- */
+/** Replace the content of an element and keep open details open and the focus where it was. */
+function draw(id, html) {
+  const el = $(id), focus = el.contains(document.activeElement) ? document.activeElement.id : "";
+  const open = new Map([...el.querySelectorAll("details[data-k]")].map(d => [d.dataset.k, d.open]));
+  el.innerHTML = html;
+  for (const d of el.querySelectorAll("details[data-k]")) if (open.has(d.dataset.k)) d.open = open.get(d.dataset.k);
+  if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
+const bar = (n, of, label) => `<div class="progress" role="progressbar" aria-label="${esc(label)}" aria-valuenow="${n}" aria-valuemax="${of}"><div style="width:${Math.min(100, n / of * 100)}%"></div></div>`;
+
+function missionRow(m, where) {
+  return `<li class="${m.done ? "done" : ""} ${m.hidden ? "secret" : ""}">
+    <label class="tick"><input type="checkbox" id="${where}-${m.id}" data-mission="${esc(m.id)}" ${m.done ? "checked" : ""}>
+      <span class="name">${m.mainOrder && !m.hidden ? m.mainOrder + ". " : ""}${esc(m.name)}
+      ${m.gate ? `<span class="tag">Point of no return</span>` : ""}
+      ${m.category !== "mission" ? `<span class="tag opt">${m.category === "optional" ? "Optional" : "Story task"}</span>` : ""}</span></label>
+    ${m.hidden ? "" : `<details class="more" data-k="${where}-${m.id}"><summary aria-label="Details for ${esc(m.name)}">Details</summary>
+      ${m.character ? `<p>Play as ${esc(m.character)}.</p>` : ""}${m.notes ? `<p>${esc(m.notes)}</p>` : ""}
+      ${m.best_way?.length ? list(m.best_way.map(esc)) : ""}
+      ${m.done ? "" : `<button class="small" data-upto="${esc(m.id)}">Mark everything up to here done</button>`}</details>`}
+  </li>`;
+}
+const checkRow = (gate, item, where) => {
+  const done = !!S.checklist[`${gate.id}:${item.id}`];
+  return `<label class="check ${done ? "done" : ""}"><input type="checkbox" id="${where}-${gate.id}-${item.id}"
+    data-gate="${esc(gate.id)}" data-item="${esc(item.id)}" ${done ? "checked" : ""}><span>${esc(item.text)}</span></label>`;
+};
+
 function renderSummary() {
-  const total = mainMissions.length, done = doneMain();
-  const pct = total ? Math.round(done / total * 100) : 0;
-  document.getElementById("summary").innerHTML =
-    `<span class="chip"><b>${done} / ${total}</b> main missions (${pct}%)</span>` +
-    CHAPTERS.map(c => {
-      const ms = mainMissions.filter(m => m.chapter === c.number);
-      const d = ms.filter(m => isDone(m.id)).length;
-      return `<span class="chip">Ch ${c.number}: ${d}/${ms.length}</span>`;
-    }).join("");
-  const ng = nearestGate(), banner = document.getElementById("gate-banner");
-  if (ng) {
-    const away = mainMissions.filter(m => !isDone(m.id) && m.order < ng.mission.order).length;
-    banner.hidden = false;
-    banner.innerHTML = `⚠ <b>Next gate: ${esc(ng.mission.name)}</b> (Chapter ${ng.gate.chapter})` +
-      (away === 0 ? " — this is your next main mission. Read the warning before starting it."
-                  : ` — ${away} main mission${away === 1 ? "" : "s"} away.`) +
-      ` <button class="small" id="banner-open">Open warning</button>`;
-    document.getElementById("banner-open").onclick = () => showTab("warnings");
-  } else banner.hidden = true;
+  const s = S.summary, ch = s.chapters.find(c => c.number === s.reachedChapter);
+  $("summary").innerHTML = `<span class="chip">Chapter ${ch.number}: <b>${ch.done}/${ch.total}</b></span>
+    <span class="chip">Story: <b>${s.mainDone}/${s.mainTotal}</b></span>
+    <span class="chip">Vehicles: <b>${s.vehicles.counted}/${s.vehicles.target}</b></span>
+    <span class="chip">Animals: <b>${s.animals.counted}/${s.animals.target}</b></span>`;
 }
 
 function renderNext() {
-  const next = nextMission();
-  const upcoming = MISSIONS.filter(m => !isDone(m.id)).slice(0, 6);
-  document.getElementById("next-up").innerHTML = next ? `
-    <div class="card"><h2>Next up: ${esc(next.name)}</h2>
-      <p class="hint">Chapter ${next.chapter} — ${esc(next.chapterName)}${next.character ? " · Play as " + esc(next.character) : ""}</p>
-      <div class="progress"><div style="width:${Math.round(doneMain() / mainMissions.length * 100)}%"></div></div>
-      <p class="hint">${doneMain()} of ${mainMissions.length} main missions done.</p>
-      ${next.best_way?.length ? `<h3>Best way</h3><ul>${next.best_way.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-    </div>
-    <div class="card"><h3>Coming up</h3><ul class="missions">${upcoming.map(missionRow).join("")}</ul></div>`
-    : `<div class="card"><h2>Story complete 🎉</h2><p class="hint">All ${mainMissions.length} main missions marked done.</p></div>`;
-  const sel = document.getElementById("bulk-select");
-  sel.innerHTML = MISSIONS.map(m =>
-    `<option value="${m.id}">${m.mainOrder ? m.mainOrder + ". " : ""}${esc(m.name)} (Ch ${m.chapter})</option>`).join("");
+  const { next, nearestGate: gate, upcoming } = S.next;
+  if (!next) return draw("next-up", `<div class="card"><h2>Story complete</h2><p class="hint">All ${S.summary.mainTotal} main missions are done.</p></div>`);
+  const left = gate ? gate.checklist.filter(c => !c.done) : [];
+  const atGate = gate && gate.mainMissionsAway === 0;
+  const gateCard = !gate ? "" : `<div class="card ${atGate ? "alarm" : "warn"}">
+    <h2>${gate.hidden ? "The next point of no return is in a later chapter"
+      : atGate ? `${esc(gate.triggerMission.name)} is a point of no return` : `Before ${esc(gate.triggerMission.name)}`}</h2>
+    <p>${gate.hidden ? `It is ${plural(gate.mainMissionsAway, "main mission")} away.`
+      : atGate ? "Finish this list before you start it." : `${plural(gate.mainMissionsAway, "main mission")} until the point of no return.`}</p>
+    ${gate.hidden ? "" : left.length ? left.map(c => checkRow(gate, c, "n")).join("") : `<p><b>Everything on the list is done.</b></p>`}
+    ${gate.missables?.length ? `<details data-k="closes"><summary>What closes, and when (${gate.missables.length})</summary>${
+      list(gate.missables.map(x => `<b>${esc(x.name)}</b>: ${esc(x.deadline)}${x.note ? `. ${esc(x.note)}` : ""}`))}</details>` : ""}
+  </div>`;
+  draw("next-up", `${atGate ? gateCard : ""}
+    <div class="card next"><p class="eyebrow">Next up</p><h2>${esc(next.name)}</h2>
+      <p class="hint">Chapter ${next.chapter}${next.character ? `, play as ${esc(next.character)}` : ""}</p>
+      ${next.notes ? `<p>${esc(next.notes)}</p>` : ""}
+      ${next.best_way?.length ? list(next.best_way.map(esc)) : ""}
+      <button class="primary wide" id="next-done" data-done="${esc(next.id)}">Mark ${esc(next.name)} done</button></div>
+    ${atGate ? "" : gateCard}
+    <div class="card"><h2>Coming up</h2><ul class="missions">${upcoming.filter(m => m.id !== next.id).map(m => missionRow(m, "n")).join("")}</ul></div>`);
 }
 
 function renderMissions() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
-  const ch = document.getElementById("filter-chapter").value;
-  const st = document.getElementById("filter-status").value;
-  const match = m =>
-    (!q || m.name.toLowerCase().includes(q)) &&
-    (!ch || m.chapter === Number(ch)) &&
-    (!st || (st === "done" && isDone(m.id)) || (st === "todo" && !isDone(m.id)) ||
-            (st === "gate" && m.gate) || (st === "optional" && !m.countsAsMain));
-  document.getElementById("mission-list").innerHTML = CHAPTERS.map(c => {
-    const ms = MISSIONS.filter(m => m.chapter === c.number && match(m));
+  const q = $("search").value.trim().toLowerCase(), ch = $("filter-chapter").value, st = $("filter-status").value;
+  const match = m => (!q || m.name.toLowerCase().includes(q)) && (!ch || m.chapter === Number(ch)) &&
+    (!st || (st === "done" && m.done) || (st === "todo" && !m.done) || (st === "gate" && m.gate) || (st === "optional" && !m.countsAsMain));
+  const filtered = !!(q || ch || st);
+  draw("mission-list", S.chapters.map(c => {
+    const ms = missions().filter(m => m.chapter === c.number && match(m)), s = S.summary.chapters.find(x => x.number === c.number);
     if (!ms.length) return "";
-    const all = mainMissions.filter(m => m.chapter === c.number);
-    const d = all.filter(m => isDone(m.id)).length;
-    return `<details class="card" ${q || ch || st ? "open" : ""}>
-      <summary>Chapter ${c.number}: ${esc(c.name)} — ${d}/${all.length} main done</summary>
-      <div class="progress"><div style="width:${Math.round(d / all.length * 100)}%"></div></div>
-      <ul class="missions">${ms.map(missionRow).join("")}</ul></details>`;
-  }).join("") || `<p class="hint">No missions match.</p>`;
+    return `<details class="card" data-k="ch${c.number}${filtered ? "f" : ""}" ${filtered || c.number === S.summary.reachedChapter ? "open" : ""}>
+      <summary>Chapter ${c.number}${c.name ? `: ${esc(c.name)}` : ""} <span class="hint">${s.done}/${s.total}</span></summary>
+      ${bar(s.done, s.total, `Chapter ${c.number}`)}
+      <ul class="missions">${ms.map(m => missionRow(m, "m")).join("")}</ul></details>`;
+  }).join("") || `<p class="hint">No missions match.</p>`);
 }
 
 function renderWarnings() {
-  document.getElementById("warning-list").innerHTML = GATES.map(g => {
-    const trigger = byId.get(g.triggerMissionId);
-    const passed = trigger && isDone(trigger.id);
-    return `<details class="card ${passed ? "gate-passed" : ""}" ${!passed && nearestGate()?.gate.id === g.id ? "open" : ""}>
-      <summary><span class="sev">${esc(g.severity.replaceAll("-", " "))}</span><br>
-      ${esc(g.title)} ${passed ? "— passed ✓" : ""}</summary>
-      <p><b>Trigger:</b> ${esc(g.trigger)}</p>
-      ${g.lost?.length ? `<p><b>You lose:</b></p><ul>${g.lost.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      ${g.kept?.length ? `<p><b>You keep:</b> ${g.kept.map(esc).join("; ")}.</p>` : ""}
-      <h3>Before you advance</h3>
-      ${g.checklist.map(item => {
-        const key = g.id + ":" + item.id, done = !!progress.checklist[key];
-        return `<label class="check ${done ? "done" : ""}">
-          <input type="checkbox" data-check="${key}" ${done ? "checked" : ""}><span>${esc(item.text)}</span></label>`;
-      }).join("")}
-      ${g.missables?.length ? `<h3>Missables &amp; deadlines</h3><ul>${
-        g.missables.map(x => `<li><b>${esc(x.name)}</b> — ${esc(x.deadline)}${x.note ? ". " + esc(x.note) : ""}</li>`).join("")}</ul>` : ""}
+  draw("warning-list", S.gates.map(g => {
+    if (g.hidden) return `<div class="card secret"><p>${esc(g.title)}.</p></div>`;
+    const passed = g.triggerMission.done;
+    return `<details class="card ${passed ? "gate-passed" : ""}" data-k="${g.id}" ${!passed && S.next.nearestGate?.id === g.id ? "open" : ""}>
+      <summary>${esc(g.title)}${passed ? " (passed)" : ""}</summary>
+      <p><b>What starts it:</b> ${esc(g.trigger)}</p>
+      ${g.lost?.length ? `<h3>You lose</h3>${list(g.lost.map(esc))}` : ""}
+      ${g.kept?.length ? `<h3>You keep</h3>${list(g.kept.map(esc))}` : ""}
+      <h3>Before you go on</h3>${g.checklist.map(c => checkRow(g, c, "w")).join("")}
+      ${g.missables?.length ? `<h3>What closes, and when</h3>${list(g.missables.map(x =>
+        `<b>${esc(x.name)}</b>: ${esc(x.deadline)}${x.note ? `. ${esc(x.note)}` : ""}`))}` : ""}
       ${g.disagreements?.length ? `<p class="hint">Guides disagree: ${g.disagreements.map(esc).join(" ")}</p>` : ""}
     </details>`;
-  }).join("");
+  }).join(""));
 }
 
-function render() { renderSummary(); renderNext(); renderMissions(); renderWarnings(); }
+/* ---- Log tab ---- */
+const LOG = {
+  vehicles: { one: "vehicle", group: "class", groups: () => S.options.vehicleClasses, all: "All classes", flag: "scanned",
+    tabs: [["Base models", e => e.isBaseModel === true], ["Standout", e => e.isBaseModel === false], ["Not sure", e => e.isBaseModel == null]],
+    how: "Hold D-pad Up and press R1 to scan with WAiNK. Driving a vehicle once also logs it in the game. Only base models count toward 200.",
+    fields: [["name", "Name"], ["isBaseModel", "Type", [["", "Not sure"], ["true", "Base model"], ["false", "Standout"]]], ["class", "Class", "groups"],
+      ["scanned", "Scanned with WAiNK", "tick"], ["driven", "Driven, not scanned", "tick"], ["whereFound", "Where I found it"], ["dateLogged", "Date", "date"], ["notes", "Notes"]] },
+  animals: { one: "animal", group: "group", groups: () => S.options.animalGroups, all: "All groups", flag: "studied",
+    tabs: null,
+    how: "Aim at the animal with L2 or the binoculars and hold R1. Under water, swim close, hold L2, then hold R1. You do not have to hunt.",
+    fields: [["name", "Name"], ["group", "Group", "groups"], ["studied", "Studied", "tick"], ["region", "Region"], ["habitat", "Habitat"],
+      ["timeOfDay", "Time of day"], ["dateLogged", "Date", "date"], ["notes", "Notes"]] },
+};
+function renderLog() {
+  const log = LOG[kind], entries = S[kind], p = S.summary[kind];
+  document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
+  $("log-label").textContent = kind === "vehicles" ? "Vehicle name" : "Animal name";
+  $("log-type").hidden = kind !== "vehicles";
+  $("log-how").textContent = log.how;
+  draw("log-progress", `<div class="card"><p class="big"><b>${p.counted}</b> of ${p.target} ${kind === "vehicles" ? "base models" : "animals"}</p>
+    ${bar(p.counted, p.target, `${kind} logged`)}
+    <p class="hint">${p.of} exist, per guides. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. ${plural(p.notSure, "vehicle")} with no type yet.` : ""}</p></div>`);
+  draw("log-tabs", log.tabs ? log.tabs.map(([name, test], i) =>
+    `<button id="lt-${i}" data-logtab="${i}" aria-pressed="${logTab === String(i)}">${name} (${entries.filter(test).length})</button>`).join("") : "");
+  const filter = $("log-filter").value;
+  $("log-filter").innerHTML = `<option value="">${log.all}</option>` + log.groups().map(g => `<option ${g === filter ? "selected" : ""}>${esc(g)}</option>`).join("");
+  const q = $("log-search").value.trim().toLowerCase(), group = $("log-filter").value;
+  const shown = entries.filter(e => (!q || e.name.toLowerCase().includes(q)) && (!group || e[log.group] === group) &&
+    (!log.tabs || logTab === "" || log.tabs[logTab][1](e))).sort((a, b) => a.name.localeCompare(b.name));
+  draw("log-list", shown.length ? `<ul class="missions card">${shown.map(e => `<li class="entry">
+    <label class="tick"><input type="checkbox" id="e-${esc(e.id)}" data-entry="${esc(e.id)}" ${e.logged ? "checked" : ""}>
+      <span class="name">${esc(e.name)} ${e[log.group] ? `<span class="tag opt">${esc(e[log.group])}</span>` : ""}
+      ${kind === "vehicles" && e.isBaseModel === false ? `<span class="tag">Standout</span>` : ""}
+      ${e.driven && !e.scanned ? `<span class="tag opt">Driven</span>` : ""}
+      ${[e.whereFound, e.region, e.notes].filter(Boolean).map(t => `<br><span class="hint">${esc(t)}</span>`).join("")}</span></label>
+    <button class="small" data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.name)}">Edit</button>
+    ${kind === "vehicles" && e.isBaseModel == null ? `<div class="segments small ask"><button data-setbase="true" data-id="${esc(e.id)}">Base model</button><button data-setbase="false" data-id="${esc(e.id)}">Standout</button></div>` : ""}
+  </li>`).join("")}</ul>` : `<p class="hint">${entries.length ? "Nothing matches." : `No ${kind} yet. Type a name above.`}</p>`);
+}
+function openEditor(id) {
+  const log = LOG[kind], e = S[kind].find(x => x.id === id);
+  if (!e) return;
+  $("editor-form").innerHTML = `<h2 tabindex="-1" autofocus>${esc(e.name)}</h2>` + log.fields.map(([key, label, type]) => {
+    const value = e[key] ?? "", name = `name="${key}"`;
+    if (type === "tick") return `<label class="check"><input type="checkbox" ${name} ${value ? "checked" : ""}><span>${label}</span></label>`;
+    const options = type === "groups" ? [["", "Not set"], ...log.groups().map(g => [g, g])] : Array.isArray(type) ? type : null;
+    return `<label>${label} ${options ? `<select ${name}>${options.map(([v, t]) => `<option value="${esc(v)}" ${String(value) === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`
+      : `<input ${name} type="${type || "text"}" value="${esc(value)}" ${key === "name" ? "required" : ""} maxlength="1000">`}</label>`;
+  }).join("") + `<div class="row"><button class="primary" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button>
+    <button class="danger" value="delete" formnovalidate>Delete</button></div>`;
+  const dialog = $("editor"), api = `/api/${kind}/${encodeURIComponent(id)}`;
+  dialog.returnValue = "";
+  dialog.onclose = () => {
+    if (dialog.returnValue === "delete" && confirm(`Delete ${e.name} from the log?`)) return change("DELETE", api, undefined, () => `Deleted ${e.name}.`);
+    if (dialog.returnValue !== "save") return;
+    const form = new FormData($("editor-form")), body = {};
+    for (const [key, , type] of log.fields) {
+      const value = type === "tick" ? form.has(key) : key === "isBaseModel" ? ({ true: true, false: false }[form.get(key)] ?? null) : form.get(key).trim() || null;
+      if (value !== (e[key] ?? (type === "tick" ? false : null))) body[key] = value;
+    }
+    if (Object.keys(body).length) change("PATCH", api, body, () => `Saved ${body.name ?? e.name}.`);
+  };
+  dialog.showModal();
+}
+
+/* ---- More tab ---- */
+function renderMore() {
+  const visible = missions().filter(m => !m.hidden);
+  const options = visible.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (Chapter ${m.chapter})</option>`).join("");
+  for (const [id, first] of [["bulk-select", ""], ["pf-mission", `<option value="">None</option>`], ["mk-mission", `<option value="">None</option>`]]) {
+    const value = $(id).value; $(id).innerHTML = first + options; if (value) $(id).value = value;
+  }
+  $("show-later").checked = !!S.settings.showLaterChapters;
+  draw("history-list", S.history.length ? `<ul class="missions">${S.history.map(h => `<li><span class="name"><b>${esc(h.percent ?? "?")}%</b>
+    ${esc(h.lastMissionName || h.lastMissionId || "")}${h.checking != null ? `, checking ${money(h.checking)}` : ""}${h.cash != null ? `, cash ${money(h.cash)}` : ""}</span>
+    <span class="hint">${esc(h.date || "")}</span></li>`).join("")}</ul>` : `<p class="hint">No entries yet. A progress photo adds one.</p>`);
+  renderPins();
+}
+function render() { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderMore(); }
 
 function showTab(name) {
-  document.querySelectorAll(".tabs button").forEach(b =>
-    b.setAttribute("aria-selected", String(b.dataset.tab === name)));
-  ["next", "missions", "warnings", "photos"].forEach(t =>
-    document.getElementById("tab-" + t).hidden = t !== name);
+  $("toast").hidden = true;
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== `tab-${name}`; });
+  history.replaceState(null, "", "#" + name); scrollTo(0, 0);
 }
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+/* ---- Input ---- */
+const missionPath = id => `/api/items/${encodeURIComponent(id)}/done`;
+const markDone = id => change("PUT", missionPath(id), {}, r =>
+  [`${r.item.name} is done.`, "Undo", () => change("DELETE", missionPath(r.item.id))]);
+function markUpTo(id) {
+  const m = missionById(id);
+  if (confirm(`Mark ${m.name} and every mission before it done?`)) change("PUT", missionPath(id), { upToHere: true }, () => `Everything up to ${m.name} is done.`);
+}
 document.addEventListener("change", e => {
-  if (e.target.dataset.mission) setDone(e.target.dataset.mission, e.target.checked);
-  if (e.target.dataset.check) {
-    progress.checklist[e.target.dataset.check] = e.target.checked; save(); renderWarnings();
-  }
+  const { mission, gate, item, entry } = e.target.dataset;
+  if (mission) e.target.checked ? markDone(mission) : change("DELETE", missionPath(mission));
+  if (gate) change("PUT", `/api/checklist/${gate}/${item}`, { done: e.target.checked });
+  if (entry) change("PATCH", `/api/${kind}/${encodeURIComponent(entry)}`,
+    e.target.checked ? { [LOG[kind].flag]: true } : kind === "vehicles" ? { scanned: false, driven: false } : { studied: false });
 });
 document.addEventListener("click", e => {
-  const id = e.target.dataset?.upto;
-  if (!id) return;
-  const upto = byId.get(id).order;
-  progress.done = [...new Set([...progress.done,
-    ...MISSIONS.filter(m => m.order <= upto).map(m => m.id)])];
-  save(); render();
+  const d = e.target.dataset ?? {};
+  if (d.tab) showTab(d.tab);
+  if (d.done) markDone(d.done);
+  if (d.upto) markUpTo(d.upto);
+  if (d.kind) { kind = d.kind; logTab = ""; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
+  if (d.logtab) { logTab = logTab === d.logtab ? "" : d.logtab; renderLog(); }
+  if (d.edit) openEditor(d.edit);
+  if (d.setbase) change("PATCH", `/api/vehicles/${encodeURIComponent(d.id)}`, { isBaseModel: d.setbase === "true" });
+  if (d.delMarker && confirm("Delete this marker?")) change("DELETE", `/api/markers/${encodeURIComponent(d.delMarker)}`);
+  if (d.editMarker) startMarkerEdit(d.editMarker);
 });
-["search", "filter-chapter", "filter-status"].forEach(id =>
-  document.getElementById(id).addEventListener("input", renderMissions));
-document.getElementById("filter-chapter").innerHTML +=
-  CHAPTERS.map(c => `<option value="${c.number}">Chapter ${c.number}: ${esc(c.name)}</option>`).join("");
-document.getElementById("bulk-apply").onclick = () => {
-  const id = document.getElementById("bulk-select").value;
-  const upto = byId.get(id).order;
-  progress.done = MISSIONS.filter(m => m.order <= upto).map(m => m.id);
-  save(); render();
-  document.getElementById("io-msg").textContent = `Marked everything up to ${byId.get(id).name} done.`;
-};
-document.getElementById("export").onclick = () => {
-  const payload = { schemaVersion: 1, game: "Grand Theft Auto VI",
-    done: progress.done, checklist: progress.checklist, history: progress.history, markers: progress.markers,
-    exportedAt: new Date().toISOString() };
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
-  a.download = "gta6-progress.json"; a.click(); URL.revokeObjectURL(a.href);
-};
-document.getElementById("import").onchange = async e => {
-  const msg = document.getElementById("io-msg");
-  try {
-    const p = JSON.parse(await e.target.files[0].text());
-    if (!Array.isArray(p.done)) throw new Error("missing done[]");
-    progress = { done: p.done.filter(id => byId.has(id)), checklist: p.checklist || {}, history: p.history || [], markers: p.markers || [] };
-    save(); render(); msg.textContent = `Imported ${progress.done.length} completed missions.`;
-  } catch (err) { msg.textContent = "Import failed: " + err.message; }
-};
-document.getElementById("reset").onclick = () => {
-  if (confirm("Reset all progress to 0%?")) { progress = { done: [], checklist: {}, history: [], markers: [] }; save(); render(); renderPhotos(); }
-};
-render();
+["search", "filter-chapter", "filter-status"].forEach(id => $(id).addEventListener("input", renderMissions));
+["log-search", "log-filter"].forEach(id => $(id).addEventListener("input", renderLog));
+$("filter-chapter").innerHTML += [1, 2, 3, 4, 5].map(n => `<option value="${n}">Chapter ${n}</option>`).join("");
 
-/* ---- Photos / Map tab -------------------------------------------------
-   Photos live only in this browser's IndexedDB (downscaled JPEG).
-   No OCR: the user reads numbers off the photo and confirms before apply.
-   Markers + history live in progress (localStorage) and in JSON export. */
-const idb = {
-  db: null,
-  open() {
-    return new Promise((res, rej) => {
-      if (this.db) return res(this.db);
-      const req = indexedDB.open("gta6-tracker-photos", 1);
-      req.onupgradeneeded = () => req.result.createObjectStore("photos");
-      req.onsuccess = () => { this.db = req.result; res(this.db); };
-      req.onerror = () => rej(req.error);
-    });
-  },
-  async put(key, blob) {
-    const db = await this.open();
-    return new Promise((res, rej) => {
-      const tx = db.transaction("photos", "readwrite");
-      tx.objectStore("photos").put(blob, key);
-      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
-    });
-  },
-  async get(key) {
-    const db = await this.open();
-    return new Promise((res, rej) => {
-      const req = db.transaction("photos").objectStore("photos").get(key);
-      req.onsuccess = () => res(req.result || null);
-      req.onerror = () => rej(req.error);
-    });
-  },
+$("log-form").onsubmit = async e => {
+  e.preventDefault();
+  const base = new FormData(e.target).get("base"), body = { name: $("log-name").value.trim() };
+  if (kind === "vehicles" && base) body.isBaseModel = base === "true";
+  const one = LOG[kind].one, result = await change("POST", `/api/${kind}`, body, r =>
+    [`${r.created ? "Logged" : "Already in the log:"} ${r[one].name}. ${kind === "vehicles" && r[one].isBaseModel == null
+      ? "It counts once you set its type." : `${r.progress.counted} of ${r.progress.target}.`}`, "Add details", () => openEditor(r[one].id)]);
+  if (result) { e.target.reset(); $("log-name").focus(); }
 };
+$("bulk-apply").onclick = () => markUpTo($("bulk-select").value);
+$("show-later").onchange = e => change("PUT", "/api/settings", { showLaterChapters: e.target.checked });
+$("import").onchange = async e => {
+  const file = e.target.files[0], msg = $("io-msg"), mode = $("import-mode").value;
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (mode === "merge" || confirm("Replace your current progress with this file? The server keeps a backup.")) {
+      const r = await api("POST", `/api/import?mode=${mode}`, data);
+      await refresh(true);
+      msg.textContent = `Imported. The save has ${plural(r.done, "finished mission")}, ${plural(r.vehicles, "vehicle")}, ${plural(r.animals, "animal")} and ${plural(r.markers, "marker")}.`;
+    }
+  } catch (err) { msg.textContent = `The file was not imported. ${err.message}`; }
+  e.target.value = "";
+};
+$("reset").onclick = () => { if (confirm("Clear all progress? The server keeps a backup file.")) change("POST", "/api/reset", { confirm: true }, () => "Progress is back to 0%."); };
+$("login").onsubmit = async e => { e.preventDefault(); await login($("login-token").value.trim()); };
+
+/* ---- Photos and map markers ---- */
+const photoDb = () => new Promise((res, rej) => {
+  const req = indexedDB.open("gta6-tracker-photos", 1);
+  req.onupgradeneeded = () => req.result.createObjectStore("photos");
+  req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
+});
+async function photo(mode, run) {
+  const tx = (await photoDb()).transaction("photos", mode), req = run(tx.objectStore("photos"));
+  return new Promise((res, rej) => { tx.oncomplete = () => res(req.result); tx.onerror = () => rej(tx.error); });
+}
 async function downscale(file, max = 1600) {
-  const bmp = await createImageBitmap(file);
-  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const bmp = await createImageBitmap(file), scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bmp.width * scale);
-  canvas.height = Math.round(bmp.height * scale);
+  canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
   canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
   return new Promise(res => canvas.toBlob(res, "image/jpeg", 0.82));
 }
-async function handlePhoto(input, key, imgEl) {
-  const file = input.files[0];
-  if (!file) return;
-  const blob = await downscale(file);
-  await idb.put(key, blob);
-  imgEl.src = URL.createObjectURL(blob);
-  imgEl.hidden = false;
-  if (key === "map") document.getElementById("map-wrap").hidden = false;
+function showPhoto(key, blob) {
+  const img = $(`${key}-preview`);
+  img.src = URL.createObjectURL(blob); img.hidden = false;
+  if (key === "map") $("map-wrap").hidden = false;
 }
+for (const [key, msg] of [["progress", "pf-msg"], ["map", "mk-msg"]]) {
+  $(`${key}-photo`).onchange = async e => {
+    if (!e.target.files[0]) return;
+    try { const blob = await downscale(e.target.files[0]); showPhoto(key, blob); await photo("readwrite", s => s.put(blob, key)); }
+    catch (err) { $(msg).textContent = `The photo was not saved in this browser. ${err.message}`; }
+  };
+  photo("readonly", s => s.get(key)).then(blob => blob && showPhoto(key, blob), () => { /* the browser blocks IndexedDB, so photos last until the page closes */ });
+}
+$("pf-date").value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$("pf-apply").onclick = async () => {
+  const number = id => $(id).value === "" ? null : Number($(id).value);
+  const body = { percent: number("pf-percent"), lastMissionId: $("pf-mission").value || null, checking: number("pf-checking"),
+    cash: number("pf-cash"), date: $("pf-date").value, source: "progress-photo" };
+  if (body.percent === null && !body.lastMissionId) { $("pf-msg").textContent = "Enter the game % or the last completed mission."; return; }
+  const m = missionById(body.lastMissionId);
+  const lines = [body.percent !== null && `Game: ${body.percent}%`, m && `Mark everything up to ${m.name} done.`,
+    body.checking !== null && `Checking: ${money(body.checking)}`, body.cash !== null && `Cash: ${money(body.cash)}`];
+  if (!confirm(["Apply this progress?", ...lines.filter(Boolean)].join("\n"))) return;
+  if (await change("POST", "/api/history", body)) $("pf-msg").textContent = "Applied.";
+};
+
 let pendingPin = null, editingMarker = null;
-const PIN_TYPES = ["Story mission", "Side job", "Shop", "Garage", "Safehouse", "Collectible", "Other"];
-
 function renderPins() {
-  const filter = document.getElementById("mk-filter").value;
-  const shown = progress.markers.filter(m => !filter || m.type === filter);
-  document.getElementById("pins").innerHTML = shown.map(m =>
-    `<button class="pin" style="left:${m.x / 10}%;top:${m.y / 10}%"
-       title="${esc(m.type)}: ${esc(m.label)}" data-pin="${m.id}">📍</button>`).join("") +
-    (pendingPin ? `<span class="pin pending" style="left:${pendingPin.x / 10}%;top:${pendingPin.y / 10}%">📍</span>` : "");
-  document.getElementById("marker-list").innerHTML = shown.length
-    ? `<ul class="missions">${shown.map(m => `<li>
-        <span class="name"><b>${esc(m.label || "(unnamed)")}</b>
-          <span class="tag opt">${esc(m.type)}</span>
-          ${m.missionId && byId.has(m.missionId) ? `<span class="meta">→ ${esc(byId.get(m.missionId).name)}</span>` : ""}
-          ${m.note ? `<br><span class="meta" style="white-space:normal">${esc(m.note)}</span>` : ""}
-        </span><span class="meta">${m.x},${m.y}</span>
-        <button class="small" data-edit-marker="${m.id}">Edit</button>
-        <button class="small" data-del-marker="${m.id}">Delete</button></li>`).join("")}</ul>`
-    : `<p class="hint">No markers${filter ? " of this type" : ""} yet. Upload a map photo and tap it to drop a pin.</p>`;
+  $("mk-type").innerHTML ||= S.options.markerTypes.map(t => `<option>${esc(t)}</option>`).join("");
+  $("mk-filter").innerHTML ||= `<option value="">All pin types</option>` + $("mk-type").innerHTML;
+  const filter = $("mk-filter").value, shown = S.markers.filter(m => !filter || m.type === filter);
+  const at = p => `style="left:${Number(p.x) / 10}%;top:${Number(p.y) / 10}%"`;
+  draw("pins", shown.map(m => `<button class="pin" ${at(m)} data-edit-marker="${esc(m.id)}" aria-label="${esc(m.type)}: ${esc(m.label)}">📍</button>`).join("") +
+    (pendingPin ? `<span class="pin pending" ${at(pendingPin)}>📍</span>` : ""));
+  draw("marker-list", shown.length ? `<ul class="missions">${shown.map(m => `<li><span class="name"><b>${esc(m.label || "No name")}</b>
+      <span class="tag opt">${esc(m.type)}</span>${missionById(m.missionId) ? `<br><span class="hint">${esc(missionById(m.missionId).name)}</span>` : ""}
+      ${m.note ? `<br><span class="hint">${esc(m.note)}</span>` : ""}</span>
+      <button class="small" data-edit-marker="${esc(m.id)}">Edit</button><button class="small" data-del-marker="${esc(m.id)}">Delete</button></li>`).join("")}</ul>`
+    : `<p class="hint">No markers${filter ? " of this type" : ""} yet.</p>`);
 }
-function renderHistory() {
-  const h = [...progress.history].sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  document.getElementById("history-list").innerHTML = h.length
-    ? `<ul class="missions">${h.map(e => `<li><span class="name">
-        <b>${e.percent ?? "?"}%</b> — ${esc(e.lastMissionName || e.lastMissionId || "")}
-        ${e.checking != null ? ` · checking $${Number(e.checking).toLocaleString()}` : ""}
-        ${e.cash != null ? ` · cash $${Number(e.cash).toLocaleString()}` : ""}
-        </span><span class="meta">${esc(e.date || "")}</span></li>`).join("")}</ul>`
-    : `<p class="hint">No entries yet. Applying a progress photo adds one.</p>`;
+function startMarkerEdit(id) {
+  const m = S.markers.find(x => x.id === id);
+  if (!m) return;
+  editingMarker = id;
+  $("mk-name").value = m.label || ""; $("mk-type").value = m.type; $("mk-mission").value = m.missionId || "";
+  $("mk-cancel").hidden = false; $("mk-msg").textContent = "Change the fields, then save the pin.";
 }
-async function renderPhotos() {
-  for (const [key, id] of [["progress", "progress-preview"], ["map", "map-preview"]]) {
-    try {
-      const blob = await idb.get(key);
-      if (blob) {
-        const img = document.getElementById(id);
-        img.src = URL.createObjectURL(blob); img.hidden = false;
-        if (key === "map") document.getElementById("map-wrap").hidden = false;
-      }
-    } catch (e) { /* IndexedDB unavailable; uploads still preview for the session */ }
-  }
-  renderPins(); renderHistory();
+function endMarkerEdit(text = "") {
+  editingMarker = pendingPin = null; $("mk-name").value = ""; $("mk-cancel").hidden = true; $("mk-msg").textContent = text; renderPins();
 }
-(function initPhotos() {
-  const missionOptions = `<option value="">— none —</option>` + MISSIONS.map(m =>
-    `<option value="${m.id}">${m.mainOrder ? m.mainOrder + ". " : ""}${esc(m.name)} (Ch ${m.chapter})</option>`).join("");
-  document.getElementById("pf-mission").innerHTML = missionOptions;
-  document.getElementById("mk-mission").innerHTML = missionOptions;
-  document.getElementById("mk-filter").innerHTML =
-    `<option value="">All pin types</option>` + PIN_TYPES.map(t => `<option>${t}</option>`).join("");
-  document.getElementById("progress-photo").onchange = e =>
-    handlePhoto(e.target, "progress", document.getElementById("progress-preview"));
-  document.getElementById("map-photo").onchange = e =>
-    handlePhoto(e.target, "map", document.getElementById("map-preview"));
-  document.getElementById("pf-date").value = new Date().toISOString().slice(0, 10);
+$("map-wrap").addEventListener("click", e => {
+  if (e.target.dataset.editMarker) return;
+  const r = $("map-preview").getBoundingClientRect(), pct = (v, from, size) => Math.min(1000, Math.max(0, Math.round((v - from) / size * 1000)));
+  pendingPin = { x: pct(e.clientX, r.left, r.width), y: pct(e.clientY, r.top, r.height) };
+  $("mk-msg").textContent = "Name the pin, then save it."; renderPins();
+});
+$("mk-save").onclick = async () => {
+  const body = { label: $("mk-name").value.trim(), type: $("mk-type").value, missionId: $("mk-mission").value || null };
+  if (!editingMarker && !pendingPin) { $("mk-msg").textContent = "Tap the map photo first."; return; }
+  const saved = editingMarker ? await change("PATCH", `/api/markers/${encodeURIComponent(editingMarker)}`, body)
+    : await change("POST", "/api/markers", { ...body, ...pendingPin });
+  if (saved) endMarkerEdit("Pin saved.");
+};
+$("mk-cancel").onclick = () => endMarkerEdit();
+$("mk-filter").onchange = renderPins;
 
-  document.getElementById("pf-apply").onclick = () => {
-    const percent = parseFloat(document.getElementById("pf-percent").value);
-    const missionId = document.getElementById("pf-mission").value;
-    const checking = document.getElementById("pf-checking").value;
-    const cash = document.getElementById("pf-cash").value;
-    const date = document.getElementById("pf-date").value;
-    const msg = document.getElementById("pf-msg");
-    if (!missionId && isNaN(percent)) { msg.textContent = "Enter at least the game % or the last completed mission."; return; }
-    const m = missionId ? byId.get(missionId) : null;
-    const summary = `Apply this progress?\n` +
-      (isNaN(percent) ? "" : `Game: ${percent}%\n`) +
-      (m ? `Mark everything up to "${m.name}" as done.\n` : "") +
-      (checking !== "" ? `Checking: $${Number(checking).toLocaleString()}\n` : "") +
-      (cash !== "" ? `Cash: $${Number(cash).toLocaleString()}\n` : "") +
-      `A history entry will be added. Nothing is sent anywhere.`;
-    if (!confirm(summary)) { msg.textContent = "Not applied."; return; }
-    if (m) progress.done = [...new Set([...progress.done,
-      ...MISSIONS.filter(x => x.order <= m.order).map(x => x.id)])];
-    progress.history.push({ date, percent: isNaN(percent) ? null : percent,
-      lastMissionId: missionId || null, lastMissionName: m?.name || null,
-      checking: checking === "" ? null : Number(checking),
-      cash: cash === "" ? null : Number(cash), source: "progress-photo" });
-    save(); render(); renderHistory();
-    msg.textContent = "Applied. Check Next Up for your next mission and nearest gate.";
-  };
-
-  document.getElementById("map-wrap").addEventListener("click", e => {
-    if (e.target.dataset.pin) return;
-    const img = document.getElementById("map-preview");
-    const r = img.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-    pendingPin = { x: Math.round((e.clientX - r.left) / r.width * 1000),
-                   y: Math.round((e.clientY - r.top) / r.height * 1000) };
-    document.getElementById("mk-msg").textContent =
-      `Pin at ${pendingPin.x},${pendingPin.y} — name it and press Save pin.`;
-    renderPins();
-  });
-  document.getElementById("mk-save").onclick = () => {
-    const label = document.getElementById("mk-name").value.trim();
-    const type = document.getElementById("mk-type").value;
-    const missionId = document.getElementById("mk-mission").value || null;
-    const msg = document.getElementById("mk-msg");
-    if (editingMarker) {
-      Object.assign(editingMarker, { label, type, missionId });
-      editingMarker = null;
-      document.getElementById("mk-cancel").hidden = true;
-      msg.textContent = "Marker updated.";
-    } else {
-      if (!pendingPin) { msg.textContent = "Tap the map photo first to place the pin."; return; }
-      progress.markers.push({ id: "mk-" + Date.now().toString(36), type, label,
-        note: "", missionId, x: pendingPin.x, y: pendingPin.y });
-      pendingPin = null;
-      msg.textContent = "Pin saved.";
-    }
-    document.getElementById("mk-name").value = "";
-    save(); renderPins();
-  };
-  document.getElementById("mk-cancel").onclick = () => {
-    editingMarker = null; document.getElementById("mk-cancel").hidden = true;
-    document.getElementById("mk-name").value = "";
-  };
-  document.getElementById("mk-filter").onchange = renderPins;
-  document.addEventListener("click", e => {
-    const del = e.target.dataset?.delMarker, edit = e.target.dataset?.editMarker;
-    if (del) { progress.markers = progress.markers.filter(m => m.id !== del); save(); renderPins(); }
-    if (edit) {
-      editingMarker = progress.markers.find(m => m.id === edit);
-      if (!editingMarker) return;
-      document.getElementById("mk-name").value = editingMarker.label || "";
-      document.getElementById("mk-type").value = editingMarker.type;
-      document.getElementById("mk-mission").value = editingMarker.missionId || "";
-      document.getElementById("mk-cancel").hidden = false;
-      document.getElementById("mk-msg").textContent = "Editing marker — change fields and press Save pin.";
-    }
-  });
-  renderPhotos();
-})();
+/* ---- Start ---- */
+async function login(token) {
+  try { await api("POST", "/api/login", { token }); await start(); } catch (e) { showLogin(); toast(e.message); }
+}
+let events;
+async function start() {
+  await refresh(true);
+  events?.close(); events = new EventSource("/api/events");
+  const update = () => refresh().catch(() => {});
+  events.onopen = update; events.onmessage = update;
+  events.onerror = () => { offline(true); update(); };
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && S) { if (events.readyState === EventSource.CLOSED) start().catch(() => {}); else refresh().catch(() => {}); }
+});
+if (location.protocol === "file:") {
+  $("offline").hidden = false;
+  $("offline").textContent = "This page needs the tracker server. In the project folder run: node server.mjs, then open http://localhost:4646";
+} else {
+  const given = location.hash.match(/^#token=(.+)$/)?.[1], tab = location.hash.slice(1);
+  if (given) history.replaceState(null, "", "/");
+  if (["next", "missions", "log", "warnings", "more"].includes(tab)) showTab(tab);
+  if (given) login(decodeURIComponent(given)); else start().catch(e => { if ($("login").hidden) toast(e.message); });
+}

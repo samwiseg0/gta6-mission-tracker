@@ -1,8 +1,8 @@
 # AGENTS.md — instructions for AI clients
 
-This repo is a spoiler-light GTA VI story tracker. Humans use `index.html`;
-you (the AI client) use the JSON data and, if available, the MCP server in
-`mcp/server.mjs`. Read this file before answering questions about the game.
+This repo is a spoiler-light GTA VI story tracker. Humans use the page that
+`server.mjs` serves; you (the AI client) use the MCP server in `mcp/server.mjs`,
+or the REST API in `openapi.json`. Both work on the same save as the page. Read this file before answering questions about the game.
 
 ## Repo map
 
@@ -14,17 +14,21 @@ you (the AI client) use the JSON data and, if available, the MCP server in
   mechanical tips).
 - `data/warnings.json` — chapter gates: `triggerMissionId`, `trigger`,
   `lost`, `kept`, `checklist`, `missables` (with deadlines), `disagreements`.
-- `data/data.js` — generated from the JSON for the web app. Never edit by hand;
-  after editing JSON run `node scripts/sync-data.mjs`.
-- `index.html` / `app.js` / `styles.css` — zero-dependency static web app
-  (tabs: Next Up / Missions / Warnings / Photos-Map). Progress in localStorage;
-  photos in IndexedDB, client-side only.
+- `data/data.js` — generated from the JSON. Never edit by hand; after editing
+  JSON run `node scripts/sync-data.mjs`.
+- `lib/store.mjs` — the shared save: lock, atomic write, migration, import.
+  `lib/tracker.mjs` — every operation the API and the MCP tools offer.
+- `server.mjs` — web page, REST API and live updates. `openapi.json` describes
+  every API path, and a test checks that it matches the server.
+- `index.html` / `app.js` / `styles.css` — the page, without dependencies (tabs:
+  Next Up / Missions / Log / Warnings / More). Photos stay in the browser.
 - `mcp/server.mjs` — dependency-free MCP server (stdio). Tools:
   `list_missions`, `get_warnings`, `next_up`, `mark_done`, `mark_undone`,
-  `get_progress_history`, `list_markers`, `add_marker`.
-- `progress.json` — the user's progress (may not exist yet; copy
-  `progress.example.json`, which starts at 0%). Format: `docs/progress-format.md`.
-- `markers.json` — the user's map markers (same doc).
+  `get_progress_history`, `list_markers`, `add_marker`, `log_vehicle`,
+  `log_animal`.
+- `progress.json` — the user's save (may not exist yet, which means 0%). Change it
+  through the tools or the API, never by hand while the server runs. Format:
+  `docs/progress-format.md`.
 - `docs/best-way-to-play.md` — save/money/pacing routines.
 - `SOURCES.md` — where the data came from, with access dates.
 
@@ -34,18 +38,19 @@ you (the AI client) use the JSON data and, if available, the MCP server in
   fates, no endings, no "what happens in this mission" beyond mechanical prep
   already in `best_way`/`notes`.
 - If the user asks for spoilers, that is their call — but do not volunteer them.
+- Tools and API hide mission names from chapters the user has not reached. Pass
+  `spoilers` only when the user asks for it, and do not read the names from
+  `data/missions.json` to get around this.
 - Flag uncertainty: where `disagreements` exist or a `best_way` entry says it is
   general prep, say so instead of presenting it as verified mission detail.
 
 ## Answering "what should I do next / what will I miss?"
 
-1. Establish progress: read `progress.json` if present; else ask for the last
-   mission finished (name is enough — match case-insensitively against
-   `missions.json`, including story tasks like Building a Life). With neither,
-   assume a fresh 0% start.
-2. Prefer the MCP `next_up` tool when available; otherwise compute from JSON:
-   next not-done main mission, the nearest gate at/after it, main missions
-   until that gate.
+1. Call `next_up` with no arguments. It answers from the save. If the save is
+   empty and the user is clearly further along, ask for the last mission they
+   finished and pass it as `last_completed`, or offer to record it.
+2. Without MCP or the API, compute from JSON: next not-done main mission, the
+   nearest gate at/after it, main missions until that gate.
 3. Answer with: next mission + its `best_way`, distance to the nearest gate,
    that gate's checklist items not yet done, and any missables whose deadline
    is sooner than the gate (e.g. Ring the Bell! before Swamped, Bad Driver!
@@ -53,25 +58,29 @@ you (the AI client) use the JSON data and, if available, the MCP server in
 4. "Best way" questions: answer from `best_way` + `warnings.json` +
    `docs/best-way-to-play.md`, spoiler-light, and flag unsourced/uncertain tips.
 
+## Recording what the user tells you
+
+- "Scanned a Coquette" is `log_vehicle`, "studied a heron" is `log_animal`. Only
+  the name is required. Record it at once, then mention what is still missing.
+- Do not guess `isBaseModel`. Leave it out when the user did not say.
+- WAiNK locations are a different requirement. Never log one as a vehicle.
+- When a tool returns `ambiguous` with candidates, nothing was saved. Ask the user
+  which one they mean, then call again with the id.
+
 ## Photos: progress and map (confirm before apply)
 
 Users may hand you a photo of their save/progress screen or map.
 
-- **Progress photo:** read game %, last completed mission (save name),
-  BuckMe checking and cash balances, save date. Write/update `progress.json`:
-  set `done` to every mission with `order` ≤ that mission's order, and append a
-  `history` entry `{date, percent, lastMissionId, lastMissionName, checking,
-  cash, source: "progress-photo"}`. **Show the user what you read and confirm
-  before writing** — photo reads can be wrong (glare, similar names).
-- **Map photo:** chart visible markers into `markers.json` as
-  `{id, type, label, note, missionId, x, y}` with `type` one of Story mission /
-  Side job / Shop / Garage / Safehouse / Collectible / Other and `x`/`y`
-  normalized 0–1000 across the photo. Link `missionId` only when the marker
-  clearly corresponds to a mission in the data. Confirm the list with the user
-  before writing; coordinates from a photo are estimates.
-- The web app imports the same JSON (Next Up → Import). Its Photos/Map tab is
-  manual-entry beside a preview — it does not OCR, and neither should you
-  pretend it does.
+- **Progress photo:** read game %, last completed mission (save name), BuckMe
+  checking and cash balances, save date. **Show the user what you read and
+  confirm before writing**, because photo reads can be wrong (glare, similar
+  names). Then `POST /api/history`, which also marks every mission up to that one
+  done. Without the API, use `mark_done` with `up_to_here`.
+- **Map photo:** add each visible marker with `add_marker`. `x`/`y` are normalized
+  0–1000 across the photo. Link `mission_id` only when the marker clearly
+  corresponds to a mission in the data. Confirm the list with the user before
+  writing; coordinates from a photo are estimates.
+- The page does not OCR photos, and you should not pretend it does.
 
 ## Updating mission data
 
@@ -88,5 +97,6 @@ Users may hand you a photo of their save/progress screen or map.
 ## Testing
 
 `npm test` runs `tests/validate.mjs` (counts, cross-refs, data.js sync, 0%
-example) and `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server).
-Both must pass before committing data or code changes.
+example), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server) and
+`tests/server.test.mjs` (API, migration, token, simultaneous writes, hidden
+names). All must pass before committing data or code changes.
