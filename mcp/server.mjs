@@ -58,7 +58,7 @@ const TOOLS = [
       spoilers,
     } } },
   { name: "next_up",
-    description: "Answer 'what do I do next, and will I miss anything?'. Returns the next missions, a warning, closesNext (undone things that starting the next mission closes), closesSoon (later deadlines, with how many missions away), alsoOpen (side content without a deadline), a progress summary and the nearest chapter gate with its checklist. Tell the user about closesNext before anything else. An item with available false is not open yet: say what opensAfter names. With opensAfter unknown, say that the start is unknown. Uses the shared save, which starts at 0%, unless progress or last_completed is given.",
+    description: "Answer 'what do I do next, and will I miss anything?'. Returns the next missions, a warning, closesNext (undone things that starting the next mission closes), closesSoon (later deadlines, with how many missions away), alsoOpen (side content without a deadline), a progress summary and the nearest chapter gate with its checklist. Tell the user about closesNext before anything else. An item with available false is not open yet: say what opensAfter names. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown. Uses the shared save, which starts at 0%, unless progress or last_completed is given.",
     inputSchema: { type: "object", properties: {
       last_completed: { type: "string" },
       progress: { type: "object" },
@@ -103,7 +103,7 @@ const TOOLS = [
       effect: { type: "string", description: "Effect on a criminal profile, the relationship or money, if the user saw one" },
       date: { type: "string", description: "YYYY-MM-DD, default today" }, id: { type: "string", description: "Id of a choice to correct" }, spoilers } } },
   { name: "whats_missable",
-    description: "Answer 'what can I still miss?'. From where the user is, returns closesNext (closes with the next mission), closesSoon (later, with closedBy and missionsAway), noKnownDeadline, and what is left on the nearest checklist. Lead with closesNext. An item with available false is not open yet: say what opensAfter names. With opensAfter unknown, say that the start is unknown.",
+    description: "Answer 'what can I still miss?'. From where the user is, returns closesNext (closes with the next mission), closesSoon (later, with closedBy and missionsAway), noKnownDeadline, and what is left on the nearest checklist. Lead with closesNext. An item with available false is not open yet: say what opensAfter names. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown.",
     inputSchema: { type: "object", properties: { last_completed: { type: "string", description: "Answer from this mission instead of the save" }, spoilers } } },
   { name: "get_progress_history",
     description: "Progress history entries (date, game percent, last mission, checking/cash) from the shared save, oldest first.",

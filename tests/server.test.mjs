@@ -438,6 +438,36 @@ test("a side mission is not available before it opens, and an unknown start says
   assert.ok(alsoOpen.length && alsoOpen.every(i => i.available === true));
 });
 
+test("a strand opens one mission at a time, and a start the guides disagree on stays unknown", async () => {
+  const { call } = await serve(), get = async id => (await call("GET", `/api/items/${id}`)).body;
+  const farm = async () => [(await get("check-out-mckittrick-farm")).available, (await get("collect-chemicals-for-kyle")).available];
+  await call("PUT", "/api/items/discharge-time/done", { upToHere: true });
+  assert.deepEqual(await farm(), [false, false], "Chapter 2 alone does not open it");
+  await call("PUT", "/api/items/whats-in-the-bag/done", { upToHere: true });
+  assert.deepEqual(await farm(), [true, false]);
+  await call("PUT", "/api/items/check-out-mckittrick-farm/done", {});
+  assert.equal((await get("collect-chemicals-for-kyle")).available, true);
+  const tips = await get("dunks-robbery-tips");
+  assert.deepEqual([tips.available, tips.opensAfter, tips.confidence, tips.claims.length], [null, "unknown", "disputed", 2]);
+});
+
+test("an entry with two starts opens when both are done, and hides the names of later ones", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
+  const loans = async () => { const { available, opensAfter } = await get("yasmanis-payday-loan-jobs"); return [available, opensAfter.map(o => o.name)]; };
+  const names = ["Yasmani's Jewelry Jobs", "Credit Check"];
+  await call("PUT", "/api/items/yasmanis-payday-loan-jobs/done", {});
+  assert.ok((await loans())[1].every(n => n.startsWith("Hidden ")), "a done entry is visible, but not the later names");
+  await call("DELETE", "/api/items/yasmanis-payday-loan-jobs/done");
+  await call("PUT", "/api/items/credit-check/done", { upToHere: true });
+  assert.deepEqual(await loans(), [false, names]);
+  const open = async () => (await tool("next_up", { category: "stranger", limit: 25 })).data.alsoOpen.some(i => i.id === "yasmanis-payday-loan-jobs");
+  assert.equal(await open(), false);
+  await call("PUT", "/api/items/yasmanis-jewelry-jobs/done", {});
+  assert.deepEqual([await loans(), await open()], [[true, names], true]);
+  await call("DELETE", "/api/items/credit-check/done");
+  assert.equal((await loans())[0], false);
+});
+
 test("a mission has stealth notes and remembers whether it was done unseen", async () => {
   const { paths, call } = await serve(), tool = mcp(paths), get = async id => (await call("GET", `/api/items/${id}`)).body;
   const { data } = await tool("mark_done", { mission: "Clean Up After Donnie", undetected: true });

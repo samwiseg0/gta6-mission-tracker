@@ -1977,7 +1977,7 @@
       "description": "before: gone when the mission starts. during: only possible in the mission."
      },
      "opensAfter": {
-      "description": "The mission or item that opens it, with id and name, or the text unknown when the tracker does not know. Missing when the chapter is all there is to say."
+      "description": "The mission or item that opens it, with id and name. A list of them when all must be done first. The text unknown when the tracker does not know. Missing when the chapter is all there is to say."
      },
      "available": {
       "type": [

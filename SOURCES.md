@@ -278,8 +278,94 @@ How these were used:
   PowerPyx and Magic Game World and two for NoobFeed), the yard sale, A missing wife, and the
   weapons Gun Nut SMS-01, Marabunta Grande Hobo and Hunter's Laird 350, which depend on
   random events.
-- Strangers & Freaks from Chapter 2 on, and those without a chapter, are marked unknown
-  because their starts have not been looked up yet.
+
+### Strangers & Freaks from Chapter 2 on
+
+Read on December 31, 2026. An arrow means that each mission opens the next one. Most of them
+start with a text or a call some in-game days later, and the note on the entry says who gets
+in touch. PowerPyx and GTABase have one page per mission, and both back every row.
+
+| Entries | Opens after | Also confirmed by |
+|---|---|---|
+| Check Out McKittrick Farm → Collect Chemicals for Kyle → Buddy? | What's in the Bag?, with a flyer at the Starlet Motel | Push Square, Read Dork |
+| Gellhorn's Missing Tourists → Missing Person | What's in the Bag?, with a poster | Push Square, Conquest Capped |
+| Steal Vehicles for Moses → Collect Moses' Gift | Daily Driver | Read Dork, RankedBoost |
+| Veteran Hunted | Coffee Break | Read Dork, VI Field Guide |
+| Mall Rats → The Impaler → Hometown Heroes | Twist Wrist, Smash, Grab | Read Dork, and Push Square for the first |
+| Join a Street Race → Bumper to Bumper → Race Against Yago → Brother to Brother | Dealer's Choice | Push Square, Read Dork |
+| Climbing the Cellerichain → Pay the Cellerica Fee → Peach! → Read the Label → Puff Puff Pass | Car Service, but see below | Push Square, and Read Dork for the later ones |
+| Yasmani's Jewelry Jobs | Boobie Time | Read Dork, VI Field Guide, RankedBoost |
+| Yasmani's ATM Jobs, Yasmani's Payday Loan Jobs | Yasmani's Jewelry Jobs and Credit Check | RankedBoost |
+| Steal the Gold Blammer, Yasmani's Bank Jobs (from Chapter 4) | Yasmani's Payday Loan Jobs, by a tip | RankedBoost |
+| That's Where the Money Is… → Tail the Security Van | VCIA Takedown | Read Dork, and RankedBoost for the second |
+| Randy's Wish List | Clonin' Keys, Makin' Gs | Read Dork, VI Field Guide, RankedBoost |
+| Steal the Coquette D10 | the same, and a few cars from the wish list | Games.gg, The Click |
+| Dale Mamba | Photo/Shoot, and about five cars from the wish list | Games.gg, GTA Playbook, but see below |
+| Mansion Thrax → Delivery Day → Collect the Tempesta | Dale Mamba and Randy's Wish List | The Click, MetaForge, GTA BOOM |
+| Spin On This → Tyrone's Gift | Kitty Litter Labs, and enough destroyed labs | Read Dork, RankedBoost |
+| The Unknown Stuntman → Trial by Tire → Quit Your Job, Sell Your House → AudaCity Stunts → Catching a Whale → The Audacity | Welcome to Vice City | Push Square |
+| Attend Eddie Acosta's Party | Pool Day | Push Square, Read Dork, VI Field Guide |
+| The Last Mile: Backseat Pilot → Pete's Deliveries: Southpoint Airfield, Pete's Deliveries: Avery Allen & Co. | The Last Mile: Passing the Torch | Push Square |
+| Maritime Dispute | Check In with Kenton, and three dive sites | RankedBoost, The Click |
+| The Final Flush | Gone Fishing, with a poster | Push Square, Conquest Capped, RankedBoost |
+| Retest Freddie's Defenses | Gone Fishing, after a visit to the compound | Push Square, Conquest Capped, RankedBoost |
+| Twin Flames → Dodo Rise | Sisters of the Sea and Bring Out the Chimp | Discover Leonida |
+| The Last Mile: Passing the Torch, Dunk's Robbery Tips, By Invitation Only, Bring Out the Chimp, Sisters of the Sea, Scarlet Sun | unknown, the guides disagree | see below |
+
+Pages, apart from those linked above:
+
+- GTABase: https://www.gtabase.com/gta-6/strangers/
+- Push Square, which links every mission page: https://www.pushsquare.com/guides/gta-6-guide
+- RankedBoost: https://rankedboost.com/gta/strangers-and-freaks/ , and its pages `yasmani-jobs`,
+  `kenton-missions`, `randys-wish-list`, `dunks-robbery-tips`, `capri-cops`, `scarlet-sun` and
+  `pilot-pete-missions` under https://rankedboost.com/gta/
+- Conquest Capped: https://conquestcapped.com/guides/gta-6/strangers-and-freaks/
+- Games.gg, under https://games.gg/grand-theft-auto-vi/guides/ : `where-to-find-mamba-gt-gta-6`,
+  `where-to-find-invetero-coquette-d10-gta-6`,
+  `grand-theft-auto-6-by-invitation-only-capri-cops-mission-walkthrough`,
+  `grand-theft-auto-6-dodos-rising-questline-walkthrough`
+- The Click: https://www.theclick.gg/gta-6-steal-the-coquette-d10-walkthrough/ ,
+  https://www.theclick.gg/gta-6-collect-tyrones-gift/ , https://www.theclick.gg/gta-6-maritime-dispute-walkthrough/
+- MetaForge: https://metaforge.app/gta-6/gta-6-delivery-day-walkthrough ,
+  https://metaforge.app/gta-6/gta-6-climbing-the-cellerichain-walkthrough
+- GTA BOOM: https://www.gtaboom.com/gta-6-delivery-day-walkthrough-e2c0 ,
+  https://www.gtaboom.com/gta-6-dunk-robbery-guide-ce47
+- GTA Playbook: https://gtaplaybook.com/gta6/answers/mamba-gt/
+- GTA 6 Zoom: https://www.gta6zoom.com/en/missions/gta-6-mamba-gt-randy-not-calling/
+- GameRiv: https://gameriv.com/gta-6-how-to-unlock-yagos-secret-race/
+- Spawning Point: https://spawningpoint.com/article/gta-6-side-missions-strangers-and-freaks-guide-2026
+- Discover Leonida: https://discoverleonida.app/guides/dodos-rising-protesters/
+- gta6.house: https://gta6.house/guides/gta-6-check-out-the-protest-dodos-rising
+- RankedBoost, missables: https://rankedboost.com/gta/missables/
+- PatchCrazy: https://patchcrazy.co.uk/all-missables-and-points-of-no-return-in-gta-6/
+- BeatCopGame: https://beatcopgame.com/gta-6-chapter-4-missables-and-items-to-get-before-it-ends/
+- SixStarsWanted: https://sixstarswanted.com/gta6-side-mission-attend-eddie-acosta-s-party.html
+
+Entries of this group that can be missed:
+
+| Entry | How you miss it | Sources |
+|---|---|---|
+| Race Against Yago | its hourglass runs out | PowerPyx, GTABase, RankedBoost, GameRiv |
+| Yasmani's ATM Jobs | the ATMs are full for one in-game day | PowerPyx, GTABase, RankedBoost |
+| Steal the Gold Blammer | Yasmani may skip it once That's Where the Money Is… is done | PowerPyx, GTABase |
+| Yasmani's Bank Jobs | the same | PowerPyx, GTABase |
+| Attend Eddie Acosta's Party | only GTABase says so | see below |
+| Brother to Brother | Race Against Yago was missed, but the guides differ | see below |
+
+No guide names a story mission that closes the last five, so they have no deadline in the data.
+
+How these were used:
+
+- NoobFeed repeats sentences from GTABase, so the two count as one source. TechWiser, Nightdrive,
+  Informant and GTA 6 Choices do the same on Attend Eddie Acosta's Party.
+- GTABase files each mission under a chapter, but its text sometimes describes an earlier start.
+  The text decides here.
+- An entry can name several starts, and all of them must be done. A count is not a start, so the
+  note says how many cars, dive sites or labs an entry needs.
+- Two entries have no earlier mission and open with free roam: The Final Flush and Retest
+  Freddie's Defenses.
+- The page shows source titles and links in every chapter. A source whose page title names a
+  later mission is listed in the data by the site's guide index.
 
 ## Known disagreements (also recorded in the data)
 
@@ -324,5 +410,30 @@ How these were used:
   got the text again before Tourist Trap. The deadline here stays Swamped.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
 - Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
+- Climbing the Cellerichain: after Mami Knows Best and Car Service (PowerPyx, GTABase, Push Square,
+  Games.gg, The Click) vs. after First Impressions (MetaForge). GTABase says usually and Push
+  Square says it believes so. The tracker uses Car Service, the later mission of the two.
+- The Last Mile: Passing the Torch: early in Chapter 4, shortly after Pool Day (PowerPyx, GTABase,
+  Read Dork, Conquest Capped, Games.gg) vs. towards the end of Chapter 3 (Push Square) or any time
+  after Company Property (Spawning Point). Players in the GTABase comments got it in Chapter 3, so
+  the four missions are in Chapter 3 here.
+- Dunk's Robbery Tips: late in Chapter 3 (PowerPyx, NoobFeed) vs. the first tips after Slam Dunk in
+  Chapter 2 (RankedBoost, GTA BOOM, VI Field Guide). Read Dork names both.
+  GTABase files the entry under Chapter 3.
+- By Invitation Only: any chapter (PowerPyx) vs. Chapter 3 (GTABase, Games.gg, RankedBoost).
+- Bring Out the Chimp: any chapter (PowerPyx) vs. from Chapter 2 (RankedBoost) or Chapter 3
+  (Discover Leonida).
+- Sisters of the Sea: any chapter (PowerPyx) vs. Chapter 1 after Mandy's rent (gta6.house) or
+  Chapter 3 (Discover Leonida).
+- Scarlet Sun: any chapter (PowerPyx) vs. Chapter 2 (GTABase).
+- Attend Eddie Acosta's Party: only possible at this point in Chapter 4 (GTABase) vs. not missable.
+  PowerPyx says a mission it does not mark as missable stays open after the story, and it does not
+  mark this one. BeatCopGame calls it recoverable, and SixStarsWanted says it cannot be missed.
+- Brother to Brother after a missed Race Against Yago: lost (RankedBoost, PatchCrazy) vs. still
+  possible (GameRiv, from players on Reddit). PowerPyx says every story for the trophy stays open.
+- Dale Mamba: Photo/Shoot (Games.gg, GTA Playbook) vs. all of Chapter 4 up to Making Gainz
+  (PowerPyx). GTABase files it under Chapter 3, and its commenters correct that. GTA 6 Zoom calls
+  the start unconfirmed. Some players needed more than
+  five cars.
 
 All URLs accessed December 15, 2026, unless a section says otherwise.
