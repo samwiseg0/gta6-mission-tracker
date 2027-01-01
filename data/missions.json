@@ -309,7 +309,7 @@
         "Before this mission, finish the repairs on Jason's house and Lucia's homecoming errands. One errand is the $475 necklace at The Siren's Chest. Guides say the repairs and the errands close here.",
         "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
-      "mapLabel": "Lucia's Release",
+      "mapLabel": "Lucia's Release / Pick Up Lucia",
       "stealthPossible": "no",
       "forcedCombat": "A fistfight outside the bar, then you run from the police.",
       "stealthTip": "Watch their shoulders, block when they swing, then hit back.",
@@ -934,13 +934,13 @@
       "character": "Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission, and some guides list it as Play Nurse. Opens after What's in the Bag? and ends by itself after Breakfast Run. You cannot miss it.",
+      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission, and some guides list it as Play Nurse, the name in the pause menu and on the save. Opens after What's in the Bag? and ends by itself after Breakfast Run. You cannot miss it.",
       "best_way": [
         "Go back to the motel room as Lucia at the end of each day. The visits raise the relationship between Jason and Lucia.",
         "The task has no marker of its own. When the story needs you at the motel, the motel icon turns from green to pink.",
         "Between visits, the weights by the motel pool train Lucia's strength."
       ],
-      "mapLabel": "Take Care of Jason / Play Nurse"
+      "mapLabel": "Take Care of Jason / Check on Jason"
     },
     {
       "id": "coffee-break",
@@ -1152,7 +1152,7 @@
         "Guides report a choice here. If you turn Halifax down, call him back before the chapter ends, or you lose his content. Guides also say you cannot undo it if you give Halifax the statue in Caught Slipping.",
         "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Visit the Antique Store"
+      "mapLabel": "Visit the Antique Store / Statue Appraisal / Find Halifax / Speak with Evelyn"
     },
     {
       "id": "mami-knows-best",
@@ -1225,6 +1225,7 @@
       "character": "Jason",
       "gate": null,
       "missable": false,
+      "notes": "The first talk with Tyrone. The card Speak with Tyrone starts it, and Here, Kitty Kitty follows at once.",
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ]
@@ -1260,11 +1261,12 @@
       "character": null,
       "gate": null,
       "missable": false,
-      "notes": "Optional story mission, not counted in the 91 main missions.",
+      "notes": "Optional story mission, not counted in the 91 main missions. Look in the Robberies list on the map. The first lab has its own card there, Destroy Synthetics Lab.",
       "best_way": [
         "This story mission is optional, and the main story does not need it. Guides say that missing optional jobs does not block trophies or 100%.",
         "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
-      ]
+      ],
+      "mapLabel": "Take Out Kitty Litter"
     },
     {
       "id": "car-service",
@@ -1357,7 +1359,7 @@
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Meeting with Raul"
+      "mapLabel": "Meeting with Raul / Meet Raul"
     },
     {
       "id": "caught-slipping",
@@ -1576,7 +1578,7 @@
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Shoot the Music Video"
+      "mapLabel": "DWNPLY's Car / Shoot the Music Video"
     },
     {
       "id": "bricked-up",

@@ -232,7 +232,9 @@ test("names from later chapters stay hidden until asked for or reached", async (
   const { paths, call } = await serve(), tool = mcp(paths);
   // Names that are also ordinary words or part of an earlier name are left out of the text search.
   const alsoPlaces = ["Ocean Beach"];
-  const later = [...missions, ...items].filter(m => m.chapter > 1).flatMap(m => [m.id, m.name]).filter(n => n.length > 8 && !alsoPlaces.includes(n));
+  const entries = [...missions, ...items], labels = m => m.mapLabel?.split(" / ") ?? [];
+  const early = new Set(entries.filter(m => !(m.chapter > 1)).flatMap(m => [m.name, ...labels(m)]));
+  const later = entries.filter(m => m.chapter > 1).flatMap(m => [m.id, m.name, ...labels(m).filter(n => !early.has(n))]).filter(n => n.length > 8 && !alsoPlaces.includes(n));
   const leaks = data => { const text = JSON.stringify(data); return later.filter(n => text.includes(n)); };
   for (const path of ["/api/items", "/api/next?limit=25&lastCompleted=recalibration", "/api/warnings", "/api/state", "/api/items/mission-60"])
     assert.deepEqual(leaks((await call("GET", path)).body), [], path);
@@ -256,6 +258,23 @@ test("Meet Brian returns every visible mission with that map label, and a label 
   assert.equal((await tool("mark_done", { mission: "Work for Kenton" })).data.item.id, "island-dreams");
   assert.equal((await tool("mark_done", { item: "scooter" })).data.item.id, "steal-the-scooter");
   assert.equal((await tool("mark_undone", { item: "scooter" })).data.item.done, false);
+});
+
+test("a map label finds only visible missions, and a shared one saves nothing", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  const candidates = async item => (await tool("mark_done", { item })).data.candidates?.map(c => c.name);
+  const shown = async () => (await call("GET", "/api/items")).body.items.filter(m => m.mapLabel?.includes("Find Painkillers")).length;
+  assert.equal((await call("PUT", "/api/items/Find%20Painkillers/done", {})).status, 404);
+  assert.equal(await shown(), 0);
+  await call("PUT", "/api/items/discharge-time/done", { upToHere: true });
+  const before = openStore(paths).read().done;
+  assert.deepEqual(await candidates("Find Painkillers"), ["Girls’ Trip", "Slam Dunk"]);
+  assert.equal((await call("PUT", "/api/items/Find%20Painkillers/done", {})).status, 409);
+  assert.equal(await shown(), 2);
+  assert.deepEqual(openStore(paths).read().done, before);
+  await call("PUT", "/api/settings", { showLaterChapters: true });
+  assert.equal((await tool("mark_done", { item: "Find Halifax" })).data.item.id, "dubious-provenance");
+  assert.equal((await tool("mark_done", { item: "Visit Andy's New House" })).data.item.id, "climbing-the-cellerichain");
 });
 
 test("counts and dollar totals can be set, raised, and cleared", async () => {
