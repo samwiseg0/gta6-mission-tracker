@@ -1,22 +1,24 @@
 # GTA 6 Mission Tracker
 
-> Spoiler-light Grand Theft Auto VI tracker: missions, side content, the 100% list
-> and trophies done / still to do, the best ending, per-chapter progress, best-way tips, and warnings before chapter advancement
-> (points of no return, missables, money/save checklists). Web page,
-> REST API and dependency-free MCP server on one shared save.
-> Everyone starts at 0%. Mission names and mechanical warnings only — no plot,
-> ending details only on request. Unofficial fan project, not affiliated with Rockstar/Take-Two.
+> Spoiler-light Grand Theft Auto VI tracker. It shows which missions, side content, lines
+> of the 100% list and trophies are done and which are still to do. It also has progress per
+> chapter, tips for each mission and what the best ending needs. Before each point of no return
+> it warns what you can miss and gives a checklist for money and saves. Web page, REST API and
+> MCP server without dependencies, on one shared save.
+> Everyone starts at 0%. It shows only mission names and mechanical warnings. There is no plot,
+> and ending details come only on request. Unofficial fan project, not affiliated with
+> Rockstar or Take-Two.
 
 ## Key files
 
-- [AGENTS.md](AGENTS.md): instructions for AI clients — repo map, spoiler
-  rules, how to answer "what next / what will I miss", photo workflow
-  (confirm before apply), data-update and testing rules.
+- [AGENTS.md](AGENTS.md): instructions for AI clients. It has the repo map, the spoiler
+  rules and the rules for data updates and tests. It also says how to answer "what next" and
+  "what will I miss", and how to handle photos (confirm before you save).
 - [data/missions.json](data/missions.json): 91 main missions (5 chapters:
-  22/11/26/25/7) plus optional/story-task entries flagged countsAsMain=false;
-  each with id, name, chapter, order, character, gate, notes, best_way tips.
-- [data/warnings.json](data/warnings.json): 6 chapter gates with trigger,
-  lost/kept, pre-flight checklist, missables with deadlines, disagreements.
+  22/11/26/25/7), plus optional missions and story tasks with countsAsMain=false.
+  Each has id, name, chapter, order, character, gate, notes and best_way tips.
+- [data/warnings.json](data/warnings.json): 6 chapter gates, each with its trigger,
+  what you lose and keep, a checklist, what you can miss and by when, and disagreements.
 - [data/items.json](data/items.json): side missions, Strangers & Freaks, random
   events, pickups, collectibles, stunts, 130 unique weapons, treasure sets, 35 lines
   for 100% and 55 trophies, each with deadline, target, sources and confidence.
@@ -25,12 +27,12 @@
 - [data/vehicles.json](data/vehicles.json), [data/animals.json](data/animals.json):
   277 base models, 281 Standouts and 255 animals.
 - [data/ending.json](data/ending.json): what the best ending needs. `finale` spoils it.
-- [docs/best-way-to-play.md](docs/best-way-to-play.md): save-slot discipline,
-  money routine, pacing, progress-photo routine, example AI prompts.
+- [docs/best-way-to-play.md](docs/best-way-to-play.md): save slots, money, pacing,
+  progress photos and example prompts for an AI client.
 - [docs/progress-format.md](docs/progress-format.md): the save (done[],
   counts, checklist, history, markers, vehicles, animals, status, choices,
   undetected, settings).
-- [mcp/server.mjs](mcp/server.mjs): MCP server (Node, stdio, zero deps).
+- [mcp/server.mjs](mcp/server.mjs): MCP server (Node, stdio, no dependencies).
   Tools: list_missions, list_items, get_warnings, next_up, whats_missable, mark_done,
   mark_undone, set_status, log_choice, get_progress_history, list_markers, add_marker,
   log_vehicle, log_animal.
@@ -39,5 +41,5 @@
 - [server.mjs](server.mjs): web page, REST API and live updates on the same save.
 - [openapi.json](openapi.json): the REST API.
 - [index.html](index.html): the page (Next Up / Missions / Log / Ending / Warnings / More).
-- [SOURCES.md](SOURCES.md): guide sources, count basis, known disagreements.
-- [README.md](README.md): human quick start, AI-client and MCP setup.
+- [SOURCES.md](SOURCES.md): guide sources, where the counts come from, known disagreements.
+- [README.md](README.md): how to set up and use the tracker, with an AI client too.

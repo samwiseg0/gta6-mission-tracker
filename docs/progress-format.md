@@ -1,8 +1,8 @@
 # Save format
 
-`progress.json` holds everything the tracker knows about one player. The web
-server and the MCP server read and write the same file. Both take a lock file,
-`progress.json.lock`, for the few milliseconds a change needs, so they can run at
+`progress.json` has everything the tracker knows about one player. The web
+server and the MCP server read and write the same file. Each one creates a lock file,
+`progress.json.lock`, for the few milliseconds a change needs, so both can run at
 the same time. If you edit the file by hand, stop the server first or make the
 change through the API.
 
@@ -47,21 +47,21 @@ change through the API.
 ```
 
 - `done`: `id`s from `data/missions.json`, of the items in `data/items.json` that are
-  a tick, and of the cards in `data/cards.json`. Fresh start = `[]` (0%). The example above is
-  illustrative only; `progress.example.json` ships empty.
+  a tick, and of the cards in `data/cards.json`. A fresh start is `[]` (0%). The example above
+  only shows the format, and `progress.example.json` is empty.
 - `counts`: a whole number for each item with a target, in dollars where the item
   has `unit: "$"`. When other entries feed the item, this is only the part that was
   typed in. The tracker adds the rest, so 60 typed vehicles and one new entry in
-  the log show as 61. A card set is different: its number is the whole count, with the
-  ticked cards in it. The set shows that number or the number of ticked cards, the
-  higher of the two. The number goes away once ticked cards make up the whole count.
-- `checklist`: gate checklist state, keyed `"<gateId>:<itemId>"` from
-  `data/warnings.json`. A line with `items` in that file has no state of its own.
-  It follows those items, and an older tick on it moves to them.
-- `history`: progress-photo log, oldest first. `percent` is the in-game
-  percentage; `checking` is the BuckMe checking balance (purple icon), `cash`
+  the log show as 61. A card set is different. Its number is the whole count and includes the
+  ticked cards. The set shows that number or the number of ticked cards, the
+  higher of the two. The tracker removes the number once ticked cards make up the whole count.
+- `checklist`: the ticks on the gate checklists. The key is `"<gateId>:<itemId>"` from
+  `data/warnings.json`. A line with `items` in that file has no tick of its own.
+  The line follows those items, and an older tick on the line moves to them.
+- `history`: the entries from progress photos, oldest first. `percent` is the
+  percentage in the game, `checking` is the BuckMe checking balance (purple icon) and `cash`
   is pocket cash (green wallet). `source` is `"progress-photo"` or `"manual"`.
-- `markers`: map pins, in the shape shown under markers.json below.
+- `markers`: map markers, in the format shown under markers.json below.
 - `vehicles`: vehicles logged with WAiNK. Only `id` and `name` are always there.
   `isBaseModel` is true for a base model and false for a Standout vehicle, and it
   is missing when nobody said which. `driven` is true when the game logged the
@@ -69,8 +69,8 @@ change through the API.
   base model and was scanned or driven.
 - `animals`: animals the player studied. Only `id` and `name` are always there.
 - An entry in either log keeps only what the player gave. Class, set, group and habitat
-  come from `data/vehicles.json` or `data/animals.json` when the name matches a row,
-  so an update of that data never changes an entry.
+  come from `data/vehicles.json` or `data/animals.json` when the name matches a row.
+  An update of that data never changes an entry.
 - `status`: what decides the ending. `relationship` is 1 to 4. `jason` and `lucia` are
   Professional, Hardened, Violent, Psycho or Irredeemable. Money is in whole dollars.
   `familySavings` is also the count of the item "$5,000 in Family Savings". Every
@@ -80,15 +80,16 @@ change through the API.
 - `settings.showLaterChapters`: shows names from chapters the player has
   not reached.
 
-Format 1 had no `counts`, `vehicles`, `animals`, `status`, `choices`, `undetected` or
-`settings`. The tracker reads it and writes format 2 at the next change. Fields it does not know stay in the file.
+Format 1 has no `counts`, `vehicles`, `animals`, `status`, `choices`, `undetected` or
+`settings`. The tracker reads format 1 and writes format 2 at the next change. Fields the
+tracker does not know stay in the file.
 An export is the same object with `exportedAt` added.
 
 ## markers.json
 
 Older versions of the MCP server kept markers in this file. When the tracker
 finds one next to the save, it moves the markers into the save and renames the
-file to `markers.imported-<time>.json`. If a pin has the same id as another pin
+file to `markers.imported-<time>.json`. If a marker has the same id as another marker
 but different content, both stay and one gets a new id.
 
 ```json
@@ -111,10 +112,10 @@ but different content, both stay and one gets a new id.
 
 - `type`: one of `Story mission`, `Side job`, `Shop`, `Garage`, `Safehouse`,
   `Collectible`, `Other`.
-- `x` / `y`: normalized coordinates on the user's map photo, 0–1000
-  (0,0 = top-left; 1000,1000 = bottom-right), so pins survive resizing.
+- `x` / `y`: the place on the user's map photo, from 0 to 1000. 0,0 is the top left and
+  1000,1000 is the bottom right, so markers stay in place at any photo size.
 - `missionId`: a mission `id` from `data/missions.json`, or `null`.
 - `id`: any unique string.
 
-Photos themselves are never stored in these files. In the web app they stay in
-the browser's IndexedDB; nothing is uploaded anywhere.
+These files never contain photos. The page keeps photos in the browser's IndexedDB
+and uploads them nowhere.
