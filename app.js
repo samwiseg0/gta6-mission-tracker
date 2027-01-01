@@ -25,6 +25,8 @@ async function api(method, path, body) {
   offline(false);
   if (res.status === 401 && path !== "/api/login") showLogin();
   const data = await res.json();
+  // WebKit can run a waiting promise between choosing the element of a press and calling its first listener. A timer never runs there.
+  await new Promise(done => setTimeout(done));
   if (!res.ok) throw Object.assign(new Error(data.error), { data });
   return data;
 }
@@ -41,10 +43,13 @@ async function refresh(force = false) {
   $("login").hidden = true; $("app").hidden = false; document.querySelector(".tabs").hidden = false;
   render();
 }
-/** Send one change and redraw. The redraw also runs after a failure, so a tick that was not saved goes away. */
+let saving = Promise.resolve();    // the last change sent. Two requests at once can reach the server in the wrong order.
+/** Send one change after the one before it, and redraw. The redraw also runs after a failure, so a tick that was not saved goes away. */
 async function change(method, path, body, done) {
+  const sent = saving.then(() => api(method, path, body));
+  saving = sent.catch(() => {});
   try {
-    const result = await api(method, path, body);
+    const result = await sent;
     await refresh(true);
     if (done) toast(...[done(result)].flat());
     return result;
@@ -52,6 +57,7 @@ async function change(method, path, body, done) {
 }
 let toastTimer;
 function toast(text, action, run) {
+  if (pressing) return waiting.add(() => toast(text, action, run));
   $("toast-text").textContent = text;
   $("toast-action").hidden = !action;
   if (action) { $("toast-action").textContent = action; $("toast-action").onclick = () => { $("toast").hidden = true; run(); }; }
@@ -64,6 +70,19 @@ function showLogin() {
 }
 
 /* ---- Drawing ---- */
+/* A control that is replaced, moved or covered between press and release gets no click. A redraw or a toast that comes during
+   a press waits until the press is over. Each event here has the longest time in milliseconds until then. The click of a tap
+   can come some time after pointerup, and a long press brings no click. */
+const PRESS = { pointerdown: 10000, keydown: 10000, pointerup: 500, keyup: 500, pointercancel: 0, click: 0 };
+let pressing = false, pressTimer;
+const waiting = new Set();
+for (const type in PRESS) document.addEventListener(type, e => {
+  if (e.button > 0 || (e.key ?? " ") !== " ") return; // the space bar presses a control too
+  if (type.endsWith("down")) { if (!e.target.closest?.("a, button, summary, .button, .tick, .check")) return; pressing = true; }
+  if (type === "click") pressing = false;
+  clearTimeout(pressTimer);
+  pressTimer = setTimeout(() => { pressing = false; for (const run of waiting) { waiting.delete(run); run(); } }, PRESS[type]);
+}, true);
 /** Replace the content of an element and keep open details open and the focus where it was. */
 function draw(id, html) {
   const el = $(id), focus = el.contains(document.activeElement) ? document.activeElement.id : "";
@@ -78,6 +97,7 @@ for (const type of ["click", "focusin"]) document.addEventListener(type, e => { 
 /** Redraw and keep the last used control at the same place on the screen. When it is gone, the control above it keeps its place.
     When the player has scrolled away from it, the middle of the screen keeps its place. */
 function keepPlace(redraw) {
+  if (pressing) return waiting.add(render);
   const dialog = document.querySelector("dialog[open]"), page = dialog ?? document.scrollingElement, body = dialog?.firstElementChild ?? $("app");
   const pressed = topOf(used), from = pressed >= 0 && pressed < innerHeight ? pressed : innerHeight / 2, now = el => topOf(el.isConnected ? el : $(el.id));
   const near = [...(dialog ?? document).querySelectorAll("input, select, summary, button")].map(el => [el, topOf(el)])
@@ -471,7 +491,7 @@ document.addEventListener("click", e => {
   if (d.delChoice && confirm("Delete this choice?")) change("DELETE", `/api/choices/${encodeURIComponent(d.delChoice)}`);
   if (d.finale === "hide") { finale = null; renderEnding(); }
   if (d.finale === "show" && confirm("This spoils how the story ends. Show it?")) api("GET", "/api/status?spoilers=1").then(r => {
-    finale = { ...r.finale }; renderEnding(); }, err => toast(err.message));
+    finale = { ...r.finale }; keepPlace(renderEnding); }, err => toast(err.message));
   if (d.edit) openEditor(d.edit);
   if (d.counted) tickCard(d.id, d.counted === "true");
   if (d.setbase) change("PATCH", `/api/vehicles/${encodeURIComponent(d.id)}`, { isBaseModel: d.setbase === "true" });
@@ -572,7 +592,7 @@ function startMarkerEdit(id) {
   $("mk-cancel").hidden = false; $("mk-msg").textContent = "Change the fields, then save the marker.";
 }
 function endMarkerEdit(text = "") {
-  editingMarker = pendingPin = null; $("mk-name").value = ""; $("mk-cancel").hidden = true; $("mk-msg").textContent = text; renderPins();
+  editingMarker = pendingPin = null; $("mk-name").value = ""; $("mk-cancel").hidden = true; $("mk-msg").textContent = text; keepPlace(renderPins);
 }
 $("map-wrap").addEventListener("click", e => {
   if (e.target.dataset.editMarker) return;
