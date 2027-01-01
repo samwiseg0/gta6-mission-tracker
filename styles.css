@@ -61,25 +61,33 @@ label>select{padding-right:4px}
 .levels{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .levels button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
 
-details>summary{cursor:pointer;font-weight:600;min-height:32px;display:list-item;align-content:center}
-ul.missions{list-style:none;padding-left:0}
-ul.missions.card{padding:4px 14px}
-ul.missions>li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:4px 0;margin:0;border-bottom:1px solid var(--border)}
+details>summary{cursor:pointer;font-weight:600;min-height:32px;display:block;align-content:center}
+/* The browser's own triangle can change its width when it turns, which moves the text. */
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.46em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[open]>summary::before{transform:rotate(90deg)}
+ul.missions{list-style:none;padding-left:0;margin:0}
+ul.missions.card{padding:0 14px;margin:10px 0}
+.card>ul.missions:last-child{margin-bottom:-12px} /* the last row brings its own padding */
+ul.missions>li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:0;border-bottom:1px solid var(--border)}
 ul.missions>li:last-child{border-bottom:0}
 .name{flex:1}
+li>.name,.tick{padding:14px 0}
 .tick,.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
 .tick{flex:1 1 60%}
 .check{align-items:flex-start;padding:9px 0}
 .done>.tick .name,.check.done span{color:var(--muted);text-decoration:line-through}
-.more{font-size:.92rem;color:var(--muted)}
+/* The summary sits in the row next to the text, and the content gets its own line below. */
+.more{display:contents;font-size:.92rem;color:var(--muted)}
+.more::details-content{flex-basis:100%;order:1}
+.more[open]::details-content{padding-bottom:14px}
 .more .name{color:var(--text)}
 .more>summary{font-weight:400;font-size:.85rem;min-height:44px}
-.more[open]{flex-basis:100%;padding-bottom:8px}
-.tick.count{cursor:default;flex-wrap:wrap;gap:4px 10px;padding-top:6px}
+.tick.count{cursor:default;flex-wrap:wrap;gap:4px 10px}
 .tick.count .name{flex:1 1 100%}
 .tick.count input{width:6.5em;flex:none}
 .tick.count button{flex:none;min-width:52px}
-ul.missions .progress{flex-basis:100%;height:5px;margin:0 0 8px}
+ul.missions .progress{flex-basis:100%;height:5px;margin:0 0 14px}
 .tag.good{border-color:var(--ok);color:var(--ok)}
 .chip.bad{border-color:var(--danger);color:var(--danger)}
 h2 .tag,h3 .tag{font-weight:400;vertical-align:middle}
