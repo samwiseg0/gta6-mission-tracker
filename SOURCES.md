@@ -85,6 +85,14 @@ Start of Chapter 2, read on January 1, 2027:
 - Painkiller Supplier: PowerPyx, https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/ ;
   eGamers, https://egamers.io/gta-6-dunk-not-calling-painkiller-supplier-is-a-timed-wait/ ;
   GTABase, which names it Got Pills?, https://www.gtabase.com/gta-6/missions/painkiller-supplier
+- Take Care of Jason: PowerPyx, https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/ ;
+  GTABase, which names it Play Nurse, https://www.gtabase.com/gta-6/missions/take-care-of-jason
+- Prepare for Vice City: PowerPyx, https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/prepare-for-vice-city ;
+  AllThings.How, https://allthings.how/gta-6-prepare-for-vice-city/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-prepare-for-vice-city-walkthrough-how-to-raise-15000-in-chapter-2/
+- Both tasks run for a large part of the chapter. They stand where they end, so that marking everything
+  up to an earlier mission does not tick them. PowerPyx and GTABase list them where they start.
 - New Look and How Do I Look? are main missions in PowerPyx and GTABase. GTA Wiki,
   https://gta.wiki/w/Storyline_in_GTA_6 , and A90skid (below) list them as optional until Checking Out.
   MetaForge, https://metaforge.app/gta-6/gta-6-chapter-2-optional-tasks , and A90skid also accept a hair
@@ -100,6 +108,55 @@ Start of Chapter 2, read on January 1, 2027:
   A90skid, https://www.a90skid.com/gta-6-all-missables-in-chapter-2-guide/
 - "Buy supplies" is the objective of Just Moved In in PowerPyx, GTA Wiki and AllThings.How. No guide
   gives a map label for Just Moved In or Behind on Payments, so the data has none.
+
+Story tasks of Chapters 3 to 5, read on January 1, 2027:
+
+- Encrypted Hard Drive: PowerPyx, https://www.powerpyx.com/gta-6-encrypted-hard-drive-walkthrough/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-encrypted-hard-drive-walkthrough-how-to-get-brians-call/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/meet-the-heders
+- Send Money to Lorena and Send More Money to Lorena: PowerPyx, https://www.powerpyx.com/gta-6-send-money-to-lorena-walkthrough/
+  and https://www.powerpyx.com/gta-6-send-more-money-to-lorena-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/send-money-to-lorena ;
+  AllThings.How, https://allthings.how/gta-6-send-more-money-to-lorena/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-send-money-to-lorena-guide-make-both-5000-buckme-transfers/ ;
+  Gamingdeputy, https://www.gamingdeputy.com/france/gta-6-donner-5000-dollars-lorena/
+- Raul's Next Job: PowerPyx, https://www.powerpyx.com/gta-6-rauls-next-job-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/sinfrontera-national-bank ;
+  Video Games Chronicle, https://www.videogameschronicle.com/guide/gta-6-sinfrontera-national-bank-walkthrough/
+- Heist Planning: PowerPyx, https://www.powerpyx.com/gta-6-heist-planning-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/heist-planning ;
+  DTGRE, https://www.dtgre.com/2026/11/gta-6-heist-planning-stuck-missing-link-andrea-call-fix.html
+- Pay Abe's Fee, both times: PowerPyx, https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough/
+  and https://www.powerpyx.com/gta-6-pay-abes-fee-walkthrough-chapter-5/ ;
+  AllThings.How, https://allthings.how/gta-6-pay-abes-fee/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-pay-abes-fee-guide/ ;
+  Stealthy Gaming, https://stealthygaming.com/gta-6-pay-abes-fee/
+- Blood Sweat and Gear: PowerPyx, https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/blood-sweat-and-gear
+- Call Nate: PowerPyx, https://www.powerpyx.com/gta-6-call-nate-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/cash-injections ;
+  AllThings.How, https://allthings.how/gta-6-cash-injections-walkthrough/ ;
+  Video Games Chronicle, https://www.videogameschronicle.com/guide/gta-6-cash-injections-mission-walkthrough/
+- Nate Will Be in Touch: PowerPyx, https://www.powerpyx.com/gta-6-nate-will-be-in-touch-walkthrough/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-nate-will-be-in-touch-walkthrough-how-to-unlock-power-play/
+- Rafa's Kidnapping: PowerPyx, https://www.powerpyx.com/gta-6-rafas-kidnapping-walkthrough/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-rafas-kidnapping-walkthrough-get-abes-call-and-unlock-childs-play/
+- Heist Plans in Place: PowerPyx, https://www.powerpyx.com/gta-6-heist-plans-in-place-walkthrough/ ;
+  The Click, https://www.theclick.gg/gta-6-heist-plans-in-place-walkthrough/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-heist-plans-in-place-walkthrough-get-nates-airport-heist-call/
+- Tie Up Loose Ends and Call Valentina Back: PowerPyx, https://www.powerpyx.com/gta-6-tie-up-loose-ends-walkthrough/
+  and https://www.powerpyx.com/gta-6-call-valentina-back-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/tie-up-loose-ends ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-call-valentina-back-guide/ ;
+  XboxPlay, https://xboxplay.games/gta-6/gta-6-should-you-call-valentina-back-choice-guide-77631
+- Honest Abe: PowerPyx, https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/honest-abe ;
+  AllThings.How, https://allthings.how/gta-6-honest-abe-walkthrough/
+- Unfinished Business: PowerPyx, https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/unfinished-business ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-unfinished-business-walkthrough-can-you-finish-without-2-million/
+- A task that only waits for a call stands before the mission that the call opens. The game calls both
+  payments Pay Abe's Fee. The amount in the name is ours, to keep the two apart.
 
 Where no mission-specific tip was reliably sourced, `best_way` in
 `data/missions.json` contains general chapter prep and says so.
@@ -295,6 +352,7 @@ https://www.gtabase.com/gta-6/missions/ . VI Field Guide
 | It's a Date! | Heavy Lifting | PowerPyx, GTABase, VI Field Guide, NoobFeed |
 | Pool Day | Another Life | PowerPyx, GTABase, Magic Game World, NoobFeed |
 | Bad Driver! | Party Hard | PowerPyx, GTABase, VI Field Guide, Read Dork |
+| Dre'Quan's Gift | Photo/Shoot, by a text some days later | PowerPyx, AllThings.How, The Click, Magic Game World |
 | This Is a Free Call From… | unknown, the guides disagree | see below |
 | House repairs | Gone Fishing | Video Games Chronicle, GTABase, FinalBoss |
 | Magazines at Jason's house | Gone Fishing, which opens the house | Read Dork, VI Field Guide |
@@ -306,6 +364,10 @@ https://www.gtabase.com/gta-6/missions/ . VI Field Guide
 
 Pages that are not linked above:
 
+- Dre'Quan's Gift: https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/ ,
+  https://allthings.how/gta-6-drequans-gift/ , https://www.theclick.gg/gta-6-drequans-gift/ ,
+  https://www.magicgameworld.com/gta-6-drequans-gift-bike-location/ . The page gets every source in
+  `data/items.json` at once, so a source with the name of a later entry in its link stays out of that file.
 - TechWiser: https://techwiser.com/gta-6-chapter-1-guide-walkthrough/
 - Games.gg: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-ring-the-bell-mission-cal-rusty-anchor-rewards/
 - NoobFeed: https://www.noobfeed.com/articles/gta-6-lucias-optional-missions-chapter-4 ,
@@ -527,6 +589,20 @@ When the weapons open:
   GamingProMax). When you pay late, AllThings.How, Ici Leonida and GamingProMax have $1,500.
 - Paying the motel bill: before Checking Out (ScreenRant, A90skid, GameRiv) vs. no deadline in the
   others. No guide says that an unpaid bill blocks Checking Out.
+- Take Care of Jason and Prepare for Vice City: main missions (PowerPyx, GTABase) vs. not in the lists
+  with 91 main missions.
+- The $15,000 for Checking Out: only the BuckMe balance counts (AllThings.How, with its own screenshots).
+  PowerPyx, GTABase and Magic Game World only advise you to bank the cash.
+- Story tasks of Chapters 3 to 5: main missions in PowerPyx. GTABase lists seven of them and leaves out
+  the tasks that only wait for a call, except Tie Up Loose Ends. GTA Wiki lists Blood Sweat and Gear and Honest Abe.
+- Paying Lorena: needed for the story (PowerPyx, GTABase) vs. a player in the GTABase comments who
+  finished without it. It raises the relationship (Gamingdeputy) vs. no reward (PowerPyx).
+- Call Nate: after Amateur Hour (PowerPyx, GTABase) vs. after Blood Sweat and Gear (AllThings.How). The
+  list here has Cash Injections before Amateur Hour, as GTABase does.
+- Child's Play before Power Play (PowerPyx, Magic Game World) vs. after it (GTABase, and the list here).
+- Who can pay Lorena the second time: Jason or Lucia (PowerPyx) vs. a task for Lucia (AllThings.How).
+- The price for KD's SFB 1000 is $3,135 on its map card and $7,975 or $7,850 at the Pay 'n' Spray
+  (AllThings.How, The Click), so the data has none.
 - Ambulance Chaser is gone after Slam Dunk (RankedBoost, GTABoss, The Droid Guy, and ScreenRant as a
   deadline). PowerPyx and Video Games Chronicle name no deadline.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
