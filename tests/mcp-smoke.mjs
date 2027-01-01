@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Scripted JSON-RPC exchange against mcp/server.mjs: initialize, tools/list,
-// next_up at fresh 0%, next_up mid-game, mark_done/mark_undone on a temp file.
+// Scripted JSON-RPC exchange with mcp/server.mjs on a temporary save: initialize, tools/list,
+// next_up at 0% and in the middle of the game, mark_done and mark_undone.
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -46,15 +46,15 @@ check(["list_missions", "get_warnings", "next_up", "mark_done", "mark_undone", "
   .every(n => names.includes(n)), `tools/list still has the 8 original tools (${names.join(", ")})`);
 
 const fresh = await tool("next_up", {});
-check(fresh.progress.mainDone === 0 && fresh.progress.percent === 0, "next_up with no progress = 0%");
-check(fresh.next.name === "Prologue", `fresh next mission is Prologue (got ${fresh.next?.name})`);
-check(fresh.nearestGate.id === "ch1-tourist-trap", "fresh nearest gate is Tourist Trap");
+check(fresh.progress.mainDone === 0 && fresh.progress.percent === 0, "next_up without progress says 0%");
+check(fresh.next.name === "Prologue", `without progress, the next mission is Prologue (got ${fresh.next?.name})`);
+check(fresh.nearestGate.id === "ch1-tourist-trap", "without progress, the nearest gate is Tourist Trap");
 
 const mid = await tool("next_up", { last_completed: "Building a Life" });
-check(mid.next.name === "Day Release", `after Building a Life, next main is Day Release (got ${mid.next?.name})`);
+check(mid.next.name === "Day Release", `after Building a Life, the next main mission is Day Release (got ${mid.next?.name})`);
 check(mid.nearestGate.id === "ch1-tourist-trap" && mid.nearestGate.mainMissionsAway === 4,
-  `Tourist Trap gate 4 main missions away (got ${mid.nearestGate?.mainMissionsAway})`);
-check(mid.nearestGate.checklist.some(c => c.text.includes("$5,000")), "gate checklist includes $5,000 Family Savings");
+  `the Tourist Trap gate is 4 main missions away (got ${mid.nearestGate?.mainMissionsAway})`);
+check(mid.nearestGate.checklist.some(c => c.text.includes("$5,000")), "the gate checklist has the $5,000 for Family Savings");
 
 const warnings = await tool("get_warnings", { chapter: 4 });
 check(warnings.count === 2, `chapter 4 has 2 gates (got ${warnings.count})`);
@@ -69,13 +69,13 @@ await tool("mark_undone", { mission: "Gear Up" });
 saved = JSON.parse(readFileSync(progress, "utf8"));
 check(saved.done.length === 2 && !saved.done.includes("gear-up"), "mark_undone removed Gear Up");
 
-check(Array.isArray(mid.next.best_way) && mid.next.best_way.length > 0, "next_up includes best_way for next mission");
+check(Array.isArray(mid.next.best_way) && mid.next.best_way.length > 0, "next_up has the best_way tips of the next mission");
 const added = await tool("add_marker", { type: "Safehouse", label: "Test pin", x: 500, y: 250, mission_id: "tourist-trap" });
 check(added.marker.x === 500 && added.count === 1, "add_marker writes the shared save");
 const markers = await tool("list_markers", { type: "Safehouse" });
 check(markers.count === 1 && markers.markers[0].label === "Test pin", "list_markers filters by type");
 const hist = await tool("get_progress_history", {});
-check(Array.isArray(hist.history), "get_progress_history returns history array");
+check(Array.isArray(hist.history), "get_progress_history returns a list");
 
 server.stdin.end(); server.kill();
 console.log(fail ? `\n${fail} check(s) failed` : "\nAll MCP checks passed");

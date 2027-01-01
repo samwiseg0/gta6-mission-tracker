@@ -1,19 +1,19 @@
 # GTA 6 Mission Tracker
 
-A spoiler-light tracker for *Grand Theft Auto VI*: story missions, side content, the
-100% list, the trophies and the best ending, what is still to do, and — the important part — **warnings before each
-chapter advancement**, so you do not cross a point of no return and lose money,
-side jobs, or one-time items without knowing.
+A spoiler-light tracker for *Grand Theft Auto VI*. It lists the story missions, the side
+content, the 100% list and the trophies, and shows what is still to do. It also shows whether
+you are on track for the best ending. Most of all, the tracker **warns you before each point of
+no return**, so you do not lose money, side jobs or one-time items without knowing.
 
 One small server runs on your own computer and serves three things from one save:
 
-1. **A web page** that works on a phone next to the TV. Next Up is the home screen.
+1. **A web page** that works on a phone next to the TV.
 2. **A REST API**, described in [`openapi.json`](openapi.json).
-3. **An MCP server** for AI clients, so an agent can record what you tell it.
+3. **An MCP server**, so an AI client can read your save and record what you tell it.
 
 A change made in one place shows up in the others. An open page updates on its
-own within about a second. There is nothing to install besides Node, no build
-step, no telemetry, and it works without internet. Everyone starts at **0%**.
+own within about a second. You only install Node. There is no build step and no
+telemetry, and the tracker works without internet. Everyone starts at **0%**.
 
 ## Setup
 
@@ -35,14 +35,15 @@ Open <http://localhost:4646>. Only this computer can reach the page.
 
 With `npm start`, put `--` before the options, as in `npm start -- --port 5000`.
 
-The page has six tabs. **Next Up** shows the next mission, how to prepare for it,
-what closes when you start it and what closes soon after. When a point of no
-return comes next, a full-screen checklist opens first. **Missions** has four
-lists: Story, Side, 100% and Trophies. Its search looks through all of them, by
-name, by the label the game map shows, or by the place a card is in. **Log** is a
-checklist of vehicles and animals. **Ending** shows whether you are on track for the
-best ending. **Warnings** shows what each point of no return costs you. **More** has
-export, import, progress history, photos and map markers.
+The page has six tabs. **Next Up** opens first. It shows the next mission, how to
+prepare for it, what closes when you start it and what closes soon after. Once
+something closes, you cannot do it anymore. When a point of no return comes next, a
+full-screen checklist opens first. **Missions** has four lists: Story, Side, 100% and
+Trophies. The search looks through all of them, by name, by the label the game map
+shows, or by the place a card is in. **Log** is a checklist of vehicles and animals.
+**Ending** shows whether you are on track for the best ending. **Warnings** shows what
+each point of no return costs you. **More** has export, import, progress history,
+photos and map markers.
 
 ## Use it on your phone
 
@@ -51,9 +52,9 @@ export, import, progress history, photos and map markers.
    Open the one with your network address on your phone.
 3. The phone stays signed in after that.
 
-Every request in this mode needs the token, also from the same computer. The
-token is made the first time you use `--lan` and stays in `.lan-token` next to
-your save. To sign every device out, stop the server, delete that file and start
+Every request in this mode needs the token, even from the same computer. The first
+start with `--lan` creates the token and saves it in `.lan-token` next to your save.
+To sign every device out, stop the server, delete that file and start the server
 again. When the server does not run in a terminal, it prints the path of that
 file instead of the token.
 
@@ -63,7 +64,7 @@ port to the internet.
 ## Use it with an AI client
 
 `mcp/server.mjs` is an MCP server without dependencies. It reads and writes the
-same save as the page, and the web server does not have to run. Change the path
+same save as the page, and it also works when the web server is off. Change the path
 in these examples to your folder.
 
 Claude Code:
@@ -93,8 +94,8 @@ command = "node"
 args = ["/path/to/gta6-mission-tracker/mcp/server.mjs"]
 ```
 
-If the web server uses `--progress` or `GTA6_PROGRESS`, give the MCP server the
-same one. Otherwise each has its own save.
+If you start the web server with `--progress` or `GTA6_PROGRESS`, give the MCP server
+the same path. Otherwise each server has its own save.
 
 | Tool | What it does |
 |---|---|
@@ -107,34 +108,34 @@ same one. Otherwise each has its own save.
 | `log_vehicle`, `log_animal` | Record a scanned vehicle or a studied animal. Only the name is required. |
 | `get_progress_history`, `list_markers`, `add_marker` | Progress photos and map markers |
 
-Then ask things like "what do I do next, and will I miss anything?" or "I scanned
-a Coquette by the marina" or "stick ups, 12 so far" or "which cards are still open
-in Key Lento?". When a name fits several entries, the tool returns the candidates and
-saves nothing. For example, several missions show on the map as "Meet Brian".
+Then ask things like "what do I do next, and will I miss anything?" or "which cards are
+still open in Key Lento?". You can also tell it "I scanned a Coquette by the marina" or
+"stick ups, 12 so far". When a name fits several entries, the tool lists them and saves
+nothing. For example, several missions show on the map as "Meet Brian".
 
 [`AGENTS.md`](AGENTS.md) tells an AI client how to answer, including the spoiler
 rules.
 
 ## Log vehicles and animals
 
-The Log tab lists all 277 base models, 281 Standout vehicles and 255 animals that
-guides name. Tick what the game shows as discovered. The lists follow the order of
+The Log tab has all 277 base models, 281 Standout vehicles and 255 animals that
+guides list. Tick what the game shows as discovered. The lists follow the order of
 the game's own Progress screens, so you can go through both side by side. The
 search looks through every group.
 
 In the game, hold D-pad Up and press R1 to scan a vehicle with WAiNK. Guides say
 100% needs 200 of the base models and 100 of the animals. Standouts have their own
-list and do not count. Driving a vehicle also logs it in the game, and Edit has a
-tick for that.
+list and do not count. Driving a vehicle also logs it in the game, and you can tick
+that under Edit.
 
-You can log a name the list does not have. The entry stays yours, with the tag
+You can log a name the list does not have. The entry stays in your log, with the tag
 "Unverified, my own entry". The page asks whether a vehicle like that is a base
 model or a Standout, and counts it once you say.
 
 ## Collectible cards
 
 Missions > Side > Collectibles has the 18 card sets. Open Cards under a set to see
-each of its cards with the region, the place and what you need to get there, such as
+its cards. Each card shows the region, the place and what you need to get there, such as
 a boat. Tick a card when you pick it up, and the count of its set goes up by one.
 Search for a place, such as Key Lento, to see every card there.
 
@@ -159,9 +160,9 @@ confirm it.
 
 ## Stealth, unique weapons and treasure
 
-The details of a Chapter 1 mission say whether you can do it quietly, which fight
-always happens and one tip. You can tick "I was not detected". Later missions have
-no stealth notes yet.
+The details of a Chapter 1 mission say whether you can do the mission quietly and
+which fight always happens, and give one tip. You can tick "I was not detected". Later
+missions have no stealth notes yet.
 
 Missions > Side also lists the 130 unique weapons, with the ones in Chapter 1
 first, and Kenton's seven treasure sets. The doubloons at the Island Dreams wreck
@@ -169,10 +170,10 @@ are a line of their own, because they are not one of the seven sets.
 
 ## Side content, 100% and trophies
 
-An item is either a tick or a count. On the 100% list, type the number the game
-shows. Some lines also count by themselves: base models from the vehicle log,
-stunts from stunt jumps and the other stunt types, and so on. Details on each
-line says how much was logged and how much was typed.
+You tick an item or you count it. On the 100% list, type the number the game
+shows. Some lines also count by themselves. For example, base models come from the
+vehicle log, and stunts come from stunt jumps and the other stunt types. Details on
+each line shows how much was logged and how much was typed.
 
 Trophies are a separate list, because their targets differ. One trophy asks for
 100 vehicles while the 100% list asks for 200 base models.
@@ -180,9 +181,9 @@ Trophies are a separate list, because their targets differ. One trophy asks for
 Every item shows its sources and how sure they are:
 
 - No tag: two or more guides agree.
-- Unverified: only one guide has it.
-- Guides differ: the guides give different numbers. Details shows each one, and
-  the target is the higher number.
+- Unverified: only one guide has the item.
+- Guides differ: the guides give different numbers. Details shows each number, and
+  the target is the higher one.
 
 "Can be missed" and "counts toward 100%" are separate facts. Guides say nothing on
 the 100% list can be missed for good, while many one-time pickups can be missed
@@ -195,7 +196,7 @@ shows. An AI client can then read a Progress screen or your balances from the
 picture. It should show you what it read before it saves anything.
 
 Only this script needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) and
-[ffmpeg](https://ffmpeg.org). Put the name of your channel in a file named `.env`
+[ffmpeg](https://ffmpeg.org). Put the name of your channel in a file called `.env`
 in the project folder:
 
 ```sh
@@ -222,60 +223,62 @@ waits up to two minutes for the ad to end.
 Everything is in one file, `progress.json`. Copy that file, or use Export on the
 More tab. Import takes an export, an older `progress.json` or a `markers.json`.
 
-- Replace swaps your whole save for the file. The server first keeps a copy named
+- Replace swaps your whole save for the file. The server first keeps a copy called
   `progress.backup-<time>.json`.
 - Add only adds what the file has and your save does not.
 
-Reset keeps the same kind of copy. Git ignores the save, its backups, the token, `.env` and the captures.
+Reset keeps the same kind of copy. Git ignores the save, the backups, the token, `.env` and the captures.
 
-An older `progress.json` in the project folder works as it is. A `markers.json`
-next to it moves into the save the next time the tracker runs, and the old file
-stays as `markers.imported-<time>.json`. If you used the older page that kept its
+An older `progress.json` in the project folder works as it is. The tracker moves a
+`markers.json` next to it into the save the next time it runs, and keeps the old file
+as `markers.imported-<time>.json`. If you used the older page that kept its
 progress in the browser, export it there and import the file here.
 
 ## Photos and map
 
 On the More tab you can keep a photo of your save screen next to the numbers you
-type, and drop pins on a photo of the map. Photos stay in that browser. The app
+type. You can also put markers on a photo of the map. Photos stay in that browser. The tracker
 does not read them. You can also give the photo to your AI client, which should
 show you what it read before it saves anything.
 
-Save slots, money and pacing are in
+For tips on save slots, money and pacing, see
 [`docs/best-way-to-play.md`](docs/best-way-to-play.md).
 
 ## Data
 
-- `data/missions.json` — every story mission in order: 91 main missions across
-  5 chapters (22 / 11 / 26 / 25 / 7, Prologue included in Chapter 1), plus
-  optional story missions and short story tasks flagged `countsAsMain: false`.
-- `data/warnings.json` — the chapter gates: trigger, what is lost/kept,
-  pre-flight checklist, missables with deadlines, and where guides disagree.
-- `data/items.json` — side missions, Strangers & Freaks, random events, one-time
+- `data/missions.json` has every story mission in order. There are 91 main missions
+  across 5 chapters (22 / 11 / 26 / 25 / 7, with Prologue in Chapter 1). Optional
+  story missions and short story tasks have the flag `countsAsMain: false`.
+- `data/warnings.json` has the chapter gates, the points in the story where you lose
+  something. Each gate has its trigger, what you lose and keep, a checklist, what you
+  can miss and by when, and where guides disagree.
+- `data/items.json` has the side missions, Strangers & Freaks, random events, one-time
   pickups, collectibles, stunts, unique weapons, treasure, the 35 lines of the 100%
   list and 55 trophies, each with its sources and confidence.
-- `data/cards.json` — the 480 collectible cards with set, color, region, location,
+- `data/cards.json` has the 480 collectible cards with set, color, region, location,
   sources and confidence.
-- `data/vehicles.json` and `data/animals.json` — the lists behind the Log tab.
-- `data/ending.json` — what the best ending needs, with sources. The part named
+- `data/vehicles.json` and `data/animals.json` have the lists on the Log tab.
+- `data/ending.json` has what the best ending needs, with sources. The part called
   `finale` spoils the end of the story.
-- `data/data.js` — generated from the mission and warning JSON. After editing JSON, run
+- `data/data.js` is generated from the mission and warning JSON. After you edit JSON, run
   `node scripts/sync-data.mjs`.
 
-**Count caveat:** Rockstar has not published an official mission count. 91 is
-the main-mission count reported by PC Gamer, Game Rant, Dexerto, GamesFuze and
-Red Bull. Guides reporting 93/94 add optional story missions; 101/109/122 add
-short story tasks. All of those entries are in the data, flagged, so the totals
-reconcile. Sources and access dates: `SOURCES.md`. Mission order can vary
-slightly where several missions are open at once; known disagreements (e.g.
-Building a Life vs. Day Release order, the Chapter 5 gate name) are noted in
-the data rather than hidden.
+Rockstar has not published an official mission count. PC Gamer, Game Rant, Dexerto,
+GamesFuze and Red Bull report 91 main missions. Guides that report 93 or 94 add
+optional story missions. Guides that report 101, 109 or 122 add short story tasks. The
+data has all of those entries with a flag, so the totals add up. Sources and access
+dates are in `SOURCES.md`.
+
+The mission order can vary slightly where several missions are open at once. The data
+notes where guides disagree, such as on the order of Building a Life and Day Release
+and on the gate of Chapter 5.
 
 ## Spoiler policy
 
-Mission names and mechanical warnings only — what you lose, what to bank, what
-expires when. No plot summaries and no character fates. The only ending details are
-the finale choices, and nothing shows them until you ask for them. If you
-contribute data, keep it that way (see `AGENTS.md`).
+The tracker shows only mission names and mechanical warnings, which say what you lose,
+what to bank and what closes when. There are no plot summaries and no character fates.
+The only ending details are the finale choices, and nothing shows them until you ask for
+them. If you contribute data, follow the spoiler rules in `AGENTS.md`.
 
 Names from chapters you have not reached are hidden in the page, the API
 and MCP. A setting on the More tab shows them, and so does `spoilers` in one API
@@ -283,10 +286,10 @@ or MCP call. That setting does not show the finale choices.
 
 ## Contributing
 
-Corrections are welcome, especially mission order/names and gate deadlines as
-guides settle. Edit the JSON in `data/`, run `node scripts/sync-data.mjs` and
-`npm test`, and cite your source in `SOURCES.md` with the access date. Please
-do not add plot details or game assets (screenshots, logos, audio).
+Corrections are welcome, especially to the mission order, the mission names and the
+gate deadlines, as guides agree on them. Edit the JSON in `data/`, run
+`node scripts/sync-data.mjs` and `npm test`, and cite your source in `SOURCES.md` with
+the access date. Please do not add plot details or game assets (screenshots, logos, audio).
 
 ## Tests
 
@@ -298,10 +301,10 @@ npm test   # data checks, MCP smoke test, server tests and capture tests
 
 Unofficial fan project. Not affiliated with, endorsed by, or connected to
 Rockstar Games or Take-Two Interactive. Grand Theft Auto is a trademark of
-Take-Two Interactive. This repo contains no game assets — only mission names
-and factual gameplay information. Data is compiled from public guides (see
-`SOURCES.md`) and may contain errors; keep a manual save before each gate.
+Take-Two Interactive. This repo contains no game assets. It has only mission names
+and factual gameplay information. The data comes from public guides (see
+`SOURCES.md`) and may contain errors, so keep a manual save before each gate.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT, see `LICENSE`.

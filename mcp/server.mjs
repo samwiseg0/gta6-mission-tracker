@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * GTA 6 Mission Tracker — MCP server (stdio, zero dependencies).
+ * MCP server for the GTA 6 Mission Tracker (stdio, no dependencies).
  *
- * Implements the Model Context Protocol JSON-RPC 2.0 handshake by hand:
- * newline-delimited JSON on stdin/stdout. Tools:
+ * The server speaks the Model Context Protocol, JSON-RPC 2.0 with one JSON message per
+ * line on stdin and stdout. Tools:
  *   list_missions  filter missions by chapter / status / search
- *   get_warnings   chapter gates with checklists and missables
+ *   get_warnings   chapter gates with their checklists and what can be missed
  *   next_up        next missions, what they close, open side content and the
  *                  nearest gate, from the shared save, a progress object or
  *                  a last-completed mission name/id
@@ -22,8 +22,8 @@
  *   log_choice     a story choice and its effect
  *   whats_missable what closes from here, and which mission closes it
  *
- * The save is the same file the web server uses: $GTA6_PROGRESS, else
- * --progress <path>, else ./progress.json in the repo root.
+ * The save is the same file the web server uses. The path comes from $GTA6_PROGRESS,
+ * then --progress <path>, then progress.json in the repo root.
  * Format: docs/progress-format.md.
  * Spoiler policy: mission names and mechanical warnings only. The finale
  * choices only come back from set_status with spoilers: true.
@@ -39,7 +39,7 @@ const spoilers = { type: "boolean", default: false,
 
 const TOOLS = [
   { name: "list_missions",
-    description: "List GTA VI story missions in order. Optional filters: chapter (1-5), status (done|todo), search text, main_only (default true). Status comes from the shared save unless progress or last_completed is given. Names from later chapters are hidden.",
+    description: "List GTA VI story missions in order. You can filter by chapter (1-5), status (done|todo), search text and main_only (default true). Status comes from the shared save unless you give progress or last_completed. Names from later chapters are hidden.",
     inputSchema: { type: "object", properties: {
       chapter: { type: "integer", minimum: 1, maximum: 5 },
       status: { type: "string", enum: ["done", "todo"] },
@@ -51,14 +51,14 @@ const TOOLS = [
       spoilers,
     } } },
   { name: "get_warnings",
-    description: "Chapter-advancement warnings (points of no return): trigger, what is lost/kept, pre-flight checklist, missables with deadlines. Optional filter: chapter or gate id.",
+    description: "List the points of no return, called gates. Each gate has its trigger, what the player loses and keeps, a checklist, and what the player can miss with the deadlines. You can filter by chapter or gate id.",
     inputSchema: { type: "object", properties: {
       chapter: { type: "integer", minimum: 1, maximum: 5 },
-      gate: { type: "string", description: "Gate id, e.g. ch1-tourist-trap" },
+      gate: { type: "string", description: "Gate id, such as ch1-tourist-trap" },
       spoilers,
     } } },
   { name: "next_up",
-    description: "Answer 'what do I do next, and will I miss anything?'. Returns the next missions, a warning, closesNext (undone things that starting the next mission closes), closesSoon (later deadlines, with how many missions away), alsoOpen (side content without a deadline), a progress summary and the nearest chapter gate with its checklist. Tell the user about closesNext before anything else. An item with available false is not open yet: say what opensAfter names. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown. Uses the shared save, which starts at 0%, unless progress or last_completed is given.",
+    description: "Answer 'what do I do next, and will I miss anything?'. Returns the next missions, a warning, closesNext (undone things that starting the next mission closes), closesSoon (later deadlines, with how many missions away), alsoOpen (side content without a deadline), a progress summary and the nearest chapter gate with its checklist. Tell the user about closesNext before anything else. An item with available false is not open yet. Tell the user what opensAfter shows. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown. The answer comes from the shared save, which starts at 0%, unless you give progress or last_completed.",
     inputSchema: { type: "object", properties: {
       last_completed: { type: "string" },
       progress: { type: "object" },
@@ -68,7 +68,7 @@ const TOOLS = [
       spoilers,
     } } },
   { name: "list_items",
-    description: "List missions, side missions, Strangers & Freaks, random events, one-time pickups, unique weapons (weapon), Kenton's dive sites (treasure), collectibles, stunts, 100% requirements and trophies, with progress, deadline, sources and confidence. Trophies and 100% requirements are separate categories, because their targets differ. The 480 collectible cards are the category card, with the set, region, location and needs (a locked door, a boat) of each. They only come along with a set, region, search or that category. For the cards near the user, send category card, status todo and the region. For the guns the user can get now, send category weapon and available true, and add gold true for the gold ones. Names from later chapters are hidden.",
+    description: "List missions, side missions, Strangers & Freaks, random events, one-time pickups, unique weapons (weapon), Kenton's dive sites (treasure), collectibles, stunts, 100% requirements and trophies, with progress, deadline, sources and confidence. Trophies and 100% requirements are separate categories, because their targets differ. The 480 collectible cards are the category card. Each card has its set, region, location and needs (a locked door, a boat). Cards only come back when you give a set, a region, a search or that category. For the cards near the user, send category card, status todo and the region. For the guns the user can get now, send category weapon and available true, and add gold true for the gold ones. Names from later chapters are hidden.",
     inputSchema: { type: "object", properties: {
       search: { type: "string", description: "Words from the name or the map label. For a card also the color, the set and the number" },
       set: { type: "string", description: "Only the cards of this set, by name or id, such as Pounders" },
@@ -79,17 +79,17 @@ const TOOLS = [
       region: { type: "string", description: "Part of the region, such as Key Lento, Keys, Grassrivers or Vice City" }, limit: { type: "integer", minimum: 1, maximum: 480, default: 25 }, spoilers,
     } } },
   { name: "mark_done",
-    description: "Mark a mission, a collectible card or any other item done in the shared save, by name, map label or id. A card takes its color and set too, such as Laki Maivia bronze, and raises the count of its set. For an item with a target, count sets the number the game shows (12 of 50, or dollars) and add raises it. Without either, the item is complete. Set up_to_here=true to also mark every mission before it. If the name fits several entries, nothing is saved and the candidates come back: ask the user which one. An answer that a set has cards without a name also saves nothing: ask whether this card was already counted, then send already_counted. nowClosed lists undone things the mission closed: ask whether the user did them.",
+    description: "Mark a mission, a collectible card or any other item done in the shared save, by name, map label or id. A card takes its color and set too, such as Laki Maivia bronze, and raises the count of its set. For an item with a target, count sets the number the game shows (12 of 50, or dollars) and add raises it. Without either, the item is complete. Set up_to_here=true to also mark every mission before it. If the name fits several entries, nothing is saved and the candidates come back. Ask the user which one they mean. An answer that a set has cards without a name also saves nothing. Ask whether this card was already counted, then send already_counted. nowClosed lists undone things the mission closed. Ask whether the user did them.",
     inputSchema: { type: "object", properties: {
       mission: { type: "string", description: "Name, map label or id of a mission or item" },
       item: { type: "string", description: "Same as mission" },
       count: { type: "integer", minimum: 0, description: "The total so far, as the game shows it" },
       add: { type: "integer", description: "How many more since the last time" },
-      undetected: { type: "boolean", description: "For a mission: whether the user finished it without being seen. Leave it out if the user did not say." },
+      undetected: { type: "boolean", description: "For a mission: whether the user finished it without being seen. Leave this out if the user did not say." },
       already_counted: { type: "boolean", description: "For a card of a set whose typed count has cards without a name: true when this card is one of them, false when it is new. Ask the user." },
       up_to_here: { type: "boolean", default: false }, spoilers } } },
   { name: "set_status",
-    description: "Record the relationship level, a criminal profile or money, and get the best-ending dashboard: on track or at risk, why, and what is still missing. Send only what the user told you. Without any field it changes nothing and only answers. The thresholds come from fan guides, not from Rockstar: say so. If a profile has an alarm, tell the user first.",
+    description: "Record the relationship level, a criminal profile or money, and get the best-ending dashboard: on track or at risk, why, and what is still missing. Send only what the user told you. Without any field the tool changes nothing and only answers. Tell the user that the targets come from fan guides, not from Rockstar. If a profile has an alarm, tell the user that first.",
     inputSchema: { type: "object", properties: {
       relationship: { type: ["integer", "string"], description: `1 to 4, or a name: ${LEVELS.relationship.join(", ")}` },
       jason: { type: "string", enum: LEVELS.profile, description: "Jason's criminal profile" },
@@ -105,16 +105,16 @@ const TOOLS = [
       effect: { type: "string", description: "Effect on a criminal profile, the relationship or money, if the user saw one" },
       date: { type: "string", description: "YYYY-MM-DD, default today" }, id: { type: "string", description: "Id of a choice to correct" }, spoilers } } },
   { name: "whats_missable",
-    description: "Answer 'what can I still miss?'. From where the user is, returns closesNext (closes with the next mission), closesSoon (later, with closedBy and missionsAway), noKnownDeadline, and what is left on the nearest checklist. Lead with closesNext. An item with available false is not open yet: say what opensAfter names. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown.",
+    description: "Answer 'what can I still miss?'. From where the user is, returns closesNext (closes with the next mission), closesSoon (later, with closedBy and missionsAway), noKnownDeadline, and what is left on the nearest checklist. Lead with closesNext. An item with available false is not open yet. Tell the user what opensAfter shows. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown.",
     inputSchema: { type: "object", properties: { last_completed: { type: "string", description: "Answer from this mission instead of the save" }, spoilers } } },
   { name: "get_progress_history",
-    description: "Progress history entries (date, game percent, last mission, checking/cash) from the shared save, oldest first.",
+    description: "List the progress history from the shared save, oldest first. Each entry has the date, the game percent, the last mission, checking and cash.",
     inputSchema: { type: "object", properties: {} } },
   { name: "list_markers",
-    description: "Map markers charted by the user (type, label, note, linked mission id, normalized 0-1000 x/y). Optional filter by type.",
+    description: "List the map markers the user added. Each one has type, label, note, linked mission id, and x and y from 0 to 1000. You can filter by type.",
     inputSchema: { type: "object", properties: { type: { type: "string" } } } },
   { name: "add_marker",
-    description: "Add a map marker to the shared save. x/y are normalized 0-1000 coordinates on the user's map photo. Confirm coordinates/label with the user before adding pins read from a photo.",
+    description: "Add a map marker to the shared save. x and y are the place on the user's map photo, from 0 to 1000. When you read a marker from a photo, confirm its place and label with the user before you add it.",
     inputSchema: { type: "object", required: ["type", "label", "x", "y"], properties: {
       type: { type: "string", enum: MARKER_TYPES },
       label: { type: "string" }, note: { type: "string" },
@@ -127,7 +127,7 @@ const TOOLS = [
       mission: { type: "string", description: "Name, map label or id of a mission or item" },
       item: { type: "string", description: "Same as mission" }, spoilers } } },
   { name: "log_vehicle",
-    description: "Log a vehicle the user scanned with the WAiNK app or drove. Only name is required. Logging the same name again adds details. The tracker knows 277 base models and 281 Standouts, so class and type fill in by themselves. couldBe lists the vehicles a short name can mean: ask which one if it matters. confidence unverified means the name is in no list: check the spelling with the user. The answer lists what is still missing and the count toward 200 base models. Standouts do not count. Do not guess isBaseModel: leave it out if the user did not say. WAiNK locations are a different requirement and do not belong here.",
+    description: "Log a vehicle the user scanned with the WAiNK app or drove. Only name is required. Logging the same name again adds details. The tracker knows 277 base models and 281 Standouts, so class and type fill in by themselves. couldBe lists the vehicles a short name can mean. Ask which one if it matters. confidence unverified means that no list has the name. Check the spelling with the user. The answer lists what is still missing and the count toward 200 base models. Standouts do not count. Do not guess isBaseModel. Leave it out if the user did not say. WAiNK locations are a different requirement and do not belong here.",
     inputSchema: { type: "object", required: ["name"], properties: {
       name: { type: "string" }, class: { type: "string", enum: VEHICLE_CLASSES },
       isBaseModel: { type: "boolean", description: "true for a base model, false for a Standout vehicle" },
@@ -137,7 +137,7 @@ const TOOLS = [
       whereFound: { type: "string" }, notes: { type: "string" },
       id: { type: "string", description: "Id of an entry to correct, for example to change its name or type" } } } },
   { name: "log_animal",
-    description: "Log an animal the user studied. Only name is required. Logging the same name again adds details. The tracker knows 255 animals, so the group fills in by itself. An animal in no list is kept and has confidence unverified. The answer lists what is still missing and the count toward 100 animals.",
+    description: "Log an animal the user studied. Only name is required. Logging the same name again adds details. The tracker knows 255 animals, so the group fills in by itself. An animal that no list has still goes in the log, with confidence unverified. The answer lists what is still missing and the count toward 100 animals.",
     inputSchema: { type: "object", required: ["name"], properties: {
       name: { type: "string" }, group: { type: "string", enum: ANIMAL_GROUPS },
       studied: { type: "boolean", default: true }, region: { type: "string" }, habitat: { type: "string" },

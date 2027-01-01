@@ -1,8 +1,8 @@
 ---
-description: GTA 6 Mission Tracker — follow AGENTS.md
+description: GTA 6 Mission Tracker, follow AGENTS.md
 alwaysApply: true
 ---
 
-Read and follow `AGENTS.md` in the repo root — it is the single source of
-truth for AI clients (data map, spoiler rules, answering from a user's
-progress, photo confirm-before-apply, update/test rules).
+Read and follow `AGENTS.md` in the repo root. It has all the rules for AI clients:
+the data map, the spoiler rules, how to answer from a user's progress, how to confirm
+a photo before you save it, and the rules for updates and tests.

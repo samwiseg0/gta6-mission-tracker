@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "game": "Grand Theft Auto VI",
   "updated": "2027-01-01",
-  "countBasis": "91 main story missions (22/11/26/25/7 by chapter, Prologue counts as Chapter 1 mission 1), the count reported by PC Gamer, Game Rant, Dexerto, GamesFuze and Red Bull. Optional story missions and short story tasks are included with countsAsMain=false, which is why other guides report 93, 94, 101, 109 or 122. See SOURCES.md.",
+  "countBasis": "The story has 91 main missions (22/11/26/25/7 by chapter, with Prologue as mission 1 of Chapter 1). PC Gamer, Game Rant, Dexerto, GamesFuze and Red Bull report this count. Optional story missions and short story tasks have countsAsMain=false. Guides that count them too report 93, 94, 101, 109 or 122. See SOURCES.md.",
   "spoilerPolicy": "Mission names and mechanical warnings only. No plot summaries, no endings.",
   "chapters": [
     {
@@ -36,7 +36,7 @@
       "mainMissions": 7
     }
   ],
-  "bestWayBasis": "best_way entries combine sourced mechanical tips for gate/heist/missable missions with honest general chapter prep where no mission-specific tip is reliably sourced. Entries that say so are general prep, not invented mission detail. See SOURCES.md.",
+  "bestWayBasis": "best_way has mechanical tips from guides for the gates, the heists and the missions where you can miss something. Where no guide has a reliable tip for a mission, the entry is general prep for the chapter and says so. See SOURCES.md.",
   "sources": {
     "powerpyx-walkthrough": {
       "title": "PowerPyx, GTA 6 Full Walkthrough",
@@ -84,8 +84,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "This is an introduction sequence — follow the prompts; there is nothing to prepare or miss that guides flag.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is an introduction, so follow the prompts. Guides list nothing to prepare and nothing you can miss.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ]
     },
     {
@@ -102,9 +102,9 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Grab the cash in the red-and-white trailer before boarding the seaplane (one-time pickup).",
-        "Afterwards, Paradise Taxi becomes available for fast travel around the Keys.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "Take the cash in the red and white trailer before you board the seaplane. It is a one-time pickup.",
+        "After this mission, you can use Paradise Taxi for fast travel around the Keys.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "stealthPossible": "partly",
       "forcedCombat": "A brute comes in after you untie Donnie. Fight him with your fists.",
@@ -130,8 +130,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Early Chapter 1 missions (Gear Up, Just a Scratch, Lab Fees, Unwanted Attention, Pipework) can be done in the order you pick them up — order among them does not matter.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "You can play the early missions of Chapter 1 in any order. They are Gear Up, Just a Scratch, Lab Fees, Unwanted Attention and Pipework.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Pick Up Another Gun",
       "stealthPossible": "no",
@@ -156,8 +156,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Flexible-order early mission; do it whenever you pick it up.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "You can play this early mission whenever you pick it up.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Fix Your Car"
     },
@@ -175,8 +175,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Flexible-order early mission; do it whenever you pick it up.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "You can play this early mission whenever you pick it up.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Collect Brian's Rent"
     },
@@ -194,8 +194,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Flexible-order early mission. Brian's money ends up at Hamlet's police impound — guides show retrieving the impound car with WAiNK and releasing the tow hook.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "You can play this early mission whenever you pick it up. Brian's money ends up at the police impound in Hamlet. Guides show how to get the impound car back with WAiNK and release the tow hook.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Go See Cal",
       "stealthPossible": "partly",
@@ -222,8 +222,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Mandy's cigar box, thrown onto her lawn during this mission, may only be available in Chapter 1 — pick it up if you collect.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "Mandy's cigar box ends up on her lawn during this mission. You may only be able to get the box in Chapter 1, so pick it up if you collect things.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Collect Mandy's Rent"
     },
@@ -242,7 +242,7 @@
       "missable": false,
       "best_way": [
         "At the end you can spare or kill Arnold. Guides say sparing him helps keep Jason's profile at Professional, and killing him pushes it to Hardened.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Meet Brian",
       "stealthPossible": "no",
@@ -269,8 +269,8 @@
       "missable": false,
       "best_way": [
         "When the shark comes, switch to the speargun and hit it twice. That saves Dobbs.",
-        "Unlocks scuba diving jobs for Kenton; side dives are a Chapter 1 money source before the chapter gate.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This mission opens scuba diving jobs for Kenton. Side dives are one way to earn money in Chapter 1 before the point of no return.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Work for Kenton"
     },
@@ -288,7 +288,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Meet Cal"
     },
@@ -306,8 +306,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Before this, finish Jason's house repairs and Lucia's homecoming errands (including the $475 necklace at The Siren's Chest) — guides flag them as closing here.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "Before this mission, finish the repairs on Jason's house and Lucia's homecoming errands. One errand is the $475 necklace at The Siren's Chest. Guides say the repairs and the errands close here.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Lucia's Release",
       "stealthPossible": "no",
@@ -334,9 +334,9 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Opens your BuckMe account. Deposit cash at ATMs into checking, then use Buck Yourself to move money into Family Savings — savings is the only money that survives Chapter 1.",
-        "Start building toward the $5,000 Family Savings goal now, not at the gate.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This mission opens your BuckMe account. Deposit cash into checking at an ATM, then use Buck Yourself to move money into Family Savings. Family Savings is the only money you keep after Chapter 1.",
+        "Start to save for the $5,000 goal in Family Savings now.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Set Up Bank Account"
     },
@@ -355,7 +355,7 @@
       "missable": false,
       "best_way": [
         "The package at the jetty is empty. The cocaine is in the shack down the river.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Donnie's Drop",
       "stealthPossible": "yes",
@@ -398,9 +398,9 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "After this, meditate with Lucia on the balcony — Chapter 1 only.",
-        "Short tasks after this (deposit cash / save for the future) point you at the $5,000 Family Savings goal; do them.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "After this mission, meditate with Lucia on the balcony. You can only do that in Chapter 1.",
+        "Do the short tasks after this mission, Deposit Cash Into BuckMe and Save for the Future. They lead you to the $5,000 goal in Family Savings.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Meet Brian",
       "stealthPossible": "no",
@@ -463,9 +463,9 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Building a Life (story task) and Day Release both follow in some order; both must be done before Swamped.",
-        "Before Swamped: sell any loot to Donnie while he still fences. Ring the Bell! (Cal, Rusty Anchor) also closes at Swamped, and opens after Day Release.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "Day Release and the story task Building a Life come next, and guides differ on the order. Finish both before Swamped.",
+        "Sell any loot to Donnie before Swamped, while he still buys it. Ring the Bell! (Cal, Rusty Anchor) opens after Day Release and also closes at Swamped.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Join Donnie On A Job",
       "notes": "Guides disagree on whether Clear Skies comes before or after Day Release. Both must be done before Swamped.",
@@ -492,11 +492,11 @@
       "character": "Jason",
       "gate": null,
       "missable": false,
-      "notes": "Short story task, not counted in the 91 main missions. Guides disagree on whether it comes before or after Day Release; both are required before Swamped. Save files may be named after it.",
+      "notes": "Short story task, not counted in the 91 main missions. Guides disagree on whether it comes before or after Day Release. Both must be done before Swamped. Save files may have its name.",
       "best_way": [
-        "Short, quiet task at Jason's house; no fail state reported and no cash reward. Winning the assembly race does not matter.",
-        "Next: Day Release (order varies by guide). Before Swamped, sell loot to Donnie. Ring the Bell! also closes at Swamped, and opens after Day Release.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is a short, quiet task at Jason's house. No guide reports a way to fail it, and it pays no cash. Winning the assembly race does not matter.",
+        "Day Release comes next, but guides differ on the order. Sell your loot to Donnie before Swamped. Ring the Bell! opens after Day Release and also closes at Swamped.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ]
     },
     {
@@ -514,9 +514,9 @@
       "missable": false,
       "notes": "Guides disagree on whether Clear Skies comes before or after Day Release. Building a Life can also come first. All must be done before Swamped.",
       "best_way": [
-        "Grab Lucia's sunglasses on the yacht (one-time pickup).",
-        "A dress choice here is reported permanent — pick what you want to keep.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "Take Lucia's sunglasses on the yacht. They are a one-time pickup.",
+        "Guides say the dress you choose here is permanent, so pick the one you want to keep.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Meet Mattia & Kat"
     },
@@ -533,12 +533,12 @@
       "character": "Jason",
       "gate": null,
       "missable": false,
-      "notes": "Ring the Bell! and selling to Donnie reportedly close before this mission.",
+      "notes": "Guides say that Ring the Bell! and selling to Donnie close before this mission.",
       "best_way": [
-        "Before starting: Ring the Bell! done and loot sold to Donnie — both reportedly close here.",
-        "Pays about $1,000 (guides). Bank it toward Family Savings.",
+        "Before you start, finish Ring the Bell! and sell your loot to Donnie. Guides say both close here.",
+        "Guides say this mission pays about $1,000. Bank it for Family Savings.",
         "Back home, tell Lucia the news when you get the choice. Guides say it raises the relationship, and silence does not. Some guides put this choice in another mission.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Meet Brian",
       "stealthPossible": "no",
@@ -564,11 +564,11 @@
       "character": "Jason",
       "gate": null,
       "missable": false,
-      "notes": "One-time pickups here: Donnie's H&L .38 revolver and sunglasses (guides).",
+      "notes": "Guides list Donnie's H&L .38 revolver and sunglasses as one-time pickups here.",
       "best_way": [
-        "Take Donnie's H&L .38 revolver from his car and his sunglasses before the car is disposed of — one-time pickups.",
-        "After this only Recalibration stands before the Chapter 1 gate: do your Tourist Trap checklist now (see Warnings).",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "Take Donnie's H&L .38 revolver from his car, and his sunglasses, before the car is gone. Both are one-time pickups.",
+        "After this mission, only Recalibration is left before the point of no return of Chapter 1. Do your checklist for Tourist Trap now (see Warnings).",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Head to Donnie's Trailer",
       "stealthPossible": "yes",
@@ -593,8 +593,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Last free-roam mission of Chapter 1. Before finishing it: manual save in its own slot, $5,000 in Family Savings, rest spent on weapons/clothes, Shirley's errands done, house emptied of collectibles.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is the last mission of Chapter 1 with free roam. Before you finish it, make a manual save in its own slot and have $5,000 in Family Savings. Spend the rest on weapons and clothes. Finish Shirley's errands and take all collectibles out of the house.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
       "mapLabel": "Talk to Lucia"
     },
@@ -611,10 +611,10 @@
       "character": "Jason & Lucia",
       "gate": "ch1-tourist-trap",
       "missable": false,
-      "notes": "Chapter 1 point of no return. Runs back-to-back into Home Sweet Home and Discharge Time with no free roam.",
+      "notes": "This is the point of no return of Chapter 1. Home Sweet Home and Discharge Time follow right after it with no free roam.",
       "best_way": [
-        "POINT OF NO RETURN. Do not start until the Chapter 1 checklist in Warnings is complete — pocket cash, checking, floor stash, house and cars are lost; only Family Savings (up to $5,000), weapons, clothes and relationship level carry over.",
-        "Tourist Trap → Home Sweet Home → Discharge Time run back-to-back with no free roam."
+        "This is a point of no return. Do not start it until the Chapter 1 checklist under Warnings is complete. You lose your pocket cash, checking, the floor stash, the house and the cars. You keep only Family Savings (up to $5,000), weapons, clothes and the relationship level.",
+        "Tourist Trap, Home Sweet Home and Discharge Time follow each other with no free roam."
       ],
       "mapLabel": "Take Up Mattia's Offer",
       "stealthPossible": "no",
@@ -640,8 +640,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Part of the back-to-back Chapter 1 finale run; no free roam before or after it.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This is one of the missions that follow each other at the end of Chapter 1. There is no free roam before or after it.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ]
     },
     {
@@ -658,8 +658,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Ends Chapter 1. Chapter 2 opens at the Starlet Motel in Port Gellhorn.",
-        "Chapter 1 prep: keep banking cash at ATMs and building Family Savings toward $5,000; do Shirley's errands when they appear; manual-save at chapter start/end (no mission replay)."
+        "This mission ends Chapter 1. Chapter 2 starts at the Starlet Motel in Port Gellhorn.",
+        "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ]
     },
     {
@@ -676,8 +676,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Chapter 2 is mostly Lucia. You need $900 for the motel early and $15,000 to leave at Checking Out — start saving from the beginning of the chapter.",
-        "Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "You play mostly as Lucia in Chapter 2. You need $900 for the motel early on, and $15,000 to leave at Checking Out. Save from the beginning of the chapter.",
+        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -754,7 +754,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Find Painkillers"
     },
@@ -772,8 +772,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Unlocks Moses buying/registering untracked cars. Register cars you want to keep before Checking Out.",
-        "Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "After this mission, Moses buys and registers untracked cars. Register the cars you want to keep before Checking Out.",
+        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Take A Vehicle to Moses"
     },
@@ -793,7 +793,7 @@
       "notes": "Short story task, not counted in the 91 main missions. Guides disagree on it. PowerPyx and GTABase call it a main mission, while GTA Wiki and A90skid call it optional and say it closes at Checking Out. GamingProMax says it counts toward 100%. Opens after Girls' Trip.",
       "best_way": [
         "Buy any hairstyle at Pearl House Hair Salon in the south of Port Gellhorn. The task ends when you pay.",
-        "The cheapest style guides list is the Wavy Ponytail for $52. Guides disagree on whether a hair color or makeup is enough, so buy a hairstyle.",
+        "The cheapest style that guides list is the Wavy Ponytail for $52. Guides disagree on whether a hair color or makeup is enough, so buy a hairstyle.",
         "Do this on the same trip as How Do I Look?, and before Checking Out."
       ]
     },
@@ -833,7 +833,7 @@
       "notes": "Short story task, not counted in the 91 main missions. Some guides call it a main mission, and some list it as Got Pills? Opens after Girls' Trip and ends by itself.",
       "best_way": [
         "There is no place to go to. Dunk calls after a few days in the game. Do other missions while you wait, such as Moses, New Look, How Do I Look? and Ambulance Chaser.",
-        "After the first call, the task is named Dunk Will Be in Touch. The second call opens Slam Dunk.",
+        "After the first call, the task is called Dunk Will Be in Touch. The second call opens Slam Dunk.",
         "If the wait is long, call Dunk yourself. Guides say that can open Slam Dunk."
       ],
       "mapLabel": "Painkiller Supplier / Dunk Will Be in Touch"
@@ -852,7 +852,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Steal the Crawler for Moses"
     },
@@ -874,7 +874,7 @@
         "Pay Linda at the motel reception as Lucia. She only takes cash, and there is an ATM in the reception.",
         "The bill is $900, or $1,080 if you did the shopping in Just Moved In before you saw her.",
         "Pay before Slam Dunk. Guides say the bill goes up if you wait, more so while Ambulance Chaser is not done. Some saw $1,500.",
-        "If Linda holds Lucia's necklace, you get it back when you pay. Pay before Checking Out at the latest, because the motel closes then."
+        "If Linda has Lucia's necklace, you get it back when you pay. Pay before Checking Out at the latest, because the motel closes then."
       ]
     },
     {
@@ -955,10 +955,10 @@
       "character": "Jason & Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Free switching between Jason and Lucia reportedly opens here (some guides say Chapter 3).",
+      "notes": "Guides say you can switch freely between Jason and Lucia from here on. Some guides say it starts in Chapter 3.",
       "best_way": [
-        "Free switching between Jason and Lucia reportedly opens here (hold Right on D-pad). Some guides place it in Chapter 3.",
-        "Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "Guides say you can switch freely between Jason and Lucia from here on (hold Right on the D-pad). Some guides say it starts in Chapter 3.",
+        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -975,8 +975,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "After this, Billy's optional jobs (Thrillbillies, Twist Wrist, Smash, Grab) are available and reportedly carry into Chapter 3.",
-        "Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "After this mission, Billy's optional jobs (Thrillbillies, Twist Wrist, Smash, Grab) are open. Guides say they stay open into Chapter 3.",
+        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Rob Vicki's Boss"
     },
@@ -993,10 +993,10 @@
       "character": null,
       "gate": null,
       "missable": false,
-      "notes": "Optional story mission. Counted by some guides (93/94 totals), not in the 91 main count. Reportedly carries on into Chapter 3, so it is not lost at Checking Out.",
+      "notes": "Optional story mission, not counted in the 91 main missions. Some guides count it and get totals of 93 or 94. Guides say it stays open into Chapter 3, so you do not lose it at Checking Out.",
       "best_way": [
-        "Optional story mission — not required for the main story; missing optional jobs reportedly does not block trophies or 100%.",
-        "Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "This story mission is optional, and the main story does not need it. Guides say that missing optional jobs does not block trophies or 100%.",
+        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Check Out the Mud Club"
     },
@@ -1013,10 +1013,10 @@
       "character": null,
       "gate": null,
       "missable": false,
-      "notes": "Optional story mission. Counted by some guides (93/94 totals), not in the 91 main count. Reportedly carries on into Chapter 3, so it is not lost at Checking Out.",
+      "notes": "Optional story mission, not counted in the 91 main missions. Some guides count it and get totals of 93 or 94. Guides say it stays open into Chapter 3, so you do not lose it at Checking Out.",
       "best_way": [
-        "Optional story mission — not required for the main story; missing optional jobs reportedly does not block trophies or 100%.",
-        "Chapter 2 prep: save toward the $15,000 needed at Checking Out; register keeper cars with Moses; manual-save at chapter start/end."
+        "This story mission is optional, and the main story does not need it. Guides say that missing optional jobs does not block trophies or 100%.",
+        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Join Billy on a Job"
     },
@@ -1054,10 +1054,10 @@
       "character": "Jason & Lucia",
       "gate": "ch2-checking-out",
       "missable": false,
-      "notes": "Chapter 2 point of no return. Needs $15,000 (Prepare for Vice City).",
+      "notes": "This is the point of no return of Chapter 2. It needs $15,000 (Prepare for Vice City).",
       "best_way": [
-        "POINT OF NO RETURN for Chapter 2: needs $15,000 (Prepare for Vice City), trigger is the motel-room bathroom door.",
-        "Before starting: manual save, motel collectibles grabbed, Lucia's necklace recovered from Linda if held, keeper cars registered with Moses."
+        "This is the point of no return of Chapter 2. It needs $15,000 (Prepare for Vice City) and starts at the bathroom door in the motel room.",
+        "Before you start, make a manual save and take the collectibles at the motel. Get Lucia's necklace back if Linda has it. Register the cars you want to keep with Moses."
       ],
       "mapLabel": "Move to Vice City"
     },
@@ -1075,8 +1075,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Chapter 3 base is Boobie's Bayside apartment — you lose it at The Cartel Heist, so do apartment-linked items (Del Rio garage laptop) during this chapter.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "Your base in Chapter 3 is Boobie's Bayside apartment. You lose it at The Cartel Heist. During this chapter, do what you can only do in the apartment, such as use the laptop for the Del Rio garage.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -1093,7 +1093,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Go See Dre'Quan"
     },
@@ -1130,8 +1130,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Gives the Cut-Off Tool for Scoop containers.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "This mission gives you the Cut-Off Tool for Scoop containers.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Brian & Lori"
     },
@@ -1149,8 +1149,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Choice reported: if you turn Halifax down, call him back before the chapter ends or his content is lost. Giving Halifax the statue in Caught Slipping is also flagged as a one-way choice.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "Guides report a choice here. If you turn Halifax down, call him back before the chapter ends, or you lose his content. Guides also say you cannot undo it if you give Halifax the statue in Caught Slipping.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Visit the Antique Store"
     },
@@ -1168,7 +1168,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Catch Up With Mia"
     },
@@ -1185,7 +1185,7 @@
       "character": "Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission. Opens after Mami Knows Best, when Lucia talks to Lorena on the phone. No guide names a deadline. A player in the GTABase comments finished the story without paying.",
+      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission. Opens after Mami Knows Best, when Lucia talks to Lorena on the phone. No guide gives a deadline. A player in the GTABase comments finished the story without paying.",
       "best_way": [
         "Have $5,000 in checking. Cash and Family Savings do not work for this payment.",
         "Open BuckMe on Lucia's phone. Pick Checking Account, Pay Someone and Lorena, and send the $5,000. You can do that anywhere.",
@@ -1208,7 +1208,7 @@
       "missable": false,
       "notes": "Some guides list this as 'South Leonida Estate'.",
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Mia"
     },
@@ -1226,7 +1226,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -1243,7 +1243,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Speak with Tyrone"
     },
@@ -1260,10 +1260,10 @@
       "character": null,
       "gate": null,
       "missable": false,
-      "notes": "Optional story mission, not in the 91 main count.",
+      "notes": "Optional story mission, not counted in the 91 main missions.",
       "best_way": [
-        "Optional story mission — not required for the main story; missing optional jobs reportedly does not block trophies or 100%.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "This story mission is optional, and the main story does not need it. Guides say that missing optional jobs does not block trophies or 100%.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -1281,7 +1281,7 @@
       "missable": false,
       "notes": "Some guides list this as 'Car Services'.",
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Steal The Car for Raul"
     },
@@ -1298,7 +1298,7 @@
       "character": "Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission. Opens some days in the game after Send Money to Lorena, when Lorena sends a message. PowerPyx says Jason can pay too, and AllThings.How describes it as a task for Lucia. No guide names a deadline.",
+      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission. Opens some days in the game after Send Money to Lorena, when Lorena sends a message. PowerPyx says Jason can pay too, and AllThings.How describes it as a task for Lucia. No guide gives a deadline.",
       "best_way": [
         "Wait for this second request before you pay again.",
         "Send another $5,000 from checking in BuckMe. Pick Checking Account, Pay Someone and Lorena. You can do that anywhere.",
@@ -1319,7 +1319,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Watch the Real Dimez"
     },
@@ -1337,7 +1337,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Talk to Boobie"
     },
@@ -1355,7 +1355,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meeting with Raul"
     },
@@ -1373,7 +1373,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -1390,7 +1390,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Raul / Meet Karim"
     },
@@ -1408,7 +1408,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Raul's Crew"
     },
@@ -1427,8 +1427,8 @@
       "missable": false,
       "notes": "Some guides list this as 'Steal the Zorrusso for Randy'.",
       "best_way": [
-        "Gives the Key Cloner and Randy's Wish List. Some guides call this mission Steal the Zorrusso for Randy.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "This mission gives you the Key Cloner and Randy's Wish List. Some guides call it Steal the Zorrusso for Randy.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Steal the Zorrusso for Randy"
     },
@@ -1465,7 +1465,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Scope Out the Bank"
     },
@@ -1483,7 +1483,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ]
     },
     {
@@ -1500,7 +1500,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Dre'Quan"
     },
@@ -1518,7 +1518,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Brian"
     },
@@ -1536,8 +1536,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Grab Monty's 1922 pistol in the photo room (unique gun).",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "Take Monty's 1922 pistol in the photo room. It is a unique gun.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet Andrea"
     },
@@ -1555,8 +1555,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Gil's Kalinga .50 plus $1,500 are in the practice safe — do not quit the practice early.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "Gil's Kalinga .50 and $1,500 are in the practice safe. Do not quit the practice early.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Steal the Practice Safe"
     },
@@ -1574,7 +1574,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Shoot the Music Video"
     },
@@ -1592,8 +1592,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Grab the red bag in the first room for $3,500.",
-        "Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "Take the red bag in the first room for $3,500.",
+        "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Return to the Apartment"
     },
@@ -1611,7 +1611,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 3 prep: do timed side jobs (Race Against Yago) when they appear; claim the Del Rio garage during this chapter; manual-save at chapter start/end."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
       "mapLabel": "Meet at the Planning Room / Prepping the Explosives"
     },
@@ -1648,11 +1648,11 @@
       "character": "Jason & Lucia",
       "gate": "ch3-cartel-heist",
       "missable": false,
-      "notes": "Last Chapter 3 mission; treated as the chapter gate. Dec 8, 2026 patch fixed a progression bug here.",
+      "notes": "This is the last mission of Chapter 3, and the tracker treats it as the chapter gate. The Dec 8, 2026 patch fixed a progression bug here.",
       "best_way": [
-        "CHAPTER GATE: last Chapter 3 mission; Boobie's apartment and Chapter 3 missables lock after it. Manual save first.",
-        "Make sure the game is updated — the Dec 8, 2026 patch fixed explosive bags going missing from the van after dying.",
-        "Before starting: Del Rio garage claimed, Race Against Yago done, unique guns collected (see Warnings)."
+        "This is the chapter gate, the last mission of Chapter 3. Boobie's apartment and what you can miss in Chapter 3 close after it. Make a manual save first.",
+        "Update the game first. The Dec 8, 2026 patch fixed a bug where the explosive bags went missing from the van after you died.",
+        "Before you start, claim the Del Rio garage, finish Race Against Yago and collect the unique guns (see Warnings)."
       ],
       "mapLabel": "Start the Heist / Wait for Raul to get in Touch"
     },
@@ -1670,8 +1670,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Chapter 4 base is the Y Hotel suite. If you have not claimed the Del Rio garage yet, some guides say this move-out is the last chance — check now.",
-        "Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "Your base in Chapter 4 is the Y Hotel suite. Check now whether you claimed the Del Rio garage. Some guides say this move is the last chance.",
+        "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ]
     },
     {
@@ -1688,7 +1688,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ]
     },
     {
@@ -1705,7 +1705,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Speak to the Concierge"
     },
@@ -1723,7 +1723,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Meet Abe Gonzalez"
     },
@@ -1741,7 +1741,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Work Personal Security"
     },
@@ -1758,7 +1758,7 @@
       "character": "Jason & Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Short story task, not counted in the 91 main missions. PowerPyx calls it a main mission, and GTABase does not list it. Opens right after Party Hard with a text from the law firm. Guides say the story needs the payment. None of them names a deadline or the mission that waits for it.",
+      "notes": "Short story task, not counted in the 91 main missions. PowerPyx calls it a main mission, and GTABase does not list it. Opens right after Party Hard with a text from the law firm. Guides say the story needs the payment. None of them gives a deadline or says which mission waits for it.",
       "best_way": [
         "Have $75,000 in checking. Money in Family Savings cannot pay for it, because you cannot take it out again.",
         "Open Map > Story, pick Pay Abe's Fee and open BuckMe. Then pick Payment Requests, Lucretia Law Group and Buck 'Em. You can do that anywhere."
@@ -1779,7 +1779,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Bring Raul the Hard Drive"
     },
@@ -1797,7 +1797,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Shoot a Promo"
     },
@@ -1814,10 +1814,10 @@
       "character": "Lucia",
       "gate": "ch4-making-gainz",
       "missable": false,
-      "notes": "Starts a long stretch where Jason and Lucia cannot free-roam together, until VCIA Takedown.",
+      "notes": "Jason and Lucia cannot free-roam together from this mission until VCIA Takedown, which is a long stretch.",
       "best_way": [
-        "SOFT GATE: starts ~15 missions where Jason and Lucia cannot free-roam together (until VCIA Takedown). Finish paired activities first; manual save before it.",
-        "Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "From this mission on, Jason and Lucia cannot free-roam together for about 15 missions, until VCIA Takedown. First finish what you want to do as a pair, and make a manual save.",
+        "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Meet Raul / Raul's Plan"
     },
@@ -1855,7 +1855,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Meet Dre'Quan"
     },
@@ -1893,7 +1893,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Hang Out With Nate"
     },
@@ -1911,7 +1911,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Workout"
     },
@@ -1929,7 +1929,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Deal with Raina"
     },
@@ -1947,7 +1947,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Scope Out the Airport"
     },
@@ -1965,7 +1965,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Work Security for Andrés"
     },
@@ -1983,7 +1983,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Meet Dre'Quan"
     },
@@ -2020,11 +2020,11 @@
       "character": null,
       "gate": null,
       "missable": false,
-      "notes": "Bad Driver! (optional) is lost once this starts. Dec 8, 2026 patch fixed a progression bug here.",
+      "notes": "You lose the optional job Bad Driver! once this mission starts. The Dec 8, 2026 patch fixed a progression bug here.",
       "best_way": [
-        "Bad Driver! (Andrea's Felipe job) is lost once this starts — finish it first; spare Felipe for his gift.",
-        "Dec 8, 2026 patch fixed objective photos/whiteboard progression here.",
-        "Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "You lose Bad Driver! (Andrea's job with Felipe) once this mission starts, so finish it first. Spare Felipe for his gift.",
+        "The Dec 8, 2026 patch fixed progression with the objective photos and the whiteboard here.",
+        "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Help Kordell's Crew"
     },
@@ -2061,7 +2061,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Rescue Rafa from Kidnappers"
     },
@@ -2079,7 +2079,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Help With The Launch Party"
     },
@@ -2097,7 +2097,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Spy on the Bodybuilders"
     },
@@ -2115,7 +2115,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Help Andrea"
     },
@@ -2133,7 +2133,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Meet Kordell"
     },
@@ -2150,10 +2150,10 @@
       "character": "Jason & Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Dec 8, 2026 patch fixed it appearing twice / crashing on completion.",
+      "notes": "The Dec 8, 2026 patch fixed bugs where this mission showed up twice or crashed at the end.",
       "best_way": [
-        "Dec 8, 2026 patch fixed this appearing twice and crashing on completion — update before playing it.",
-        "Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "Update the game before you play this mission. The Dec 8, 2026 patch fixed bugs where it showed up twice or crashed at the end.",
+        "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Steal a Catering Truck"
     },
@@ -2192,10 +2192,10 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Pick up Francisco's LMG-6 before getting into the getaway van.",
+        "Pick up Francisco's LMG-6 before you get into the getaway van.",
         "Finish Kordell's Three Plate Club before this heist starts.",
-        "After this, do NOT pick up the note at the Y Hotel front desk until your Sunset checklist is done.",
-        "Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "After this mission, do not pick up the note at the front desk of the Y Hotel until your checklist for Sunset is done.",
+        "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
       "mapLabel": "Start the Airport Heist"
     },
@@ -2251,10 +2251,10 @@
       "character": "Jason & Lucia",
       "gate": "ch4-sunset",
       "missable": false,
-      "notes": "Chapter 4 point of no return, triggered by the note at the Y Hotel front desk after VCIA Takedown.",
+      "notes": "This is the point of no return of Chapter 4. It starts when you pick up the note at the front desk of the Y Hotel after VCIA Takedown.",
       "best_way": [
-        "POINT OF NO RETURN: triggered by the note at the Y Hotel front desk after VCIA Takedown. Long no-free-roam run into Chapter 5 follows.",
-        "Before collecting the note: manual save, side activities finished, money moved to Family Savings and some cash carried (checking reportedly freezes going into Chapter 5)."
+        "This is a point of no return. It starts when you pick up the note at the front desk of the Y Hotel after VCIA Takedown. A long run of missions with no free roam follows, into Chapter 5.",
+        "Before you pick up the note, make a manual save and finish your side activities. Move money to Family Savings and take some cash with you. Guides say checking is frozen going into Chapter 5."
       ],
       "mapLabel": "Stop by the Front Desk"
     },
@@ -2272,8 +2272,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Last Chapter 4 mission, part of the post-Sunset run — no free roam to prepare in.",
-        "Chapter 4 prep: finish Bad Driver! before Power Play and timed jobs when they appear; manual-save before Making Gainz and after VCIA Takedown."
+        "This is the last mission of Chapter 4 and part of the run after Sunset. There is no free roam to prepare in.",
+        "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ]
     },
     {
@@ -2290,7 +2290,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 5. Sort out your money and your side content before Protective Custody. Keep a save from before the finale that you never overwrite."
       ]
     },
     {
@@ -2307,7 +2307,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 5. Sort out your money and your side content before Protective Custody. Keep a save from before the finale that you never overwrite."
       ]
     },
     {
@@ -2324,7 +2324,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 5. Sort out your money and your side content before Protective Custody. Keep a save from before the finale that you never overwrite."
       ],
       "mapLabel": "Talk to Mattia"
     },
@@ -2342,7 +2342,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 5. Sort out your money and your side content before Protective Custody. Keep a save from before the finale that you never overwrite."
       ],
       "mapLabel": "Meet Vinny"
     },
@@ -2360,7 +2360,7 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "No mission-specific best-way tip is reliably sourced yet — general prep applies: Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
+        "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 5. Sort out your money and your side content before Protective Custody. Keep a save from before the finale that you never overwrite."
       ]
     },
     {
@@ -2396,7 +2396,7 @@
       "character": "Jason & Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission, and both name it as the point of no return of Chapter 5. Other guides name Protective Custody. Opens after Honest Abe.",
+      "notes": "Short story task, not counted in the 91 main missions. PowerPyx and GTABase call it a main mission, and both say it is the point of no return of Chapter 5. Other guides say Protective Custody. Opens after Honest Abe.",
       "best_way": [
         "This is the last free roam before the finale. Make a manual save in a slot you never overwrite before you go back to Abe's office.",
         "To move on, pay the fee in Pay Abe's Fee ($150,000).",
@@ -2438,10 +2438,10 @@
       "character": "Jason & Lucia",
       "gate": "ch5-finale",
       "missable": false,
-      "notes": "Starts the finale run: plays back-to-back with the final mission, no free roam between. Some guides instead name a short task, Unfinished Business, just before it as the gate.",
+      "notes": "This mission starts the finale. The final mission follows right after it with no free roam between. Some guides say the point of no return is a short task just before it, Unfinished Business.",
       "best_way": [
-        "FINALE GATE: choosing Proceed / signing at Abe's office plays back-to-back with the final mission, no free roam between. Postpone lets you wait.",
-        "Before Proceed: manual save in a slot you never overwrite, Abe's $150,000 fee paid via BuckMe, money in Family Savings, side content settled. Some guides name the short task Unfinished Business just before this as the gate — save before both."
+        "This is the point of no return before the finale. When you choose Proceed (sign at Abe's office), the final mission follows right away with no free roam between. Postpone lets you wait.",
+        "Before you choose Proceed, make a manual save in a slot you never overwrite. Pay Abe's $150,000 fee through BuckMe, move money into Family Savings and finish your side content. Some guides say the point of no return is the short task just before this, Unfinished Business, so save before both."
       ],
       "mapLabel": "Meet with Abe"
     },
@@ -2459,8 +2459,8 @@
       "gate": null,
       "missable": false,
       "best_way": [
-        "Final mission. Guides say after the credits you return to free roam just before the finale, so side content remains available.",
-        "Chapter 5 prep: settle money and side content before Protective Custody; keep a never-overwrite save before the finale run."
+        "This is the final mission. Guides say that after the credits you are back in free roam, just before the finale, so side content stays open.",
+        "This is general prep for Chapter 5. Sort out your money and your side content before Protective Custody. Keep a save from before the finale that you never overwrite."
       ]
     }
   ]

@@ -1,22 +1,23 @@
 # Sources
 
-Data compiled December 15, 2026 from public guides. The game released
+The data was compiled on December 15, 2026 from public guides. The game came out on
 November 19, 2026 (PS5 / Xbox Series X|S). Rockstar has not published an
-official mission list or count, so counts and some deadlines are
-guide-reported; disagreements are recorded in the data.
+official mission list or count, so the counts and some deadlines come from
+guides. The data records where guides disagree.
 
 ## Mission list and counts (91 main: 22 / 11 / 26 / 25 / 7)
 
 - HUDWire, "GTA 6 Mission List: 91 Missions and Points of No Return",
-  updated Dec 8, 2026 — https://hudwire.com/gta-6-mission-list/
-  (attributes 91 to PC Gamer and Game Rant; explains 94 with optional story
-  missions and 122 with short story tasks; Chapter 4/5 points of no return;
-  Dec 8 patch fixes.)
+  updated Dec 8, 2026: https://hudwire.com/gta-6-mission-list/ .
+  HUDWire credits the 91 to PC Gamer and Game Rant. It explains 94 with optional story
+  missions and 122 with short story tasks. It also has the points of no return of
+  Chapters 4 and 5 and the fixes of the Dec 8 patch.
 - GTA6 Guide HQ, "GTA 6 Missions List: All 91 Story Missions in Order",
-  checked Dec 11–13, 2026 — https://gta6guidehq.com/guides/gta-6-missions/
-  (full list with playable characters; per-chapter "before you move on"
-  checklists; count comparison 91/93/109; gate disagreements.)
-- Cross-checked against search-indexed summaries of: g6map mission list
+  checked Dec 11 to 13, 2026: https://gta6guidehq.com/guides/gta-6-missions/ .
+  The page has the full list with playable characters and a "before you move on"
+  checklist per chapter. It also compares the counts 91, 93 and 109 and shows where
+  guides disagree on the gates.
+- The list was also checked against search result summaries of these pages: g6map mission list
   (https://g6map.com/guides/gta-6-missions/), GTAReady
   (https://gtaready.com/missions), VI Field Guide walkthrough
   (https://vifieldguide.com/walkthrough/), 148Apps walkthrough
@@ -25,31 +26,32 @@ guide-reported; disagreements are recorded in the data.
 
 ## Chapter gates, missables, money
 
-- GTA6 Guide HQ (above): Tourist Trap / Checking Out / Cartel Heist / Sunset /
-  Protective Custody-vs-Unfinished Business; $5,000 Family Savings; $15,000
-  Checking Out; Bad Driver! before Power Play; Abe's $150,000 fee.
-- Leonida Gaming, "GTA 6 Tourist Trap: What to Do Before Chapter 1 Ends" —
+- GTA6 Guide HQ (above) has the gates Tourist Trap, Checking Out, The Cartel Heist and
+  Sunset, and the disagreement between Protective Custody and Unfinished Business. It also
+  has the $5,000 for Family Savings, the $15,000 for Checking Out, Bad Driver! before Power
+  Play, and Abe's $150,000 fee.
+- Leonida Gaming, "GTA 6 Tourist Trap: What to Do Before Chapter 1 Ends":
   https://leonidagaming.com/articles/gta-6-before-tourist-trap.html
-- GTA Top, "GTA 6 Missables & Points of No Return by Chapter", Dec 13, 2026 —
+- GTA Top, "GTA 6 Missables & Points of No Return by Chapter", Dec 13, 2026:
   https://gta-top.com/en/gta-6/missables
-- LootMapped, "Before Tourist Trap" checklist —
-  https://lootmapped.com/gta-6/walkthrough/before-tourist-trap/
-  (Ring the Bell! and Donnie-as-fence deadlines before Swamped; house repairs
-  before Coming Home.)
-- Leonida Players, Chapter 1 missables checklist —
+- LootMapped, "Before Tourist Trap" checklist:
+  https://lootmapped.com/gta-6/walkthrough/before-tourist-trap/ .
+  It has the deadlines for Ring the Bell! and for selling to Donnie, both before Swamped,
+  and for the house repairs, before Coming Home.
+- Leonida Players, Chapter 1 missables checklist:
   https://leonidaplayers.com/guides/gta-6-chapter-1-missables-checklist-what-to-do-before-tourist-trap
-- BuckMe mechanics (checking vs. cash vs. Family Savings, HUD icons, goals):
+- How BuckMe works (checking, cash, Family Savings, HUD icons and goals):
   GTA Playbook bank guide https://gtaplaybook.com/gta6/guides/bank-account/ ;
   The Leonida bank guide https://theleonida.com/guides/gta-6-bank-account-buckme ;
   gta6.house BuckMe https://gta6.house/library/items/buckme
 
 ## Individual missions / best-way tips
 
-- Building a Life (story task; order vs. Day Release varies):
+- Building a Life, a story task that some guides put before Day Release and some after:
   https://clutchbase.app/gta6/guides/gta-6-building-a-life ;
   https://www.gta6heists.com/missions/building-a-life ;
   https://www.iplaygta6.com/2026/11/gta-6-building-life-walkthrough.html
-- Mission-order variants (101/109 counts, story tasks):
+- Other mission orders, with counts of 101 and 109 and with story tasks:
   https://gta6land.com/en/guides/gta-6-mission-list ;
   https://vicetally.com/guides/gta-6-full-story-walkthrough/ ;
   https://gta6basecamp.com/guides/gta-6-missions/
@@ -84,15 +86,15 @@ Start of Chapter 2, read on January 1, 2027:
   ViceTally, https://vicetally.com/guides/gta-6-full-story-walkthrough/
 - Painkiller Supplier: PowerPyx, https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/ ;
   eGamers, https://egamers.io/gta-6-dunk-not-calling-painkiller-supplier-is-a-timed-wait/ ;
-  GTABase, which names it Got Pills?, https://www.gtabase.com/gta-6/missions/painkiller-supplier
+  GTABase, which calls it Got Pills?, https://www.gtabase.com/gta-6/missions/painkiller-supplier
 - Take Care of Jason: PowerPyx, https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/ ;
-  GTABase, which names it Play Nurse, https://www.gtabase.com/gta-6/missions/take-care-of-jason
+  GTABase, which calls it Play Nurse, https://www.gtabase.com/gta-6/missions/take-care-of-jason
 - Prepare for Vice City: PowerPyx, https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/ ;
   GTABase, https://www.gtabase.com/gta-6/missions/prepare-for-vice-city ;
   AllThings.How, https://allthings.how/gta-6-prepare-for-vice-city/ ;
   Magic Game World, https://www.magicgameworld.com/gta-6-prepare-for-vice-city-walkthrough-how-to-raise-15000-in-chapter-2/
-- Both tasks run for a large part of the chapter. They stand where they end, so that marking everything
-  up to an earlier mission does not tick them. PowerPyx and GTABase list them where they start.
+- Both tasks run for a large part of the chapter. The data lists them where they end, so marking
+  everything up to an earlier mission does not tick them. PowerPyx and GTABase list them where they start.
 - New Look and How Do I Look? are main missions in PowerPyx and GTABase. GTA Wiki,
   https://gta.wiki/w/Storyline_in_GTA_6 , and A90skid (below) list them as optional until Checking Out.
   MetaForge, https://metaforge.app/gta-6/gta-6-chapter-2-optional-tasks , and A90skid also accept a hair
@@ -155,11 +157,11 @@ Story tasks of Chapters 3 to 5, read on January 1, 2027:
 - Unfinished Business: PowerPyx, https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/ ;
   GTABase, https://www.gtabase.com/gta-6/missions/unfinished-business ;
   Magic Game World, https://www.magicgameworld.com/gta-6-unfinished-business-walkthrough-can-you-finish-without-2-million/
-- A task that only waits for a call stands before the mission that the call opens. The game calls both
-  payments Pay Abe's Fee. The amount in the name is ours, to keep the two apart.
+- The data lists a task that only waits for a call before the mission that the call opens. The game
+  calls both payments Pay Abe's Fee. We added the amount to the name to keep the two apart.
 
-Where no mission-specific tip was reliably sourced, `best_way` in
-`data/missions.json` contains general chapter prep and says so.
+Where no guide has a reliable tip for a mission, `best_way` in
+`data/missions.json` has general prep for the chapter and says so.
 
 ## Vehicle and animal logs
 
@@ -176,7 +178,7 @@ Accessed December 31, 2026.
 
 ## Side content, 100% list, trophies and map labels
 
-Each item in `data/items.json` names its own sources. This is the full list of
+Each item in `data/items.json` lists its own sources. This is the full list of
 them, read on December 31, 2026:
 
 - AlcastHQ, GTA 6 Strangers and Freaks: https://alcasthq.com/gta-6-strangers-and-freaks/
@@ -228,7 +230,7 @@ How these were used:
 - Trophy names and conditions come from PowerPyx and Push Square.
 - Guides that cover the same ground may copy from each other, so two sources that
   agree are not proof.
-- No guide has a full list of random events. The nine here are the ones described
+- No guide has a full list of random events. The data has the nine that guides describe
   in detail.
 
 ## Collectible cards
@@ -256,7 +258,7 @@ How these were used:
   calls them Standard:
   https://beatcopgame.com/all-gta-6-vice-city-narcos-basketball-card-locations/
 
-Where one guide names another place, the place two guides agree on is used:
+Where one guide gives another place, the data uses the place two guides agree on:
 
 - Blake Balls (Bronze): PowerPyx has the hoop in the front yard, where Jakob Markic
   (Yellow) is. GTA6.fr and ActuGaming have the back entrance.
@@ -267,8 +269,8 @@ Where one guide names another place, the place two guides agree on is used:
 - Anne Florence (Silver): GTA6.fr has a rescue boat. The others have the lifeguard post.
 - PowerPyx says locked places open only with a tool from Chapter 3. ActuGaming
   prefers the tool but also breaks doors down.
-- Region names differ on some cards near a border. The region then names both sides,
-  or the one most guides use.
+- Guides give different regions for some cards near a border. The data then has both
+  regions, or the one most guides use.
 - The safe code 23554 for Quinton Allen (Gold) is only in ActuGaming.
 
 ## Vehicle and animal lists, weapons, treasure
@@ -296,11 +298,11 @@ How these were used:
 
 - `data/vehicles.json` has the base models of PowerPyx, GamingProMax and GTA Wiki. All
   277 are in at least two of them. The 281 Standouts come from the PowerPyx page of
-  each set and the same two lists. GTABase was meant to fill gaps and there were none.
+  each set and the same two lists. There were no gaps to fill from GTABase.
 - `data/animals.json` has the species of PowerPyx, Dexerto and GTA Wiki. The totals per
   group (61, 35, 18, 34, 6, 60, 18, 23) also match GTA Scoop. The first five
-  totals and the 18 coupes also match the game's own screens. Eleven species are in one
-  list only and are marked unverified.
+  totals and the 18 coupes also match the game's own screens. Eleven species are in only one
+  list, and the data marks them unverified.
 - The rows follow PowerPyx, which follows the game's Progress screens. The game showed
   the Stoplight Parrotfish at place 31 of 35 and the Short-Beaked Common Dolphin at 16
   of 18, the same as in the data.
@@ -333,7 +335,7 @@ Read on December 31, 2026:
 
 ## When side missions open
 
-Read on December 31, 2026. The PowerPyx and GTABase pages are one per mission, linked
+Read on December 31, 2026. PowerPyx and GTABase have one page per mission, linked
 from https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/ and
 https://www.gtabase.com/gta-6/missions/ . VI Field Guide
 (https://vifieldguide.com/walkthrough/) and Read Dork
@@ -366,8 +368,8 @@ Pages that are not linked above:
 
 - Dre'Quan's Gift: https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/ ,
   https://allthings.how/gta-6-drequans-gift/ , https://www.theclick.gg/gta-6-drequans-gift/ ,
-  https://www.magicgameworld.com/gta-6-drequans-gift-bike-location/ . The page gets every source in
-  `data/items.json` at once, so a source with the name of a later entry in its link stays out of that file.
+  https://www.magicgameworld.com/gta-6-drequans-gift-bike-location/ . The tracker page gets every source in
+  `data/items.json` at once. That file therefore leaves out a source with the name of a later entry in its link.
 - TechWiser: https://techwiser.com/gta-6-chapter-1-guide-walkthrough/
 - Games.gg: https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-ring-the-bell-mission-cal-rusty-anchor-rewards/
 - NoobFeed: https://www.noobfeed.com/articles/gta-6-lucias-optional-missions-chapter-4 ,
@@ -393,8 +395,9 @@ How these were used:
 - FinalBoss and Pixel Twelve say free roam starts after Gone Fishing.
 - A pickup that is only possible during a mission opens after the mission before it. Those
   starts follow from the mission order.
-- Unknown in Chapter 1: Check In with Kenton (after the first dive sites, which are three for
-  PowerPyx and Magic Game World and two for NoobFeed), the yard sale and A missing wife.
+- In Chapter 1, the start is unknown for Check In with Kenton, the yard sale and A missing wife.
+  Check In with Kenton opens after the first dive sites. PowerPyx and Magic Game World say three
+  sites, and NoobFeed says two.
 
 ### Strangers & Freaks from Chapter 2 on
 
@@ -469,20 +472,20 @@ Entries of this group that can be missed:
 | Attend Eddie Acosta's Party | only GTABase says so | see below |
 | Brother to Brother | Race Against Yago was missed, but the guides differ | see below |
 
-No guide names a story mission that closes the last five, so they have no deadline in the data.
+No guide says which story mission closes the last five, so they have no deadline in the data.
 
 How these were used:
 
 - NoobFeed repeats sentences from GTABase, so the two count as one source. TechWiser, Nightdrive,
   Informant and GTA 6 Choices do the same on Attend Eddie Acosta's Party.
 - GTABase files each mission under a chapter, but its text sometimes describes an earlier start.
-  The text decides here.
-- An entry can name several starts, and all of them must be done. A count is not a start, so the
+  The data follows the text.
+- An entry can have several starts, and all of them must be done. A count is not a start, so the
   note says how many cars, dive sites or labs an entry needs.
 - Two entries have no earlier mission and open with free roam: The Final Flush and Retest
   Freddie's Defenses.
-- The page shows source titles and links in every chapter. A source whose page title names a
-  later mission is listed in the data by the site's guide index.
+- The tracker page shows source titles and links in every chapter. When the title of a source has
+  the name of a later mission, the data lists the site's guide index instead.
 
 ### Unique weapons
 
@@ -522,27 +525,29 @@ Gold guns. Games.gg lists these 12, and its list also counts gold parts and rose
 When the weapons open:
 
 - Timesaver says the whole map is open after Gone Fishing, and Output Lag lists the free pickups under
-  free roam. A pickup opens after Gone Fishing when neither names a later start.
+  free roam. A pickup opens after Gone Fishing when neither guide gives a later start.
 - GTA Playbook says that a gun above about $1,000 needs the bank account from Buck Me. All 26 store
   guns without another condition cost more. Space4Games and AllThings.How saw that line on the
   Mahi Nipper .38 and The Silver 1922. No guide checked the stock of the other 24 in Chapter 1.
 - GTA Playbook lists all 39 robbery sites as open from Chapter 1. A site opens after Gone Fishing here
   when a second guide says so or describes a visit in Chapter 1. The other sites have an unknown start.
-- "From Chapter 2" means after What's in the Bag? here, and "from Chapter 3" means after Welcome to
-  Vice City. Each is the first mission of its chapter.
+- In the data, "from Chapter 2" means after What's in the Bag?, and "from Chapter 3" means after
+  Welcome to Vice City. Each is the first mission of its chapter.
 - The Conspiracist Type 9 opens after Building a Life for GTA Top. The others only say Chapter 1.
 - Random events and range medals have no mission that opens them, so their start is unknown.
 - MetaForge repeats the GTABase descriptions, so the two count as one source.
-- Donnie's H&L .38 is the only weapon that can be lost in Chapter 1. No guide names a weapon that is
+- Donnie's H&L .38 is the only weapon that can be lost in Chapter 1. No guide lists a weapon that is
   lost at Tourist Trap.
 
 ## Known disagreements (also recorded in the data)
+
+Each line gives the topic and then what the guides say. The guides are in parentheses.
 
 - Total count: 91 main vs. 93/94 (optional story) vs. 101/109/122 (story tasks).
 - Building a Life before or after Day Release (both required before Swamped).
 - Clear Skies before or after Day Release. PowerPyx, Read Dork, GTA6 Basecamp and
   GTABase put Day Release first. GTA6 Guide HQ, GamesFuze, Overgear, PlayDay and
-  VI Field Guide put Clear Skies first, which is the order here.
+  VI Field Guide put Clear Skies first, which is the order in the data.
 - Stick Ups for 100%: 50 of 91 (PowerPyx) vs. 100 (IGN).
 - Marked bills: $250,000 (PowerPyx) vs. $100,000 (IGN).
 - Vehicles fenced: $200,000 vs. $100,000 (IGN gives both).
@@ -566,7 +571,7 @@ When the weapons open:
   is not happy about it (Output Lag).
 - Number of endings: 7 to 14, because guides count variants differently. The tracker only
   follows the best one.
-- Chapter 3 gate: The Cartel Heist as hard point of no return vs. chapter end.
+- Chapter 3 gate: The Cartel Heist is a hard point of no return vs. it is only the end of the chapter.
 - Del Rio garage deadline: before The Cartel Heist vs. before Ocean Beach.
 - Chapter 4 gate: Sunset vs. Power Play.
 - Chapter 5 gate: Protective Custody vs. Unfinished Business.
@@ -575,10 +580,10 @@ When the weapons open:
   Lawyer Up in Chapter 4.
 - Clock In: AllThings.How shows it the morning after Building a Life. MetaForge got it after Day
   Release. AltWire agrees with AllThings.How but cites it, so the two count as one source.
-  A player did it before Building a Life and Day Release, with Down to Earth done, so the start here
-  is Down to Earth.
+  A player did it before Building a Life and Day Release, with Down to Earth done. The start in
+  the data is therefore Down to Earth.
 - Ring the Bell! after Swamped: every guide says it is gone. Players in the GTABase comments
-  got the text again before Tourist Trap. The deadline here stays Swamped.
+  got the text again before Tourist Trap. The deadline in the data stays Swamped.
 - Rusty Anchor T-shirt and cap: free (Games.gg, GTA VI Field Guide) vs. for sale (GTABase). Games.gg and
   Gamingdeputy say to get them before Tourist Trap. Gamingdeputy adds that it did not check whether the
   prize stays, so the data has no deadline.
@@ -598,24 +603,24 @@ When the weapons open:
 - Paying Lorena: needed for the story (PowerPyx, GTABase) vs. a player in the GTABase comments who
   finished without it. It raises the relationship (Gamingdeputy) vs. no reward (PowerPyx).
 - Call Nate: after Amateur Hour (PowerPyx, GTABase) vs. after Blood Sweat and Gear (AllThings.How). The
-  list here has Cash Injections before Amateur Hour, as GTABase does.
-- Child's Play before Power Play (PowerPyx, Magic Game World) vs. after it (GTABase, and the list here).
+  list in the data has Cash Injections before Amateur Hour, as GTABase does.
+- Child's Play before Power Play (PowerPyx, Magic Game World) vs. after it (GTABase, and the list in the data).
 - Who can pay Lorena the second time: Jason or Lucia (PowerPyx) vs. a task for Lucia (AllThings.How).
 - The price for KD's SFB 1000 is $3,135 on its map card and $7,975 or $7,850 at the Pay 'n' Spray
   (AllThings.How, The Click), so the data has none.
 - Ambulance Chaser is gone after Slam Dunk (RankedBoost, GTABoss, The Droid Guy, and ScreenRant as a
-  deadline). PowerPyx and Video Games Chronicle name no deadline.
+  deadline). PowerPyx and Video Games Chronicle give no deadline.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
-- Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
+- What the mission is called: Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy".
 - Climbing the Cellerichain: after Mami Knows Best and Car Service (PowerPyx, GTABase, Push Square,
   Games.gg, The Click) vs. after First Impressions (MetaForge). GTABase says usually and Push
   Square says it believes so. The tracker uses Car Service, the later mission of the two.
 - The Last Mile: Passing the Torch: early in Chapter 4, shortly after Pool Day (PowerPyx, GTABase,
   Read Dork, Conquest Capped, Games.gg) vs. towards the end of Chapter 3 (Push Square) or any time
   after Company Property (Spawning Point). Players in the GTABase comments got it in Chapter 3, so
-  the four missions are in Chapter 3 here.
+  the four missions are in Chapter 3 in the data.
 - Dunk's Robbery Tips: late in Chapter 3 (PowerPyx, NoobFeed) vs. the first tips after Slam Dunk in
-  Chapter 2 (RankedBoost, GTA BOOM, VI Field Guide). Read Dork names both.
+  Chapter 2 (RankedBoost, GTA BOOM, VI Field Guide). Read Dork has both.
   GTABase files the entry under Chapter 3.
 - By Invitation Only: any chapter (PowerPyx) vs. Chapter 3 (GTABase, Games.gg, RankedBoost).
 - Bring Out the Chimp: any chapter (PowerPyx) vs. from Chapter 2 (RankedBoost) or Chapter 3
@@ -642,4 +647,4 @@ When the weapons open:
   the start unconfirmed. Some players needed more than
   five cars.
 
-All URLs accessed December 15, 2026, unless a section says otherwise.
+All links were read on December 15, 2026, unless a section says otherwise.

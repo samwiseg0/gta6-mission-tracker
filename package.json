@@ -1,5 +1,5 @@
 {
-  "description": "Self-hosted, spoiler-light GTA VI tracker with chapter-advancement warnings: web app, REST API and MCP server on one shared save",
+  "description": "Self-hosted, spoiler-light GTA VI tracker that warns before each point of no return, with a web page, REST API and MCP server on one shared save",
   "license": "MIT",
   "name": "gta6-mission-tracker",
   "private": true,
