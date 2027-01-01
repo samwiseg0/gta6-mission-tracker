@@ -72,6 +72,31 @@ function draw(id, html) {
   for (const d of el.querySelectorAll("details[data-k]")) if (open.has(d.dataset.k)) d.open = open.get(d.dataset.k);
   if (focus) $(focus)?.focus({ preventScroll: true });
 }
+const topOf = el => el?.checkVisibility() ? el.getBoundingClientRect().top : NaN;
+let used = null;                   // the control the player used last
+for (const type of ["click", "focusin"]) document.addEventListener(type, e => { if (!e.target.closest?.(".tabs, #toast, #editor")) used = e.target; }, true);
+/** Redraw and keep the last used control at the same place on the screen. When it is gone, the control above it keeps its place.
+    When the player has scrolled away from it, the middle of the screen keeps its place. */
+function keepPlace(redraw) {
+  const dialog = document.querySelector("dialog[open]"), page = dialog ?? document.scrollingElement, body = dialog?.firstElementChild ?? $("app");
+  const pressed = topOf(used), from = pressed >= 0 && pressed < innerHeight ? pressed : innerHeight / 2, now = el => topOf(el.isConnected ? el : $(el.id));
+  const near = [...(dialog ?? document).querySelectorAll("input, select, summary, button")].map(el => [el, topOf(el)])
+    .filter(([el, top]) => top >= 0 && top < innerHeight && !el.closest(".tabs, #toast, [data-closegate]"))
+    .sort(([, a], [, b]) => (a > from + 24) - (b > from + 24) || Math.abs(a - from) - Math.abs(b - from)); // 24 pixels is still the same row
+  redraw();
+  body.style.marginTop = body.style.minHeight = "";
+  if (used && !used.isConnected) used = $(used.id);
+  const [el, top] = near.find(([el]) => !Number.isNaN(now(el))) ?? [];
+  if (!el) return;
+  page.scrollTop += now(el) - top;
+  const rest = now(el) - top; // what is left when the page cannot scroll that far
+  if (rest <= -1) body.style.marginTop = `${-rest}px`;
+  if (rest >= 1) {
+    const below = parseFloat(getComputedStyle(body.parentElement).paddingBottom);
+    body.style.minHeight = `${rest + page.clientHeight - below - body.getBoundingClientRect().top}px`;
+    page.scrollTop += rest;
+  }
+}
 const list = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 const bar = (n, of, label) => `<div class="progress" role="progressbar" aria-label="${esc(label)}" aria-valuenow="${n}" aria-valuemax="${of}"><div style="width:${Math.min(100, n / of * 100)}%"></div></div>`;
 
@@ -277,7 +302,7 @@ function logRow(e, i) {
       ${e.driven && !e.scanned ? `<span class="tag opt">Driven</span>` : ""}
       ${[e.habitat && `Lives in: ${e.habitat}`, e.about, e.couldBe && `Could be ${e.couldBe.join(" or ")}`, e.whereFound && `Found: ${e.whereFound}`, e.region, e.timeOfDay, e.notes]
         .filter(Boolean).map(t => `<br><span class="hint">${esc(t)}</span>`).join("")}</span></label>
-    ${e.id ? `<button class="small" data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.name)}">Edit</button>` : ""}
+    <button class="small" ${e.id ? `data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.name)}"` : `style="visibility:hidden" disabled`}>Edit</button>
     ${kind === "vehicles" && e.isBaseModel == null ? `<div class="segments small ask"><button data-setbase="true" data-id="${esc(e.id)}">Base model</button><button data-setbase="false" data-id="${esc(e.id)}">Standout</button></div>` : ""}</li>`;
 }
 function renderLog() {
@@ -295,7 +320,7 @@ function renderLog() {
   }).join(""));
   const inTab = words.length ? rows : rows.filter(tabs[logTab][1]), groupOf = e => e[log.group] ?? e.set;
   const groups = kind === "vehicles" && !words.length ? [...new Set(inTab.map(groupOf).filter(Boolean))] : [], chosen = $("log-filter").value;
-  $("log-filter").hidden = !groups.length;
+  $("log-filter").hidden = kind !== "vehicles"; $("log-filter").disabled = !groups.length;
   $("log-filter").innerHTML = `<option value="">All ${logTab === 1 ? "sets" : "classes"}</option>` + groups.map(g => `<option ${g === chosen ? "selected" : ""}>${esc(g)}</option>`).join("");
   const group = $("log-filter").value;
   const shown = inTab.filter(e => words.every(w => plain(e.name).includes(w)) && (!group || groupOf(e) === group) && (!status || (status === "done") === !!e.logged));
@@ -380,12 +405,13 @@ function renderMore() {
     <span class="hint">${esc(h.date || "")}</span></li>`).join("")}</ul>` : `<p class="hint">No entries yet. A progress photo adds one.</p>`);
   renderPins();
 }
-function render() { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderEnding(); renderMore(); }
+function render() { keepPlace(() => { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderEnding(); renderMore(); }); }
 
 function showTab(name) {
   $("toast").hidden = true;
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== `tab-${name}`; });
+  $("app").style.marginTop = $("app").style.minHeight = "";
   history.replaceState(null, "", "#" + name); scrollTo(0, 0);
 }
 
@@ -436,9 +462,9 @@ document.addEventListener("click", e => {
   if (d.add) setCount(d.add, { add: 1 });
   if (d.opengate) $("gate").showModal();
   if (d.closegate) $("gate").close();
-  if (d.view) { view = d.view; $("search").value = ""; renderMissions(); }
-  if (d.kind) { kind = d.kind; logTab = 0; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
-  if (d.logtab) { logTab = Number(d.logtab); $("log-search").value = ""; $("log-filter").value = ""; renderLog(); }
+  if (d.view) { view = d.view; $("search").value = ""; keepPlace(renderMissions); }
+  if (d.kind) { kind = d.kind; logTab = 0; $("toast").hidden = true; $("log-search").value = ""; $("log-filter").value = ""; keepPlace(renderLog); }
+  if (d.logtab) { logTab = Number(d.logtab); $("log-search").value = ""; $("log-filter").value = ""; keepPlace(renderLog); }
   if (e.target.id === "log-own") { $("log-search").value = ""; logTab = kind === "vehicles" ? 2 : S.options.animalGroups.indexOf("Other"); logIt(d.log); }
   if (d.status && d.value) setStatus(d.status, d.value);
   if (d.editChoice) { editChoice(S.ending.choices.find(c => c.id === d.editChoice)); $("ch-choice").focus(); }
@@ -452,8 +478,8 @@ document.addEventListener("click", e => {
   if (d.delMarker && confirm("Delete this marker?")) change("DELETE", `/api/markers/${encodeURIComponent(d.delMarker)}`);
   if (d.editMarker) startMarkerEdit(d.editMarker);
 });
-["search", "filter-chapter", "filter-status"].forEach(id => $(id).addEventListener("input", renderMissions));
-["log-search", "log-filter", "log-status"].forEach(id => $(id).addEventListener("input", renderLog));
+["search", "filter-chapter", "filter-status"].forEach(id => $(id).addEventListener("input", () => keepPlace(renderMissions)));
+["log-search", "log-filter", "log-status"].forEach(id => $(id).addEventListener("input", () => keepPlace(renderLog)));
 $("filter-chapter").innerHTML += [1, 2, 3, 4, 5].map(n => `<option value="${n}">Chapter ${n}</option>`).join("");
 
 $("choice-form").onsubmit = async e => {
