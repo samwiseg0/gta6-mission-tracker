@@ -108,8 +108,8 @@ Start of Chapter 2, read on January 1, 2027:
   GTABoss, https://www.gtaboss.gg/gta-6/guides/gta-6-mission-breakfast-run
 - Chapter 2 deadlines: ScreenRant, https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/ ;
   A90skid, https://www.a90skid.com/gta-6-all-missables-in-chapter-2-guide/
-- "Buy supplies" is the objective of Just Moved In in PowerPyx, GTA Wiki and AllThings.How. No guide
-  gives a map label for Just Moved In or Behind on Payments, so the data has none.
+- "Buy supplies" is the objective of Just Moved In in PowerPyx, GTA Wiki and AllThings.How. AllThings.How
+  shows the cards of Just Moved In and Behind on Payments under their own names, so the data has no map label.
 
 Story tasks of Chapters 3 to 5, read on January 1, 2027:
 
@@ -220,8 +220,7 @@ How these were used:
 
 - The 35 lines for 100% come from PowerPyx, Push Square and Overgear. Nerd Snack
   quotes IGN's list, which could not be read directly.
-- Map labels in `data/missions.json` come from PowerPyx and match GTABase, Read
-  Dork, GTA6 Basecamp or GTA Wiki. Missions without a label have none in the guides.
+- Map labels in `data/missions.json` and `data/items.json` are covered in "Map labels" below.
 - Mission order and labels were also compared with GTABase
   (https://www.gtabase.com/gta-6/missions/), GamesFuze
   (https://gamesfuze.com/gta-6-wiki/missions/), PlayDay
@@ -232,6 +231,61 @@ How these were used:
   agree are not proof.
 - No guide has a full list of random events. The data has the nine that guides describe
   in detail.
+
+## Map labels
+
+Read on January 1, 2027. A map label is the name on the map or in the Story list (Map > Story) before
+the mission starts. An entry without a label shows its own name there, or starts by itself or by phone.
+
+- PowerPyx puts the map name in brackets in its walkthrough titles:
+  https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/ and
+  https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/
+- GTABase has the line "On the map, it's listed as" on its mission pages:
+  https://www.gtabase.com/gta-6/missions/ and https://www.gtabase.com/gta-6/strangers/
+- Bloxodes has a "Starting marker" for each mission: https://bloxodes.com/wiki/gta-6/story-missions
+- AllThings.How quotes the cards of the Story list, with one page per chapter from
+  https://allthings.how/gta-6-chapter-1-missions-list/ to
+  https://allthings.how/gta-6-chapter-5-missions-list/ , and
+  https://allthings.how/gta-6-optional-missions/
+- PowerPyx and GTABase agree on the label of all 73 main missions that have one. Girls' Trip and Slam Dunk
+  both show as Find Painkillers in PowerPyx, GTABase, Bloxodes and AllThings.How.
+
+Some missions have more than one card, one after the other. These names come from:
+
+- Dubious Provenance: PowerPyx for Visit the Antique Store, Find Halifax and Speak with Evelyn,
+  https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/ ;
+  AllThings.How for Statue Appraisal, https://allthings.how/gta-6-dubious-provenance-walkthrough/ ;
+  AllThings.How, https://allthings.how/gta-6-find-halifax-walkthrough/ , and
+  GTABoom, https://www.gtaboom.com/gta-6-dubious-provenance-walkthrough , for Find Halifax
+- Pick Up Lucia (Coming Home), only in AllThings.How: https://allthings.how/gta-6-coming-home-walkthrough/
+- Meet Raul (First Impressions), only in AllThings.How: https://allthings.how/gta-6-first-impressions-walkthrough/
+- DWNPLY's Car (Cooties), only in AllThings.How: https://allthings.how/gta-6-ride-or-die-walkthrough/
+- Climbing the Cellerichain: Push Square,
+  https://www.pushsquare.com/guides/gta-6-climbing-the-cellerichain-andy-visit-andys-new-house-walkthrough , and
+  RankedBoost, https://rankedboost.com/gta/strangers-and-freaks/ , for Visit Andy's New House ;
+  only AllThings.How for Deliver Cellerica Products, https://allthings.how/gta-6-deliver-cellerica-products/
+- Work the McKittrick Farm, only in AllThings.How: https://allthings.how/gta-6-investigate-the-pilot/
+
+Other labels:
+
+- Take Care of Jason: the map shows Take Care of Jason, then Check on Jason. Play Nurse is the name in the
+  pause menu and on the save. eGamers,
+  https://egamers.io/gta-6-take-care-of-jason-guide-motel-check-ins-the-play-nurse-name-and-whether-its-missable/ ;
+  The Click, https://www.theclick.gg/gta-6-take-care-of-jason-walkthrough/ ;
+  GamingProMax, https://gamingpromax.com/gta-6-take-care-of-jason-walkthrough/
+- Tyrone's Gift shows as Collect Tyrone's Gift: PowerPyx,
+  https://www.powerpyx.com/gta-6-collect-tyrones-gift-walkthrough/ ; GTABase ;
+  The Click, https://www.theclick.gg/gta-6-collect-tyrones-gift/
+- Search for the Skunk Ape and Help Kirk Find Mr. Mangrove show under those names in GTABase. Skunk Apeology 101
+  and Advanced Skunk Apeonomics are the titles the game shows once each one starts.
+- Tyrone has no label. The guides give the card Speak with Tyrone to Here, Kitty Kitty, which follows it at once.
+
+Where the guides disagree:
+
+- Kitty Litter Labs: AllThings.How quotes the card Take Out Kitty Litter,
+  https://allthings.how/gta-6-kitty-litter-lab-locations/ . GTABase says the map shows Kitty Litter Labs.
+- Safe Word: PowerPyx, GTABase and GTA6 Basecamp have Steal the Practice Safe. The card in AllThings.How says
+  Steal a Practice Safe, https://allthings.how/gta-6-safe-word-walkthrough/ . The data has the first.
 
 ## Collectible cards
 
