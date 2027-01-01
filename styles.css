@@ -40,6 +40,7 @@ input[type=radio]{accent-color:var(--accent)}
 .visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 label:not(.check,.tick,.button){display:block;margin:10px 0;color:var(--muted);font-size:.9rem}
 label>select,label>input:not([type=checkbox],[type=radio],[type=file]){display:block;width:100%;margin-top:4px;font-size:1rem}
+label>select{padding-right:4px}
 
 .filters,.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .filters input[type=search]{flex:1 1 100%}
@@ -47,6 +48,7 @@ label>select,label>input:not([type=checkbox],[type=radio],[type=file]){display:b
 .row.tight{flex-wrap:nowrap;margin:4px 0 10px}
 .row.tight input{flex:1;min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 10px}
+#tab-more .grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .segments{display:flex;gap:6px;margin:10px 0}
 .segments>*{flex:1}
 .segments button[aria-pressed=true]{border-color:var(--accent);color:var(--text);font-weight:600}

@@ -368,7 +368,9 @@ function editChoice(c) {
 /* ---- More tab ---- */
 function renderMore() {
   const visible = missions().filter(m => !m.hidden);
-  const options = visible.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (Chapter ${m.chapter})</option>`).join("");
+  // The chapter is a heading in the open menu. At 360 pixels a closed menu has no room for a long name and its chapter.
+  const options = [1, 2, 3, 4, 5].map(n => [n, visible.filter(m => m.chapter === n)]).filter(([, list]) => list.length).map(([n, list]) =>
+    `<optgroup label="Chapter ${n}">${list.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("")}</optgroup>`).join("");
   for (const [id, first] of [["bulk-select", ""], ["pf-mission", `<option value="">None</option>`], ["mk-mission", `<option value="">None</option>`], ["ch-mission", `<option value="">Not set</option>`]]) {
     const value = $(id).value; $(id).innerHTML = first + options; if (value) $(id).value = value;
   }
