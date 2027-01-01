@@ -100,6 +100,13 @@ them, read on December 31, 2026:
 - Push Square, GTA 6 100% Completion Checklist: https://www.pushsquare.com/guides/gta-6-100percent-completion-checklist
 - Push Square, GTA 6 Trophy Guide and Roadmap: https://www.pushsquare.com/guides/gta-6-trophy-guide-and-roadmap
 - Read Dork, GTA 6 Walkthrough: https://readdork.com/gaming/gta-6-walkthrough
+- AllThings.How, Recover Stashed Cocaine: https://allthings.how/gta-6-recover-stashed-cocaine/
+- GTA Playbook, Down to Earth: https://gtaplaybook.com/gta6/answers/down-to-earth/
+- GTA Playbook, Where to Sell Drugs: https://gtaplaybook.com/gta6/guides/dealing-drugs/
+- Raiddex, Where to Sell Drugs: https://raiddex.com/en/gta-6/guides/sell-drugs
+- NerdsChalk, Stashed Cocaine in Jason's Shed: https://nerdschalk.com/jasons-shed-cocaine-stash-gta-6/
+- Output Lag, Donnie's Drug Money: https://outputlag.com/guides/gta-6-donnie-packages-drug-money/
+- GTA6BUGS, Donnie Not Paying: https://gta6bugs.com/bugs/gta-6-donnie-didnt-pay-drug-money-mailbox
 - Timesaver, GTA 6 Random Events: https://timesaver.gg/blog/gta-6-random-events
 - VI Field Guide, Walkthrough: https://vifieldguide.com/walkthrough/
 
