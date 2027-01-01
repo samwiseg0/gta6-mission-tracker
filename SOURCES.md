@@ -85,6 +85,14 @@ Start of Chapter 2, read on January 1, 2027:
 - Painkiller Supplier: PowerPyx, https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/ ;
   eGamers, https://egamers.io/gta-6-dunk-not-calling-painkiller-supplier-is-a-timed-wait/ ;
   GTABase, which names it Got Pills?, https://www.gtabase.com/gta-6/missions/painkiller-supplier
+- Take Care of Jason: PowerPyx, https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/ ;
+  GTABase, which names it Play Nurse, https://www.gtabase.com/gta-6/missions/take-care-of-jason
+- Prepare for Vice City: PowerPyx, https://www.powerpyx.com/gta-6-prepare-for-vice-city-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/prepare-for-vice-city ;
+  AllThings.How, https://allthings.how/gta-6-prepare-for-vice-city/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-prepare-for-vice-city-walkthrough-how-to-raise-15000-in-chapter-2/
+- Both tasks run for a large part of the chapter. They stand where they end, so that marking everything
+  up to an earlier mission does not tick them. PowerPyx and GTABase list them where they start.
 - New Look and How Do I Look? are main missions in PowerPyx and GTABase. GTA Wiki,
   https://gta.wiki/w/Storyline_in_GTA_6 , and A90skid (below) list them as optional until Checking Out.
   MetaForge, https://metaforge.app/gta-6/gta-6-chapter-2-optional-tasks , and A90skid also accept a hair
@@ -527,6 +535,10 @@ When the weapons open:
   GamingProMax). When you pay late, AllThings.How, Ici Leonida and GamingProMax have $1,500.
 - Paying the motel bill: before Checking Out (ScreenRant, A90skid, GameRiv) vs. no deadline in the
   others. No guide says that an unpaid bill blocks Checking Out.
+- Take Care of Jason and Prepare for Vice City: main missions (PowerPyx, GTABase) vs. not in the lists
+  with 91 main missions.
+- The $15,000 for Checking Out: only the BuckMe balance counts (AllThings.How, with its own screenshots).
+  PowerPyx, GTABase and Magic Game World only advise you to bank the cash.
 - Ambulance Chaser is gone after Slam Dunk (RankedBoost, GTABoss, The Droid Guy, and ScreenRant as a
   deadline). PowerPyx and Video Games Chronicle name no deadline.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
