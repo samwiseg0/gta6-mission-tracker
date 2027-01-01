@@ -245,7 +245,7 @@ https://www.gtabase.com/gta-6/missions/ . VI Field Guide
 | House repairs | Gone Fishing | Video Games Chronicle, GTABase, FinalBoss |
 | Magazines at Jason's house | Gone Fishing, which opens the house | Read Dork, VI Field Guide |
 | Mandy's cigars | Unwanted Attention, which opens Pipework | PowerPyx, Read Dork |
-| Clock In | Building a Life | AllThings.How, but see below |
+| Clock In | Down to Earth | a player, see below |
 | Search for the Skunk Ape | Gone Fishing, with a flyer and a call | Push Square, FinalBoss, Pixel Twelve |
 | Search for Tree Effigies | Search for the Skunk Ape, by a text | PowerPyx, Read Dork, FinalBoss |
 | Help Kirk Find Mr. Mangrove | the effigies, from Chapter 2 | PowerPyx, Read Dork, FinalBoss |
@@ -459,6 +459,8 @@ When the weapons open:
   Lawyer Up in Chapter 4.
 - Clock In: AllThings.How shows it the morning after Building a Life. MetaForge got it after Day
   Release. AltWire agrees with AllThings.How but cites it, so the two count as one source.
+  A player did it before Building a Life and Day Release, with Down to Earth done, so the start here
+  is Down to Earth.
 - Ring the Bell! after Swamped: every guide says it is gone. Players in the GTABase comments
   got the text again before Tourist Trap. The deadline here stays Swamped.
 - Rusty Anchor T-shirt and cap: free (Games.gg, GTA VI Field Guide) vs. for sale (GTABase). Games.gg and
