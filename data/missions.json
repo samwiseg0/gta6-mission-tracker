@@ -962,27 +962,31 @@
       ]
     },
     {
-      "id": "afternoon-delight",
-      "name": "Afternoon Delight",
+      "id": "thrillbillies",
+      "name": "Thrillbillies",
       "chapter": 2,
       "chapterName": "Paradise Lost",
       "order": 41,
-      "mainOrder": 32,
-      "chapterOrder": 10,
-      "type": "main",
-      "countsAsMain": true,
-      "character": "Jason & Lucia",
+      "mainOrder": null,
+      "chapterOrder": null,
+      "type": "optional",
+      "countsAsMain": false,
+      "character": null,
       "gate": null,
       "missable": false,
+      "notes": "Optional story mission, not counted in the 91 main missions. Some guides count it and get totals of 93 or 94. Opens after Coffee Break, which marks it on the map. A player saw it as a pink W marker near Frogswater. Guides say it stays open into Chapter 3, so you do not lose it at Checking Out.",
       "best_way": [
-        "After this mission, Billy's optional jobs (Thrillbillies, Twist Wrist, Smash, Grab) are open. Guides say they stay open into Chapter 3.",
-        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
+        "Go to the Thrillbilly Mud Club near Frogswater, east of Port Gellhorn. At the entrance, buy an outfit for Jason and one for Lucia at the merch stall.",
+        "Rent a dirt bike at Roostere's Rentals. The Sanchez costs $250 and the Manchez is cheaper. Guides disagree on whether the Sanchez is faster, and either one is enough to finish the job.",
+        "You race 13 other riders and only have to avoid last place. First place pays $2,500 and third place about $625, into BuckMe.",
+        "Keep away from the cars on the track. One hit can throw you off the bike.",
+        "Billy's later jobs need this one, and the last of them gives a trophy."
       ],
-      "mapLabel": "Rob Vicki's Boss"
+      "mapLabel": "Check Out the Mud Club"
     },
     {
-      "id": "thrillbillies",
-      "name": "Thrillbillies",
+      "id": "twist-wrist-smash-grab",
+      "name": "Twist Wrist, Smash, Grab",
       "chapter": 2,
       "chapterName": "Paradise Lost",
       "order": 42,
@@ -993,32 +997,40 @@
       "character": null,
       "gate": null,
       "missable": false,
-      "notes": "Optional story mission, not counted in the 91 main missions. Some guides count it and get totals of 93 or 94. Guides say it stays open into Chapter 3, so you do not lose it at Checking Out.",
+      "notes": "Optional story mission, not counted in the 91 main missions. Some guides count it and get totals of 93 or 94. Opens after Thrillbillies, when Billy texts. Guides say the text comes between a few hours and a day later in the game. Guides say it stays open into Chapter 3, so you do not lose it at Checking Out.",
       "best_way": [
-        "This story mission is optional, and the main story does not need it. Guides say that missing optional jobs does not block trophies or 100%.",
-        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
+        "Go to the marker at the mini-mall in Port Gellhorn and use the bench. Billy comes and brings you a dirt bike.",
+        "Stay close to the armored van until it crashes. It is unknown whether you have to shoot at it, because the guides disagree.",
+        "Put the bomb on the rear doors and step back before you set it off. The job can fail if the blast hits Billy's crew.",
+        "You can leave the guard alone. Take the bag and stay close to Billy on the way out.",
+        "The job pays $2,000. You can keep the bike, a Highwayman Sanchez, if you park it in a garage and register it with Moses.",
+        "Billy's later jobs need this one, and the last of them gives a trophy."
       ],
-      "mapLabel": "Check Out the Mud Club"
+      "mapLabel": "Join Billy on a Job"
     },
     {
-      "id": "twist-wrist-smash-grab",
-      "name": "Twist Wrist, Smash, Grab",
+      "id": "afternoon-delight",
+      "name": "Afternoon Delight",
       "chapter": 2,
       "chapterName": "Paradise Lost",
       "order": 43,
-      "mainOrder": null,
-      "chapterOrder": null,
-      "type": "optional",
-      "countsAsMain": false,
-      "character": null,
+      "mainOrder": 32,
+      "chapterOrder": 10,
+      "type": "main",
+      "countsAsMain": true,
+      "character": "Jason & Lucia",
       "gate": null,
       "missable": false,
-      "notes": "Optional story mission, not counted in the 91 main missions. Some guides count it and get totals of 93 or 94. Guides say it stays open into Chapter 3, so you do not lose it at Checking Out.",
+      "notes": "Opens some time after Coffee Break, when Vicki calls while you save toward the $15,000. Guides say the call can take a while, so do other jobs until then.",
       "best_way": [
-        "This story mission is optional, and the main story does not need it. Guides say that missing optional jobs does not block trophies or 100%.",
-        "This is general prep for Chapter 2. Save toward the $15,000 you need at Checking Out. Register the cars you want to keep with Moses. Make a manual save at the start and the end of the chapter."
+        "Vicki sends you $10,000 through BuckMe the next day.",
+        "If you go there alone, the game calls your partner for you.",
+        "To get Jason in, go behind the club, wait until the two bouncers walk away and climb the fence.",
+        "The choice between Help and Don't Help does not change the pay. Don't Help is quicker.",
+        "The safe code is 2008.",
+        "Thrillbillies opens after Coffee Break, and Twist Wrist, Smash, Grab opens after Thrillbillies. Guides say both stay open into Chapter 3."
       ],
-      "mapLabel": "Join Billy on a Job"
+      "mapLabel": "Rob Vicki's Boss"
     },
     {
       "id": "prepare-for-vice-city",
