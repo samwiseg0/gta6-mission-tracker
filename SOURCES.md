@@ -73,6 +73,29 @@ Start of Chapter 2, read on January 1, 2027:
   GamingProMax, https://gamingpromax.com/gta-6-just-moved-in-walkthrough/ ;
   Video Games Chronicle, https://www.videogameschronicle.com/guide/gta-6-just-moved-in-mission-walkthrough ;
   NerdsChalk, https://nerdschalk.com/buy-supplies-just-moved-in-gta-6/
+- New Look: PowerPyx, https://www.powerpyx.com/gta-6-new-look-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/new-look ;
+  GamingProMax, https://gamingpromax.com/gta-6-new-look-walkthrough/ ;
+  HeistAtlas, https://heistatlas.com/en/database/missions/new-look/
+- How Do I Look?: PowerPyx, https://www.powerpyx.com/gta-6-how-do-i-look-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/how-do-i-look ;
+  GamingProMax, https://gamingpromax.com/gta-6-how-do-i-look-walkthrough/ ;
+  HeistAtlas, https://heistatlas.com/en/database/missions/how-do-i-look/ ;
+  ViceTally, https://vicetally.com/guides/gta-6-full-story-walkthrough/
+- Painkiller Supplier: PowerPyx, https://www.powerpyx.com/gta-6-painkiller-supplier-walkthrough/ ;
+  eGamers, https://egamers.io/gta-6-dunk-not-calling-painkiller-supplier-is-a-timed-wait/ ;
+  GTABase, which names it Got Pills?, https://www.gtabase.com/gta-6/missions/painkiller-supplier
+- New Look and How Do I Look? are main missions in PowerPyx and GTABase. GTA Wiki,
+  https://gta.wiki/w/Storyline_in_GTA_6 , and A90skid (below) list them as optional until Checking Out.
+  MetaForge, https://metaforge.app/gta-6/gta-6-chapter-2-optional-tasks , and A90skid also accept a hair
+  color or makeup for New Look. MetaForge and GTABase say you can call Dunk yourself.
+- Slam Dunk: PowerPyx, https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/slam-dunk ;
+  The Droid Guy, https://thedroidguy.com/gta-6-slam-dunk-mission-1294128
+- Breakfast Run: PowerPyx, https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/breakfast-run ;
+  GamingProMax, https://gamingpromax.com/gta-6-breakfast-run-walkthrough/ ;
+  GTABoss, https://www.gtaboss.gg/gta-6/guides/gta-6-mission-breakfast-run
 - Chapter 2 deadlines: ScreenRant, https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/ ;
   A90skid, https://www.a90skid.com/gta-6-all-missables-in-chapter-2-guide/
 - "Buy supplies" is the objective of Just Moved In in PowerPyx, GTA Wiki and AllThings.How. No guide
