@@ -1,5 +1,5 @@
 "use strict";
-/* Page for the tracker server. All progress lives in the server's save, so
+/* Page for the tracker server. All progress is in the server's save, so
    every change goes through the REST API and the page redraws from /api/state.
    Photos are the exception: they stay in this browser's IndexedDB. */
 const $ = id => document.getElementById(id);
@@ -112,7 +112,7 @@ function cardRow(c, inSearch) {
 /** One side item, 100% line or trophy. An item with a target gets a number field instead of a tick. */
 function itemRow(i, where) {
   const id = `${where}-${i.id}`, show = n => i.unit === "$" ? money(n) : n.toLocaleString("en-US");
-  const noTag = i.done || ("csg".includes(where) && i.deadlineWhen === "before"); // the heading above already names the mission
+  const noTag = i.done || ("csg".includes(where) && i.deadlineWhen === "before"); // the heading above already shows the mission
   const name = `${esc(i.name)} ${i.gold ? `<span class="tag gold">${i.gold === "full" ? "Gold" : "Part gold"}</span>` : ""} ${noTag ? "" : i.deadline ? `<span class="tag ${i.closed ? "shut" : ""}">${closesText(i)}</span>` : i.missable ? `<span class="tag">Can be missed</span>` : ""}
     ${i.done || i.closed || i.available || !startText(i) || ["requirement", "trophy"].includes(i.category) ? "" : `<span class="tag opt">${startText(i)}</span>`}
     ${i.confidence === "confirmed" ? "" : `<span class="tag opt">${i.confidence === "disputed" ? "Guides differ" : "Unverified"}</span>`}
@@ -264,8 +264,7 @@ const LOG = {
     fields: [["name", "Name"], ["group", "Group", "groups"], ["studied", "Studied", "tick"], ["region", "Region"], ["habitat", "Habitat"],
       ["timeOfDay", "Time of day"], ["dateLogged", "Date", "date"], ["notes", "Notes"]] },
 };
-/** Every known vehicle or animal, with the player's entry when there is one, and then the player's own entries. */
-/** Return the catalog in the order of the game's own list, then the entries the catalog does not have. */
+/** Return the catalog in the order of the game's own list, with the player's entries filled in, then the entries the catalog does not have. */
 function logRows() {
   const byId = new Map(S[kind].map(e => [e.listId, e]));
   return [...C[kind].map(r => ({ ...r, id: null, notes: null, about: r.notes, ...byId.get(r.id) })), ...S[kind].filter(e => !e.listId)];

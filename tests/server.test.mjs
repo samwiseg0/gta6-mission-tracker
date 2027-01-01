@@ -1,4 +1,4 @@
-// REST API, shared save, migration, token, simultaneous writes and hidden names.
+// Tests for the REST API, the shared save, migration, the token, simultaneous writes and hidden names.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
@@ -48,7 +48,7 @@ function mcp(paths) {
   });
 }
 
-test("a change through MCP shows in REST and in the live events, and the reverse", async () => {
+test("a change through MCP shows in the REST API and the live events, and a change through REST shows in MCP", async () => {
   const { paths, base, call } = await serve(), tool = mcp(paths), stop = new AbortController();
   const events = (await fetch(base + "/api/events", { signal: stop.signal })).body.getReader();
   await events.read();
@@ -64,7 +64,7 @@ test("a change through MCP shows in REST and in the live events, and the reverse
   assert.equal((await tool("next_up")).data.next.id, "gone-fishing");
 });
 
-test("items can be filtered, and the summary and next mission follow", async () => {
+test("items can be filtered, and the summary and the next mission match the save", async () => {
   const { call } = await serve();
   const marked = await call("PUT", "/api/items/hey-arnold/done", { upToHere: true });
   assert.equal(marked.body.progress.mainDone, 8);
@@ -121,7 +121,7 @@ test("an old progress.json and markers.json move into the shared save without lo
   assert.deepEqual(openStore(paths).read(), save, "a second read changes nothing");
 });
 
-test("a web app export and a bare markers list import, and merge keeps what is there", async () => {
+test("a web app export and a plain markers list can be imported, and a merge keeps what is there", async () => {
   const { call } = await serve();
   await call("PUT", "/api/items/prologue/done", {});
   await call("POST", "/api/vehicles", { name: "Test Car" });
@@ -146,7 +146,7 @@ test("a damaged save is reported and left alone", () => {
   assert.equal(existsSync(paths.progressPath + ".lock"), false);
 });
 
-test("simultaneous writes from several processes all land", async () => {
+test("simultaneous writes from several processes are all saved", async () => {
   const { paths, call } = await serve(), tools = [mcp(paths), mcp(paths), mcp(paths)];
   const names = Array.from({ length: 60 }, (_, i) => `Car ${i}`);
   const results = await Promise.all(names.map((name, i) => i % 4 === 3 ? call("POST", "/api/vehicles", { name }) : tools[i % 4]("log_vehicle", { name })));
@@ -273,7 +273,7 @@ test("counts and dollar totals can be set, raised, and cleared", async () => {
   assert.equal((await tool("mark_done", { item: "Stick Ups" })).data.item.done, true);
 });
 
-test("a total follows its parts and the logs, without counting anything twice", async () => {
+test("a total adds up its parts and the logs, and counts nothing twice", async () => {
   const { call } = await serve(), set = (id, body) => call("PUT", `/api/items/${id}/count`, body);
   const count = async id => (await call("GET", `/api/items/${id}`)).body.count;
   await set("req-stunts", { count: 45 });
@@ -306,7 +306,7 @@ test("next_up warns about everything the next mission closes", async () => {
   assert.match((await call("GET", "/api/next")).body.warning, /point of no return.*manual save/);
 });
 
-test("a checklist line and the items it stands for stay in step", async () => {
+test("a tick on a checklist line ticks its items, and ticked items tick the line", async () => {
   const paths = tempPaths(), line = "ch1-tourist-trap:shirley";
   writeFileSync(paths.progressPath, JSON.stringify({ schemaVersion: 1, done: [], checklist: { [line]: true } }));
   const { call } = await serve({ paths }), checklist = async () => (await call("GET", "/api/state")).body.checklist[line];

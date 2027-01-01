@@ -88,7 +88,7 @@ async function readBody(req) {
   return body;
 }
 
-/** Return the HTTP server. With a token, every /api request must carry it. */
+/** Return the HTTP server. With a token, every /api request must include the token. */
 export function createTrackerServer({ paths = savePaths(), token = null } = {}) {
   const tracker = openTracker(paths), table = routes(tracker), listeners = new Set();
   const announce = () => { for (const res of listeners) res.write("data: changed\n\n"); };

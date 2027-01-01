@@ -33,7 +33,7 @@ function streamUrl(channel) {
   stop(`yt-dlp could not open the channel ${channel}: ${r.stderr.trim().split("\n").at(-1)}`);
 }
 
-/** Wait until the newest parts of the stream are the channel itself. Twitch gives every other part, such as an ad, another title than "live". */
+/** Wait until the newest parts of the stream are the channel itself. Every other part, such as an ad, has a title other than "live". */
 async function waitForPicture(url) {
   for (const start = Date.now(); Date.now() - start < AD_WAIT_MS; await new Promise(done => setTimeout(done, 3000))) {
     const res = await fetch(url, { signal: AbortSignal.timeout(15_000) }).catch(() => null);

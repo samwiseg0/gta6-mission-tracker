@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * GTA 6 Mission Tracker — MCP server (stdio, zero dependencies).
+ * MCP server for the GTA 6 Mission Tracker (stdio, no dependencies).
  *
- * Implements the Model Context Protocol JSON-RPC 2.0 handshake by hand:
- * newline-delimited JSON on stdin/stdout. Tools:
+ * The server speaks the Model Context Protocol, JSON-RPC 2.0 with one JSON message per
+ * line on stdin and stdout. Tools:
  *   list_missions  filter missions by chapter / status / search
- *   get_warnings   chapter gates with checklists and missables
+ *   get_warnings   chapter gates with their checklists and what can be missed
  *   next_up        next missions, what they close, open side content and the
  *                  nearest gate, from the shared save, a progress object or
  *                  a last-completed mission name/id
@@ -22,8 +22,8 @@
  *   log_choice     a story choice and its effect
  *   whats_missable what closes from here, and which mission closes it
  *
- * The save is the same file the web server uses: $GTA6_PROGRESS, else
- * --progress <path>, else ./progress.json in the repo root.
+ * The save is the same file the web server uses. The path comes from $GTA6_PROGRESS,
+ * then --progress <path>, then progress.json in the repo root.
  * Format: docs/progress-format.md.
  * Spoiler policy: mission names and mechanical warnings only. The finale
  * choices only come back from set_status with spoilers: true.
