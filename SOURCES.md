@@ -106,6 +106,40 @@ Start of Chapter 2, read on January 1, 2027:
   GTABase, https://www.gtabase.com/gta-6/missions/breakfast-run ;
   GamingProMax, https://gamingpromax.com/gta-6-breakfast-run-walkthrough/ ;
   GTABoss, https://www.gtaboss.gg/gta-6/guides/gta-6-mission-breakfast-run
+- Thrillbillies: PowerPyx, https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/thrillbillies ;
+  Push Square, https://www.pushsquare.com/guides/gta-6-check-out-the-mud-club-billy-thrillbillies-walkthrough ;
+  MetaForge, https://metaforge.app/gta-6/gta-6-thrillbillies-walkthrough ;
+  Games.gg, https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-thrillbillies-mission-mud-club-race-guide/ ;
+  GTABoss, https://www.gtaboss.gg/gta-6/guides/gta-6-mission-thrillbillies ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-thrillbillies-walkthrough-how-to-win-billys-dirt-bike-race/ ;
+  FinalBoss, for the trophy at the end of Billy's jobs, https://finalboss.io/gta-6-billy-questline
+- Twist Wrist, Smash, Grab: PowerPyx, https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/twist-wrist-smash-grab ;
+  Push Square, https://www.pushsquare.com/guides/gta-6-twist-wrist-smash-grab-billy-walkthrough ;
+  MetaForge, https://metaforge.app/gta-6/gta-6-twist-wrist-smash-grab-walkthrough ;
+  Games.gg, https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-twist-wrist-smash-grab-mission-walkthrough/ ;
+  GTA BOOM, https://www.gtaboom.com/gta-6-twist-wrist-smash-grab-walkthrough-billy-716d ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-twist-wrist-smash-grab-walkthrough-billys-armored-van-job/ ;
+  GTA Wiki, https://gta.wiki/w/Twist_Wrist,_Smash,_Grab
+- Afternoon Delight: PowerPyx, https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/afternoon-delight ;
+  MetaForge, https://metaforge.app/gta-6/gta-6-afternoon-delight-walkthrough ;
+  GamingProMax, https://gamingpromax.com/gta-6-afternoon-delight-walkthrough/ ;
+  GTABoss, https://www.gtaboss.gg/gta-6/guides/gta-6-mission-afternoon-delight
+- Hit Kingpin Bowling: PowerPyx, https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/hit-kingpin-bowling ;
+  PC Gamer, for the safe code, https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/ ;
+  GIGA, https://www.giga.de/games/gta-6-kingpin-bowling-ueberfall-code-alle-wertvollen-gegenstaende--01M8VHDB2TJACCF26D9YDH65NR ;
+  Stealthy Gaming, https://stealthygaming.com/gta-6-kingpin-bowling/
+- Impounded Vehicle: PowerPyx, https://www.powerpyx.com/gta-6-impounded-vehicle-walkthrough/ ;
+  GTABase, https://www.gtabase.com/gta-6/missions/impounded-vehicle ;
+  Games.gg, https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-impounded-vehicle-mission/ ;
+  The Click, https://www.theclick.gg/gta-6-impounded-vehicle/ ;
+  Magic Game World, https://www.magicgameworld.com/gta-6-impounded-vehicle-walkthrough-how-to-get-lucias-car-back/
+- The data lists Billy's two jobs before Afternoon Delight, as GTABase does. Thrillbillies is on the map right
+  after Coffee Break, and Afternoon Delight waits for a call. A player's map showed Thrillbillies as a pink W
+  marker near Frogswater before Afternoon Delight.
 - Chapter 2 deadlines: ScreenRant, https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/ ;
   A90skid, https://www.a90skid.com/gta-6-all-missables-in-chapter-2-guide/
 - "Buy supplies" is the objective of Just Moved In in PowerPyx, GTA Wiki and AllThings.How. AllThings.How
@@ -404,6 +438,7 @@ https://www.gtabase.com/gta-6/missions/ . VI Field Guide
 | Clock Out | Day Release, by a call the next day | PowerPyx, GTABase, GameRiv |
 | Pick Up a Gun | Girls' Trip | PowerPyx, GTABase, VI Field Guide |
 | Hit Avery Pawn, Hit Kingpin Bowling, Impounded Vehicle | Coffee Break | PowerPyx, GTABase, VI Field Guide, Read Dork |
+| Thrillbillies → Twist Wrist, Smash, Grab | Coffee Break, and a text from Billy for the second | PowerPyx, GTABase, Push Square, MetaForge, Games.gg, FinalBoss |
 | Get Your Wheels | Dealer's Choice | PowerPyx, GTABase, VI Field Guide |
 | It's a Date! | Heavy Lifting | PowerPyx, GTABase, VI Field Guide, NoobFeed |
 | Pool Day | Another Life | PowerPyx, GTABase, Magic Game World, NoobFeed |
@@ -666,6 +701,14 @@ Each line gives the topic and then what the guides say. The guides are in parent
   deadline). PowerPyx and Video Games Chronicle give no deadline.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
 - What the mission is called: Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy".
+- The bikes in Thrillbillies: the Sanchez is faster (PowerPyx, GTABase, Games.gg) vs. both have the same speed
+  (MetaForge, with the ratings from the game).
+- Billy's text for Twist Wrist, Smash, Grab: a few hours later in the game (PowerPyx, GTABase, Games.gg,
+  MetaForge) vs. about a day (Push Square).
+- The van in Twist Wrist, Smash, Grab: it crashes by itself (PowerPyx, GTABase, Games.gg, MetaForge) vs. you
+  shoot at it (Push Square, GTA BOOM, Magic Game World, GTA Wiki).
+- Scooter Bros for the car in Impounded Vehicle: already possible (The Click, and a player in the GTABase
+  comments) vs. only later (PowerPyx, GTABase, Games.gg, Magic Game World).
 - Climbing the Cellerichain: after Mami Knows Best and Car Service (PowerPyx, GTABase, Push Square,
   Games.gg, The Click) vs. after First Impressions (MetaForge). GTABase says usually and Push
   Square says it believes so. The tracker uses Car Service, the later mission of the two.
