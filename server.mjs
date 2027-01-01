@@ -106,7 +106,7 @@ export function createTrackerServer({ paths = savePaths(), token = null } = {}) 
       res.end(JSON.stringify(data, null, 2)); };
     // Another website open in the same browser must not reach the API, by a form post or by DNS rebinding.
     if (!token && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host))
-      return send(403, { error: "This server only answers to localhost. Start it with --lan to use another device." });
+      return send(403, { error: "This server only answers to localhost. Start the server with --lan to use another device." });
     if (req.headers.origin && req.method !== "GET" && req.headers.origin.replace(/^https?:\/\//, "") !== host)
       return send(403, { error: "This request came from another website." });
 
@@ -117,11 +117,11 @@ export function createTrackerServer({ paths = savePaths(), token = null } = {}) 
     }
     if (path === "/api/login" && req.method === "POST") {
       const body = await readBody(req);
-      if (token && !sameToken(body.token ?? "", token)) return send(401, { error: "That token is not right." });
+      if (token && !sameToken(body.token ?? "", token)) return send(401, { error: "The token is wrong." });
       return send(200, { ok: true }, token ? { "Set-Cookie": `gta6_token=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000` } : {});
     }
     if (!path.startsWith("/api/")) return send(404, { error: "There is no such page." });
-    if (!allowed(req)) return send(401, { error: "This needs the token. Open the link the server printed when it started." });
+    if (!allowed(req)) return send(401, { error: "This request needs the token. Open the link the server printed when it started." });
     if (path === "/api/events" && req.method === "GET") {
       res.writeHead(200, { ...HEADERS, "Content-Type": "text/event-stream" });
       res.write("retry: 2000\n\n"); listeners.add(res);
@@ -169,8 +169,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!lan) return;
     const hosts = Object.values(networkInterfaces()).flat().filter(n => n.family === "IPv4" && !n.internal).map(n => n.address);
     // A service log keeps what it is sent, so the token only goes to a terminal.
-    if (process.stdout.isTTY) console.log("Open one of these on your phone. The link holds the token, so keep it private.\n" +
+    if (process.stdout.isTTY) console.log("Open one of these links on your phone. The links contain the token, so keep them private.\n" +
       ["localhost", ...hosts].map(h => `  http://${h}:${port}/#token=${token}`).join("\n"));
-    else console.log(`Every device needs the token in ${tokenPath}. Open http://${hosts[0] || "<this computer>"}:${port}/ and enter it.`);
+    else console.log(`Every device needs the token in ${tokenPath}. Open http://${hosts[0] || "<this computer>"}:${port}/ and enter the token.`);
   });
 }

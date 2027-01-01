@@ -26,7 +26,7 @@
  "paths": {
   "/api/login": {
    "post": {
-    "summary": "Sign a browser in. The answer sets a cookie that holds the token.",
+    "summary": "Sign a browser in. The answer sets a cookie with the token.",
     "requestBody": {
      "required": true,
      "content": {
@@ -334,7 +334,7 @@
       }
      },
      "409": {
-      "description": "The name fits several items, and the answer lists the candidates. Or the set has cards without a name, and the answer has needs: alreadyCounted. Nothing is saved.",
+      "description": "The name fits several items, and the answer lists the candidates. Or the set has cards without a name, and the answer has needs with the value alreadyCounted. Nothing is saved either way.",
       "content": {
        "application/json": {
         "schema": {
@@ -1785,7 +1785,7 @@
      {
       "name": "mode",
       "in": "query",
-      "description": "replace (default) swaps the whole save and keeps a backup file. merge only adds. A file that holds only markers is always merged.",
+      "description": "replace (default) swaps the whole save for the file and keeps a backup file. merge only adds. A file that has only markers is always merged.",
       "schema": {
        "type": "string",
        "enum": [
@@ -1817,7 +1817,7 @@
     },
     "responses": {
      "200": {
-      "description": "What the save holds after the import"
+      "description": "What the save has after the import"
      },
      "400": {
       "description": "The input is not valid.",
@@ -1885,7 +1885,7 @@
     "summary": "Listen for changes",
     "responses": {
      "200": {
-      "description": "A server-sent event stream. Each message means the save changed, so read again what you need.",
+      "description": "A server-sent event stream. Each message means that the save changed, so get what you need again.",
       "content": {
        "text/event-stream": {
         "schema": {
@@ -2010,7 +2010,7 @@
       "description": "before: gone when the mission starts. during: only possible in the mission."
      },
      "opensAfter": {
-      "description": "The mission or item that opens it, with id and name. A list of them when all must be done first. The text unknown when the tracker does not know. Missing when the chapter is all there is to say."
+      "description": "The mission or item that opens it, with id and name. A list of them when all must be done first. The text unknown when the tracker does not know. Missing when only the chapter is known."
      },
      "available": {
       "type": [
@@ -2105,7 +2105,7 @@
      },
      "hidden": {
       "type": "boolean",
-      "description": "true when the name is hidden because the chapter is not reached."
+      "description": "true when the name is hidden because the player has not reached the chapter."
      },
      "character": {
       "type": [
