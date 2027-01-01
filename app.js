@@ -220,7 +220,7 @@ function renderMissions() {
     (!st || (st === "done" ? e.done : st === "todo" ? !e.done : st === "closed" ? e.closed : e.missable));
   const filtered = !!(words.length || ch || st), groups = words.length ? [...Object.values(VIEWS).flatMap(make => make()), { key: "cards", title: "Cards", all: C.cards.map(c => ({ ...c, done: cardDone(c) })) }] : VIEWS[view]();
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(!words.length && b.dataset.view === view)));
-  const intro = words.length ? "" : { goal: "What the game asks for 100%. Type the number the game shows. Nothing on this list can be missed for good, per guides.",
+  const intro = words.length ? "" : { goal: "What the game asks for 100%. Type the number the game shows. Guides say you cannot miss anything on this list for good.",
     side: "To see the cards near you, open Collectibles or search for a place, such as Key Lento.",
     trophy: "Trophies have their own targets, so a trophy can be done before the 100% line." }[view] ?? "";
   draw("mission-list", (intro ? `<p class="hint">${intro}</p>` : "") + (groups.map(g => {
@@ -246,7 +246,7 @@ function renderWarnings() {
       <h3>Before you go on</h3>${g.checklist.map(c => checkRow(g, c, "w")).join("")}
       ${g.missables?.length ? `<h3>What closes, and when</h3>${list(g.missables.map(x =>
         `<b>${esc(x.name)}</b>: ${esc(x.deadline)}${x.note ? `. ${esc(x.note)}` : ""}`))}` : ""}
-      ${g.disagreements?.length ? `<p class="hint">Guides disagree: ${g.disagreements.map(esc).join(" ")}</p>` : ""}
+      ${g.disagreements?.length ? `<p class="hint">Guides disagree. ${g.disagreements.map(esc).join(" ")}</p>` : ""}
     </details>`;
   }).join(""));
 }
@@ -255,7 +255,7 @@ function renderWarnings() {
 const LOG = {
   vehicles: { one: "vehicle", group: "class", groups: () => S.options.vehicleClasses, flag: "scanned",
     tabs: () => [["Base models", e => e.isBaseModel === true], ["Standout", e => e.isBaseModel === false], ["Not sure", e => e.isBaseModel == null]],
-    how: "Hold D-pad Up and press R1 to scan with WAiNK. Driving a vehicle once also logs it in the game: tick it, then change it under Edit. Boats and aircraft count, Standouts do not.",
+    how: "Hold D-pad Up and press R1 to scan with WAiNK. Driving a vehicle once also logs it in the game. Tick it here, then change it under Edit. Boats and aircraft count. Standouts do not.",
     fields: [["name", "Name"], ["isBaseModel", "Type", [["", "Not sure"], ["true", "Base model"], ["false", "Standout"]]], ["class", "Class", "groups"],
       ["scanned", "Scanned with WAiNK", "tick"], ["driven", "Driven, not scanned", "tick"], ["whereFound", "Where I found it"], ["dateLogged", "Date", "date"], ["notes", "Notes"]] },
   animals: { one: "animal", group: "group", groups: () => S.options.animalGroups, flag: "studied",
@@ -288,7 +288,7 @@ function renderLog() {
   $("log-search").placeholder = `Find or add ${kind === "vehicles" ? "a vehicle" : "an animal"}`;
   draw("log-progress", `<div class="card"><p class="big"><b>${p.counted}</b> of ${p.target} ${kind === "vehicles" ? "base models" : "animals"}</p>
     ${bar(p.counted, p.target, `${kind} logged`)}
-    <p class="hint">${p.of} exist, per guides. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. They do not count toward 100%.` : ""}</p></div>`);
+    <p class="hint">Guides say there are ${p.of}. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. They do not count toward 100%.` : ""}</p></div>`);
   const typed = $("log-search").value.trim(), words = plain(typed).split(/\s+/).filter(Boolean), status = $("log-status").value;
   draw("log-tabs", tabs.map(([name, test], i) => {
     const all = rows.filter(test), done = all.filter(e => e.logged).length;
@@ -357,7 +357,7 @@ function renderEnding() {
       ${c.effect ? `<br><span class="hint">Effect: ${esc(c.effect)}</span>` : ""}</span>
       <button class="small" data-edit-choice="${esc(c.id)}">Edit</button><button class="small" data-del-choice="${esc(c.id)}">Delete</button></li>`).join("")}</ul>` : `<p class="hint">No choices yet.</p>`);
   draw("finale", finale ? `<p class="banner">${esc(finale.warning)}</p><ol>${finale.steps.map(x => `<li><b>${esc(x.mission)}:</b> ${esc(x.text)}</li>`).join("")}</ol><p>Sources: ${links(finale.sources)}</p><button data-finale="hide">Hide them again</button>`
-    : `<p>The last choices of the story also decide the ending. They are hidden, because they spoil it.</p><button class="danger" data-finale="show">Reveal the finale choices</button>`);
+    : `<p>The last choices of the story also decide the ending. The tracker hides them because they spoil it.</p><button class="danger" data-finale="show">Reveal the finale choices</button>`);
 }
 let editingChoice = null;
 function editChoice(c) {
@@ -515,7 +515,7 @@ $("pf-apply").onclick = async () => {
   const number = id => $(id).value === "" ? null : Number($(id).value);
   const body = { percent: number("pf-percent"), lastMissionId: $("pf-mission").value || null, checking: number("pf-checking"),
     cash: number("pf-cash"), date: $("pf-date").value, source: "progress-photo" };
-  if (body.percent === null && !body.lastMissionId) { $("pf-msg").textContent = "Enter the game % or the last completed mission."; return; }
+  if (body.percent === null && !body.lastMissionId) { $("pf-msg").textContent = "Enter the game % or the last finished mission."; return; }
   const m = missionById(body.lastMissionId);
   const lines = [body.percent !== null && `Game: ${body.percent}%`, m && `Mark everything up to ${m.name} done.`,
     body.checking !== null && `Checking: ${money(body.checking)}`, body.cash !== null && `Cash: ${money(body.cash)}`];
@@ -526,7 +526,7 @@ $("pf-apply").onclick = async () => {
 let pendingPin = null, editingMarker = null;
 function renderPins() {
   $("mk-type").innerHTML ||= S.options.markerTypes.map(t => `<option>${esc(t)}</option>`).join("");
-  $("mk-filter").innerHTML ||= `<option value="">All pin types</option>` + $("mk-type").innerHTML;
+  $("mk-filter").innerHTML ||= `<option value="">All marker types</option>` + $("mk-type").innerHTML;
   const filter = $("mk-filter").value, shown = S.markers.filter(m => !filter || m.type === filter);
   const at = p => `style="left:${Number(p.x) / 10}%;top:${Number(p.y) / 10}%"`;
   draw("pins", shown.map(m => `<button class="pin" ${at(m)} data-edit-marker="${esc(m.id)}" aria-label="${esc(m.type)}: ${esc(m.label)}">📍</button>`).join("") +
@@ -542,7 +542,7 @@ function startMarkerEdit(id) {
   if (!m) return;
   editingMarker = id;
   $("mk-name").value = m.label || ""; $("mk-type").value = m.type; $("mk-mission").value = m.missionId || "";
-  $("mk-cancel").hidden = false; $("mk-msg").textContent = "Change the fields, then save the pin.";
+  $("mk-cancel").hidden = false; $("mk-msg").textContent = "Change the fields, then save the marker.";
 }
 function endMarkerEdit(text = "") {
   editingMarker = pendingPin = null; $("mk-name").value = ""; $("mk-cancel").hidden = true; $("mk-msg").textContent = text; renderPins();
@@ -551,14 +551,14 @@ $("map-wrap").addEventListener("click", e => {
   if (e.target.dataset.editMarker) return;
   const r = $("map-preview").getBoundingClientRect(), pct = (v, from, size) => Math.min(1000, Math.max(0, Math.round((v - from) / size * 1000)));
   pendingPin = { x: pct(e.clientX, r.left, r.width), y: pct(e.clientY, r.top, r.height) };
-  $("mk-msg").textContent = "Name the pin, then save it."; renderPins();
+  $("mk-msg").textContent = "Type a name for the marker, then save it."; renderPins();
 });
 $("mk-save").onclick = async () => {
   const body = { label: $("mk-name").value.trim(), type: $("mk-type").value, missionId: $("mk-mission").value || null };
   if (!editingMarker && !pendingPin) { $("mk-msg").textContent = "Tap the map photo first."; return; }
   const saved = editingMarker ? await change("PATCH", `/api/markers/${encodeURIComponent(editingMarker)}`, body)
     : await change("POST", "/api/markers", { ...body, ...pendingPin });
-  if (saved) endMarkerEdit("Pin saved.");
+  if (saved) endMarkerEdit("Marker saved.");
 };
 $("mk-cancel").onclick = () => endMarkerEdit();
 $("mk-filter").onchange = renderPins;

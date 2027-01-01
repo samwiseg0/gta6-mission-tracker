@@ -93,7 +93,7 @@
   <section id="tab-more" role="tabpanel" aria-labelledby="t-more" hidden>
     <details class="card" open>
       <summary>Progress, export and import</summary>
-      <label>Last mission finished <select id="bulk-select"></select></label>
+      <label>Last finished mission <select id="bulk-select"></select></label>
       <button id="bulk-apply">Mark everything up to here done</button>
       <label class="check"><input id="show-later" type="checkbox"><span>Show names from chapters I have not reached (spoilers)</span></label>
       <div class="row">
@@ -112,12 +112,12 @@
 
     <details class="card">
       <summary>Progress photo and history</summary>
-      <p class="hint">Photos stay in this browser. The app does not read them: type the numbers you see, then confirm.</p>
+      <p class="hint">Photos stay in this browser. The tracker does not read them. Type the numbers you see, then confirm.</p>
       <label class="button">Choose a progress photo<input id="progress-photo" type="file" accept="image/*" class="visually-hidden"></label>
       <img id="progress-preview" class="photo" alt="Your progress photo" hidden>
       <div class="grid">
         <label>Game % <input id="pf-percent" type="number" inputmode="decimal" min="0" max="100" step="0.1"></label>
-        <label>Last completed mission <select id="pf-mission"></select></label>
+        <label>Last finished mission <select id="pf-mission"></select></label>
         <label>BuckMe checking $ <input id="pf-checking" type="number" inputmode="numeric" min="0"></label>
         <label>Cash $ <input id="pf-cash" type="number" inputmode="numeric" min="0"></label>
         <label>Save date <input id="pf-date" type="date"></label>
@@ -131,19 +131,19 @@
     <details class="card">
       <summary>Map photo and markers</summary>
       <label class="button">Choose a map photo<input id="map-photo" type="file" accept="image/*" class="visually-hidden"></label>
-      <p class="hint">Tap the photo to drop a pin, then name it below.</p>
+      <p class="hint">Tap the photo to place a marker, then type its name below.</p>
       <div id="map-wrap" class="map-wrap" hidden>
         <img id="map-preview" class="photo" alt="Your map photo">
         <div id="pins"></div>
       </div>
       <div class="grid">
-        <label>Pin type <select id="mk-type"></select></label>
+        <label>Marker type <select id="mk-type"></select></label>
         <label>Name <input id="mk-name" type="text" maxlength="200"></label>
         <label>Linked mission (optional) <select id="mk-mission"></select></label>
         <label>Show <select id="mk-filter"></select></label>
       </div>
       <div class="row">
-        <button id="mk-save">Save pin</button>
+        <button id="mk-save">Save marker</button>
         <button id="mk-cancel" hidden>Cancel edit</button>
       </div>
       <p id="mk-msg" class="hint" aria-live="polite"></p>
