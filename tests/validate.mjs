@@ -21,6 +21,7 @@ for (const [ch, n] of Object.entries(expected)) {
   check(declared === n, `chapter ${ch} declared count matches (${declared})`);
 }
 check(new Set(ms.map(m => m.id)).size === ms.length, "mission ids unique");
+check(new Set(ms.map(m => m.name)).size === ms.length, "mission names unique, so that a name never points at a hidden mission too");
 check(ms.every((m, i) => m.order === i + 1), "order is a gapless sequence");
 check(main.every((m, i) => m.mainOrder === i + 1), "mainOrder is a gapless 1..91");
 const gateIds = new Set(warnings.gates.map(g => g.id));
