@@ -54,6 +54,30 @@ guide-reported; disagreements are recorded in the data.
   https://vicetally.com/guides/gta-6-full-story-walkthrough/ ;
   https://gta6basecamp.com/guides/gta-6-missions/
 
+Start of Chapter 2, read on January 1, 2027:
+
+- Overnight Charges: PowerPyx, https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/ ;
+  GamingProMax, https://gamingpromax.com/gta-6-overnight-charges-walkthrough/ ;
+  The Click, https://www.theclick.gg/gta-6-overnight-charges-walkthrough/ ;
+  NoobFeed, https://www.noobfeed.com/articles/gta-6-give-necklace-motel-manager
+- Behind on Payments: PowerPyx, https://www.powerpyx.com/gta-6-behind-on-payments-walkthrough/ ;
+  GamingProMax, https://gamingpromax.com/gta-6-behind-on-payments-walkthrough/ ;
+  GameRiv, https://gameriv.com/gta-6-lucia-necklace-how-to-get-back/ ;
+  AllThings.How, https://allthings.how/gta-6-see-linda-starlet-motel-rent/ ;
+  Ici Leonida, https://icileonida.com/guides/behind-on-payments-mission-in-gta-6-walkthrough/
+- Ambulance Chaser: PowerPyx, https://www.powerpyx.com/gta-6-ambulance-chaser-move-the-ambulance-walkthrough/ ;
+  RankedBoost, https://rankedboost.com/gta/ambulance-chaser/ ;
+  GTABoss, https://www.gtaboss.gg/gta-6/guides/gta-6-mission-ambulance-chaser ;
+  The Droid Guy, https://thedroidguy.com/gta-6-ambulance-chaser-mission-1294108
+- Just Moved In: PowerPyx, https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/ ;
+  GamingProMax, https://gamingpromax.com/gta-6-just-moved-in-walkthrough/ ;
+  Video Games Chronicle, https://www.videogameschronicle.com/guide/gta-6-just-moved-in-mission-walkthrough ;
+  NerdsChalk, https://nerdschalk.com/buy-supplies-just-moved-in-gta-6/
+- Chapter 2 deadlines: ScreenRant, https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/ ;
+  A90skid, https://www.a90skid.com/gta-6-all-missables-in-chapter-2-guide/
+- "Buy supplies" is the objective of Just Moved In in PowerPyx, GTA Wiki and AllThings.How. No guide
+  gives a map label for Just Moved In or Behind on Payments, so the data has none.
+
 Where no mission-specific tip was reliably sourced, `best_way` in
 `data/missions.json` contains general chapter prep and says so.
 
@@ -473,6 +497,15 @@ When the weapons open:
 - Rusty Anchor T-shirt and cap: free (Games.gg, GTA VI Field Guide) vs. for sale (GTABase). Games.gg and
   Gamingdeputy say to get them before Tourist Trap. Gamingdeputy adds that it did not check whether the
   prize stays, so the data has no deadline.
+- Overnight Charges and Behind on Payments: story tasks (Read Dork) vs. main missions (PowerPyx,
+  GamingProMax). The lists with 91 main missions leave both out. Ici Leonida alone says that
+  100% needs Behind on Payments.
+- The motel bill: $900, or $1,080 after the shopping in Just Moved In (GameRiv, The Click, NoobFeed,
+  GamingProMax). When you pay late, AllThings.How, Ici Leonida and GamingProMax have $1,500.
+- Paying the motel bill: before Checking Out (ScreenRant, A90skid, GameRiv) vs. no deadline in the
+  others. No guide says that an unpaid bill blocks Checking Out.
+- Ambulance Chaser is gone after Slam Dunk (RankedBoost, GTABoss, The Droid Guy, and ScreenRant as a
+  deadline). PowerPyx and Video Games Chronicle name no deadline.
 - Free character switching from Coffee Break (Chapter 2) vs. Chapter 3.
 - Clonin' Keys, Makin' Gs vs. "Steal the Zorrusso for Randy" naming.
 - Climbing the Cellerichain: after Mami Knows Best and Car Service (PowerPyx, GTABase, Push Square,
