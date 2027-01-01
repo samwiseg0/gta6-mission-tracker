@@ -262,6 +262,6 @@
 {"id": "ani-police-poodle", "name": "Police Poodle", "group": "Other", "sources": ["powerpyx-animals"], "confidence": "unverified"},
 {"id": "ani-bob-cut-maltese", "name": "Bob-Cut Maltese", "group": "Other", "sources": ["powerpyx-animals"], "confidence": "unverified"},
 {"id": "ani-star-spangled-raccoon", "name": "Star-Spangled Raccoon", "group": "Other", "sources": ["powerpyx-animals"], "confidence": "unverified"},
-{"id": "ani-dodo", "name": "Dodo", "group": "Other", "notes": "Only Dexerto names it. PowerPyx lists one animal in this group as unknown.", "sources": ["dexerto-animals"], "confidence": "unverified"}
+{"id": "ani-dodo", "name": "Dodo", "group": "Other", "notes": "Only Dexerto lists it. PowerPyx lists one animal in this group as unknown.", "sources": ["dexerto-animals"], "confidence": "unverified"}
 ]
 }
