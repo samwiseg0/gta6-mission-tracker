@@ -81,6 +81,9 @@ ul.missions>li{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:
 ul.missions>li:last-child{border-bottom:0}
 .name{flex:1}
 li>.name,.tick{padding:14px 0}
+.slot>.name{flex-basis:100%;padding-bottom:4px}
+.slot{padding-bottom:12px}
+.slot .tag{text-transform:capitalize}
 .tick,.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
 .tick{flex:1 1 60%}
 .check{align-items:flex-start;padding:9px 0}

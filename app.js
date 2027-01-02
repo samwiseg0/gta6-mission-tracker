@@ -127,15 +127,29 @@ const stealth = m => !STEALTH[m.stealthPossible] ? "" : `<p><b>Stealth:</b> ${ST
     `Sources: ${links(m.stealthSources)}`].filter(Boolean))}`;
 const links = keys => keys.map(k => `<a href="${esc(S.sources[k].url)}" target="_blank" rel="noopener noreferrer">${esc(S.sources[k].title)}</a>`).join("; ");
 
+const SAVE = { keep: "Make a permanent save before you start. Use an empty slot and never overwrite it.", reuse: "Save before and after this mission, in a slot you can overwrite." };
+const kindTag = (kind, before = "") => !kind ? "" : `<span class="tag ${kind === "keep" ? "" : "opt"}">${before}${kind}</span>`;
+/** What to save before a mission and why, or nothing when the mission needs no save. */
+const saveText = ({ saveAdvice: a }) => !a ? "" : `<b>${SAVE[a.kind]}</b> ${esc(a.reason)}${a.confidence === "confirmed" ? "" : ` <span class="tag opt">Unverified</span>`}`;
+/** The advice for the next mission, with the slot to use. An empty list says nothing about the slots in the game. */
+function saveBox(m) {
+  if (!m.saveAdvice) return "";
+  const { used, of, firstEmpty, overwriteNext: next } = S.saveSlots, old = next && `slot ${next.slot}, ${esc(next.name)}`;
+  const where = !used ? "" : next && m.saveAdvice.kind === "reuse" ? `Overwrite ${old}.` : firstEmpty ? `Slot ${firstEmpty} is empty.`
+    : next ? `All ${of} slots are used. The one to overwrite is ${old}.` : `All ${of} slots have a save you keep. Change one to reuse first.`;
+  return `<div class="banner"><p>${saveText(m)} ${where}</p><button data-slots="1">My save slots, ${used} of ${of}</button></div>`;
+}
+
 function missionRow(m, where) {
   return `<li class="${m.done ? "done" : ""} ${m.hidden ? "secret" : ""}">
     <label class="tick"><input type="checkbox" id="${where}-${m.id}" data-mission="${esc(m.id)}" ${m.done ? "checked" : ""}>
       <span class="name">${m.mainOrder && !m.hidden ? m.mainOrder + ". " : ""}${esc(m.name)}
-      ${m.gate ? `<span class="tag">Point of no return</span>` : ""}
+      ${m.gate ? `<span class="tag">Point of no return</span>` : ""} ${kindTag(m.saveAdvice?.kind, "Save: ")}
       ${m.category !== "mission" ? `<span class="tag opt">${m.category === "optional" ? "Optional" : "Story task"}</span>` : ""}
       ${m.mapLabel ? `<br><span class="hint">On the map: ${esc(m.mapLabel)}</span>` : ""}</span></label>
     ${m.hidden ? "" : `<details class="more" data-k="${where}-${m.id}"><summary aria-label="Details for ${esc(m.name)}">Details</summary>
       ${m.character ? `<p>Play as ${esc(m.character)}.</p>` : ""}${m.notes ? `<p>${esc(m.notes)}</p>` : ""}
+      ${m.saveAdvice ? `<p>${saveText(m)} <span class="hint">Sources: ${links(m.saveAdvice.sources)}</span></p>` : ""}
       ${m.best_way?.length ? list(m.best_way.map(esc)) : ""}${stealth(m)}
       <label class="check"><input type="checkbox" id="${where}-${m.id}-unseen" data-unseen="${esc(m.id)}" ${m.iWasUndetected ? "checked" : ""}><span>I was not detected${m.iWasUndetected === false ? ` <span class="hint">(logged as detected)</span>` : ""}</span></label>
       ${m.done ? "" : `<button class="small" data-upto="${esc(m.id)}">Mark everything up to here done</button>`}</details>`}
@@ -215,6 +229,7 @@ function renderNext() {
     <div class="card next"><p class="eyebrow">Next up</p><h2>${esc(next.name)}</h2>
       ${next.mapLabel ? `<p class="big">On the map: ${esc(next.mapLabel)}</p>` : ""}
       <p class="hint">Chapter ${next.chapter}${next.character ? `, play as ${esc(next.character)}` : ""}</p>
+      ${saveBox(next)}
       ${next.notes ? `<p>${esc(next.notes)}</p>` : ""}
       ${next.best_way?.length ? list(next.best_way.map(esc)) : ""}${stealth(next)}
       <button class="primary wide" id="next-done" data-done="${esc(next.id)}">Mark ${esc(next.name)} done</button></div>
@@ -235,7 +250,7 @@ function drawGate(gate, next, closesNext) {
   const left = gate.checklist.filter(c => !c.done).length + rest.length;
   draw("gate-body", `<p class="eyebrow">Point of no return</p><h2 id="gate-title" tabindex="-1" autofocus>Stop before ${esc(next.name)}</h2>
     ${next.mapLabel ? `<p class="big">On the map: ${esc(next.mapLabel)}</p>` : ""}
-    <p class="banner"><b>Make a manual save in its own slot now.</b> The game has no mission replay.</p>
+    <p class="banner">${saveText(next)} The game has no mission replay.</p>
     <p>${esc(gate.trigger)}</p>
     <h3>Checklist</h3>${gate.checklist.map(c => checkRow(gate, c, "g")).join("")}
     ${rest.length ? `<h3>Also closes</h3>${itemRows(rest, "g")}` : ""}
@@ -277,6 +292,21 @@ function renderMissions() {
       <ul class="missions">${shown.map(e => e.order ? missionRow(e, "m") : e.category === "card" ? cardRow(e, true) : itemRow(e, words.length ? "f" : "m")).join("")}</ul>
       ${found.length > shown.length ? `<p class="hint">${found.length - shown.length} more from later chapters are hidden.</p>` : ""}</details>`;
   }).join("") || `<p class="hint">Nothing matches.</p>`));
+}
+
+const slotName = slot => slot === "auto" ? "Autosave" : `Slot ${slot}`;
+const savedAt = text => new Date(text).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+const slotRow = s => `<li class="slot"><span class="name"><b>${s.slot === "auto" ? "Autosave:" : `${s.slot}.`} ${esc(s.name)}</b> ${kindTag(s.kind)}
+    ${[[s.percent != null && `${s.percent}%`, s.savedAt && savedAt(s.savedAt)].filter(Boolean).join(", "), s.note].filter(Boolean).map(t => `<br><span class="hint">${esc(t)}</span>`).join("")}</span>
+  <button class="small" id="slot-${s.slot}-over" data-slot-over="${s.slot}" aria-label="Overwrite ${slotName(s.slot)}">Overwrite</button>
+  <button class="small" id="slot-${s.slot}-edit" data-slot-edit="${s.slot}" aria-label="Edit ${slotName(s.slot)}">Edit</button></li>`;
+function renderSlots() {
+  const { used, of, firstEmpty, overwriteNext: next, slots, autosave } = S.saveSlots, all = [...slots, autosave].filter(Boolean);
+  draw("slot-list", `<details class="card" data-k="slots" open><summary>Save slots <span class="hint">${used}/${of}</span></summary>
+    ${bar(used, of, "Save slots used")}
+    <p>${next ? `Overwrite next: <b>slot ${next.slot}, ${esc(next.name)}</b>.` : used ? "No save is marked reuse, so there is none to overwrite." : "List the manual saves you have in the game. Mark each one keep or reuse, and the tracker says which one to overwrite next."}</p>
+    ${all.length ? `<ul class="missions">${all.map(slotRow).join("")}</ul>` : ""}
+    <div class="row">${firstEmpty ? `<button class="primary" id="slot-add" data-slot-add="${firstEmpty}">Add a save</button>` : ""}${autosave ? "" : `<button id="slot-auto" data-slot-add="auto">Add the autosave</button>`}</div></details>`);
 }
 
 function renderWarnings() {
@@ -348,30 +378,57 @@ function renderLog() {
   draw("log-list", (shown.length ? `<ul class="missions card">${shown.map(logRow).join("")}</ul>` : `<p class="hint">Nothing matches.</p>`) +
     (typed && !exact ? `<button class="wide" id="log-own" data-log="${esc(typed)}">Not in the list? Log “${esc(typed)}” as my own entry</button>` : ""));
 }
-function openEditor(id) {
-  const log = LOG[kind], e = S[kind].find(x => x.id === id);
-  if (!e) return;
-  $("editor-form").innerHTML = `<h2 tabindex="-1" autofocus>${esc(e.name)}</h2>` + log.fields.map(([key, label, type]) => {
-    const value = e[key] ?? "", name = `name="${key}"`;
+/** Open the editor dialog. `save` gets the fields that changed. With `remove`, the dialog has a Delete button. */
+function openEditor(title, e, fields, save, remove) {
+  $("editor-form").innerHTML = `<h2 tabindex="-1" autofocus>${esc(title)}</h2>` + fields.map(([key, label, type]) => {
+    const value = e[key] ?? "", name = `name="${key}" ${["name", "kind"].includes(key) ? "required" : ""}`;
     if (type === "tick") return `<label class="check"><input type="checkbox" ${name} ${value ? "checked" : ""}><span>${label}</span></label>`;
-    const options = type === "groups" ? [["", "Not set"], ...log.groups().map(g => [g, g])] : Array.isArray(type) ? type : null;
-    return `<label>${label} ${options ? `<select ${name}>${options.map(([v, t]) => `<option value="${esc(v)}" ${String(value) === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`
-      : `<input ${name} type="${type || "text"}" value="${esc(value)}" ${key === "name" ? "required" : ""} maxlength="1000">`}</label>`;
+    return `<label>${label} ${Array.isArray(type) ? `<select ${name}>${type.map(([v, t]) => `<option value="${esc(v)}" ${String(value) === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`
+      : `<input ${name} type="${type || "text"}" ${type === "number" ? `inputmode="decimal" min="0" max="100" step="any"` : ""} value="${esc(value)}" maxlength="1000">`}</label>`;
   }).join("") + `<div class="row"><button class="primary" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button>
-    <button class="danger" value="delete" formnovalidate>Delete</button></div>`;
-  const dialog = $("editor"), api = `/api/${kind}/${encodeURIComponent(id)}`;
+    ${remove ? `<button class="danger" value="delete" formnovalidate>Delete</button>` : ""}</div>`;
+  const dialog = $("editor");
   dialog.returnValue = "";
   dialog.onclose = () => {
-    if (dialog.returnValue === "delete" && confirm(`Delete ${e.name} from the log?`)) return change("DELETE", api, undefined, () => `Deleted ${e.name}.`);
+    if (dialog.returnValue === "delete") return remove();
     if (dialog.returnValue !== "save") return;
     const form = new FormData($("editor-form")), body = {};
-    for (const [key, , type] of log.fields) {
-      const value = type === "tick" ? form.has(key) : key === "isBaseModel" ? ({ true: true, false: false }[form.get(key)] ?? null) : form.get(key).trim() || null;
+    for (const [key, , type] of fields) {
+      const value = type === "tick" ? form.has(key) : type === "number" && form.get(key) ? Number(form.get(key)) : key === "isBaseModel" ? ({ true: true, false: false }[form.get(key)] ?? null) : form.get(key).trim() || null;
       if (value !== (e[key] ?? (type === "tick" ? false : null))) body[key] = value;
     }
-    if (Object.keys(body).length) change("PATCH", api, body, () => `Saved ${body.name ?? e.name}.`);
+    if (Object.keys(body).length) save(body);
   };
   dialog.showModal();
+}
+function editEntry(id) {
+  const log = LOG[kind], e = S[kind].find(x => x.id === id), api = `/api/${kind}/${encodeURIComponent(id)}`;
+  if (e) openEditor(e.name, e, log.fields.map(([key, label, type]) => [key, label, type === "groups" ? [["", "Not set"], ...log.groups().map(g => [g, g])] : type]),
+    body => change("PATCH", api, body, () => `Saved ${body.name ?? e.name}.`),
+    () => confirm(`Delete ${e.name} from the log?`) && change("DELETE", api, undefined, () => `Deleted ${e.name}.`));
+}
+
+/* ---- Save slots ---- */
+const slotFields = slot => [["name", "Name the game gives it"], ["percent", "Game %", "number"], ["savedAt", "Date and time the game shows", "datetime-local"],
+  ...(slot === "auto" ? [] : [["kind", "Can you overwrite it later?", [["", "Choose"], ["keep", "Keep, never overwrite it"], ["reuse", "Reuse, overwrite it later"]]]]), ["note", "What it holds"]];
+const slotPath = slot => `/api/save-slots/${slot}`;
+const slotIn = slot => [...S.saveSlots.slots, S.saveSlots.autosave].find(s => s && String(s.slot) === slot);
+const putSlot = ({ slot, ...body }) => change("PUT", slotPath(slot), body, r =>
+  [`${slotName(slot)} has ${body.name}.`, r.replaced && "Undo", () => putSlot({ ...r.replaced, replaceKeep: true })]);
+function addSlot(slot) {
+  const empty = Array.from({ length: S.saveSlots.of }, (_, i) => String(i + 1)).filter(n => !slotIn(n)).map(n => [n, n]);
+  openEditor(slot === "auto" ? "Autosave" : "Add a save", { slot }, [...(slot === "auto" ? [] : [["slot", "Slot", empty]]), ...slotFields(slot)], body => putSlot({ slot, ...body }));
+}
+function overwriteSlot(slot) {
+  const { name, kind } = slotIn(slot), old = { slot, kind, replaceKeep: kind === "keep" };
+  if (kind === "keep" && !confirm(`${slotName(slot)} has ${name}. You marked it keep. Do you want to overwrite it?`)) return;
+  openEditor(`New save in ${slotName(slot).toLowerCase()}`, old, slotFields(slot), body => putSlot({ ...old, ...body }));
+}
+function editSlot(slot) {
+  const s = slotIn(slot);
+  openEditor(`${slotName(slot)}: ${s.name}`, s, slotFields(slot), body => change("PATCH", slotPath(slot), body, () => `Saved ${body.name ?? s.name}.`),
+    () => confirm(`Delete ${s.name} from this list? The save in the game stays.`) && change("DELETE", slotPath(slot), undefined, r =>
+      [`Deleted ${s.name}.`, "Undo", () => putSlot(r.removed)]));
 }
 
 /* ---- Ending tab ---- */
@@ -425,7 +482,7 @@ function renderMore() {
     <span class="hint">${esc(h.date || "")}</span></li>`).join("")}</ul>` : `<p class="hint">No entries yet. A progress photo adds one.</p>`);
   renderPins();
 }
-function render() { keepPlace(() => { renderSummary(); renderNext(); renderMissions(); renderWarnings(); renderLog(); renderEnding(); renderMore(); }); }
+function render() { keepPlace(() => { renderSummary(); renderNext(); renderMissions(); renderSlots(); renderWarnings(); renderLog(); renderEnding(); renderMore(); }); }
 
 function showTab(name) {
   $("toast").hidden = true;
@@ -492,7 +549,11 @@ document.addEventListener("click", e => {
   if (d.finale === "hide") { finale = null; renderEnding(); }
   if (d.finale === "show" && confirm("This spoils how the story ends. Show it?")) api("GET", "/api/status?spoilers=1").then(r => {
     finale = { ...r.finale }; keepPlace(renderEnding); }, err => toast(err.message));
-  if (d.edit) openEditor(d.edit);
+  if (d.edit) editEntry(d.edit);
+  if (d.slots) showTab("warnings");
+  if (d.slotAdd) addSlot(d.slotAdd);
+  if (d.slotOver) overwriteSlot(d.slotOver);
+  if (d.slotEdit) editSlot(d.slotEdit);
   if (d.counted) tickCard(d.id, d.counted === "true");
   if (d.setbase) change("PATCH", `/api/vehicles/${encodeURIComponent(d.id)}`, { isBaseModel: d.setbase === "true" });
   if (d.delMarker && confirm("Delete this marker?")) change("DELETE", `/api/markers/${encodeURIComponent(d.delMarker)}`);

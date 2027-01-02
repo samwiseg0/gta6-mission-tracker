@@ -16,7 +16,8 @@
   "what will I miss", and how to handle photos (confirm before you save).
 - [data/missions.json](data/missions.json): 91 main missions (5 chapters:
   22/11/26/25/7), plus optional missions and story tasks with countsAsMain=false.
-  Each has id, name, chapter, order, character, gate, notes and best_way tips.
+  Each has id, name, chapter, order, character, gate, notes and best_way tips. Some have
+  saveAdvice: keep or reuse, with a reason and sources.
 - [data/warnings.json](data/warnings.json): 6 chapter gates, each with its trigger,
   what you lose and keep, a checklist, what you can miss and by when, and disagreements.
 - [data/items.json](data/items.json): side missions, Strangers & Freaks, random
@@ -31,10 +32,11 @@
   progress photos and example prompts for an AI client.
 - [docs/progress-format.md](docs/progress-format.md): the save (done[],
   counts, checklist, history, markers, vehicles, animals, status, choices,
-  undetected, settings).
+  undetected, saveSlots, settings).
 - [mcp/server.mjs](mcp/server.mjs): MCP server (Node, stdio, no dependencies).
   Tools: list_missions, list_items, get_warnings, next_up, whats_missable, mark_done,
-  mark_undone, set_status, log_choice, get_progress_history, list_markers, add_marker,
+  mark_undone, set_status, log_choice, list_save_slots, set_save_slot, edit_save_slot,
+  clear_save_slot, get_progress_history, list_markers, add_marker,
   log_vehicle, log_animal.
 - [scripts/capture.mjs](scripts/capture.mjs): one frame or a clip of the user's own
   Twitch stream (needs yt-dlp and ffmpeg).

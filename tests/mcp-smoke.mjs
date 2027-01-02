@@ -42,8 +42,9 @@ check(init.result.serverInfo.name === "gta6-mission-tracker", "initialize handsh
 server.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
 const tools = await rpc("tools/list", {});
 const names = tools.result.tools.map(t => t.name);
-check(["list_missions", "get_warnings", "next_up", "mark_done", "mark_undone", "get_progress_history", "list_markers", "add_marker"]
-  .every(n => names.includes(n)), `tools/list still has the 8 original tools (${names.join(", ")})`);
+check(["list_missions", "get_warnings", "next_up", "mark_done", "mark_undone", "get_progress_history", "list_markers", "add_marker",
+  "list_save_slots", "set_save_slot", "edit_save_slot", "clear_save_slot"]
+  .every(n => names.includes(n)), `tools/list has the 8 original tools and the 4 for save slots (${names.join(", ")})`);
 
 const fresh = await tool("next_up", {});
 check(fresh.progress.mainDone === 0 && fresh.progress.percent === 0, "next_up without progress says 0%");

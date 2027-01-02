@@ -41,8 +41,8 @@ something closes, you cannot do it anymore. When a point of no return comes next
 full-screen checklist opens first. **Missions** has four lists: Story, Side, 100% and
 Trophies. The search looks through all of them, by name, by the label the game map
 shows, or by the place a card is in. **Log** is a checklist of vehicles and animals.
-**Ending** shows whether you are on track for the best ending. **Warnings** shows what
-each point of no return costs you. **More** has export, import, progress history,
+**Ending** shows whether you are on track for the best ending. **Warnings** has your
+save slots and shows what each point of no return costs you. **More** has export, import, progress history,
 photos and map markers.
 
 ## Use it on your phone
@@ -106,6 +106,7 @@ the same path. Otherwise each server has its own save.
 | `list_missions`, `list_items`, `get_warnings` | Look up missions, side content, collectible cards, 100% lines, trophies and points of no return |
 | `mark_done`, `mark_undone` | Record a mission, a card or an item. `count` sets a total such as 12 of 50 or $90,000, and `add` raises it. `undetected` records a stealth run. |
 | `log_vehicle`, `log_animal` | Record a scanned vehicle or a studied animal. Only the name is required. |
+| `list_save_slots`, `set_save_slot`, `edit_save_slot`, `clear_save_slot` | Your 15 manual saves in the game: see them, record a new one, correct one or take one out |
 | `get_progress_history`, `list_markers`, `add_marker` | Progress photos and map markers |
 
 Then ask things like "what do I do next, and will I miss anything?" or "which cards are
@@ -115,6 +116,32 @@ nothing. For example, several missions show on the map as "Meet Brian".
 
 [`AGENTS.md`](AGENTS.md) tells an AI client how to answer, including the spoiler
 rules.
+
+## Save slots
+
+The game has 15 manual slots and one autosave. You can only save in free roam, under
+Pause > Game > Save Game. The game has no mission replay, so an older save is the only way
+back to a mission. Loading an older save also overwrites the autosave, so save your
+current game first.
+
+The tracker says before which missions you need a save, and which kind:
+
+- **Keep** is a permanent save in its own slot that you never overwrite. Nine missions have
+  this mark, at the start of Chapters 1 to 4 and at the end of all five chapters. That leaves
+  six slots.
+- **Reuse** is a save in a slot that you overwrite again and again, before and after a mission.
+  These are missions where you can miss something or make a choice.
+
+Next Up and the details of a mission show the mark with its reason. A mission without a
+mark needs no save. "Unverified" means that only one guide gives the reason.
+
+The Warnings tab has the list of your saves. For each one, enter the slot, the name the game
+gives it, the percent, the date and time, a note on what it holds, and keep or reuse. The
+list shows how many of the 15 slots are used and which one to overwrite next, which is the
+oldest save marked reuse. The page asks before you overwrite a save marked keep. The
+autosave has its own line and takes no slot.
+
+The list is only a record. The tracker cannot read or change the saves in the game.
 
 ## Log vehicles and animals
 
@@ -241,7 +268,7 @@ type. You can also put markers on a photo of the map. Photos stay in that browse
 does not read them. You can also give the photo to your AI client, which should
 show you what it read before it saves anything.
 
-For tips on save slots, money and pacing, see
+For more tips on saves, money and pacing, see
 [`docs/best-way-to-play.md`](docs/best-way-to-play.md).
 
 ## Data

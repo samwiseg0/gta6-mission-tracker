@@ -74,6 +74,16 @@ const ending = JSON.parse(readFileSync(join(root, "data/ending.json"), "utf8"));
 check(ending.relationship.levels.length === 4 && ending.profile.levels.length === 5 && /fan guides/.test(ending.basis), "ending thresholds have 4 relationship levels, 5 profiles and say they come from fan guides");
 check([ending.relationship, ending.profile, ending.finale, ...ending.money].every(x => x.sources.every(k => ending.sources[k])) && ending.money.every(g => missionIds.has(g.before)) && ending.finale.steps.every(s => missionIds.has(s.mission)), "ending sources and missions exist");
 
+// Save advice
+const advised = ms.filter(m => m.saveAdvice), keeps = advised.filter(m => m.saveAdvice.kind === "keep"), allSources = { ...ending.sources, ...side.sources, ...missions.sources };
+check(advised.every(({ saveAdvice: a }) => ["keep", "reuse"].includes(a.kind) && /^[^.?!].*\.$/.test(a.reason) && a.sources.length && a.sources.every(k => allSources[k]?.url) && a.confidence === (a.sources.length > 1 ? "confirmed" : "unverified")),
+  "save advice says keep or reuse, with a reason, listed sources and the matching confidence");
+check(keeps.length <= 10, `at most 10 permanent saves, so 5 of the 15 slots stay free (got ${keeps.length})`);
+const noSave = ms.filter(m => m.id !== "gone-fishing" && items.some(i => i.deadline === m.id) && !m.saveAdvice).map(m => m.id); // no save is possible before Gone Fishing
+check(!noSave.length && warnings.gates.every(g => ms.find(m => m.id === g.triggerMissionId).saveAdvice), `every gate and every mission that closes something has save advice${noSave.length ? `: ${noSave.join(", ")}` : ""}`);
+const spoiled = advised.filter(m => [...ms, ...items].some(e => e.chapter > m.chapter && e.name.length > 8 && m.saveAdvice.reason.includes(e.name))).map(m => m.id);
+check(!spoiled.length, `no save reason names something from a later chapter${spoiled.length ? `: ${spoiled.join(", ")}` : ""}`);
+
 // Collectible cards
 const cardFile = JSON.parse(readFileSync(join(root, "data/cards.json"), "utf8")), cards = cardFile.cards, cardSets = items.filter(i => i.from === "cards");
 check(cards.length === 480 && cardSets.length === 18, `480 cards in 18 sets (got ${cards.length} in ${cardSets.length})`);

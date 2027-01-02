@@ -628,6 +628,28 @@ When the weapons open:
 - Donnie's H&L .38 is the only weapon that can be lost in Chapter 1. No guide lists a weapon that is
   lost at Tourist Trap.
 
+## Manual saves and save slots
+
+Read on January 2, 2027. The marks are `saveAdvice` in `data/missions.json`, each with its own sources.
+
+- PowerPyx: https://www.powerpyx.com/gta-6-how-to-save/ . It has the 15 manual slots, the one autosave and the
+  advice to keep a save from the start and the end of each chapter and use the other 5 in turn.
+- GameRiv: https://gameriv.com/gta-6-all-points-of-no-return/ . It gives the same advice and names the mission
+  to save before in each chapter.
+- Vice: https://www.vice.com/en/article/gta-6-replay-missions-missables/ . It lists saves before single missions, and says
+  that a save at the end of a chapter does not help with an item inside a mission that is done.
+- GTA Boss: https://www.gtaboss.gg/gta-6/guides/gta-6-how-to-save . A save has the name of the latest story mission,
+  the percent, the date and the time. You cannot save in a mission, in the prologue, while wanted or in a fight.
+  Loading an older save overwrites the autosave.
+- GTA BOOM: https://www.gtaboom.com/gta-6-has-a-new-save-system-and-will-not-let-you-replay-story-missions-fa48
+- NiaDB: https://meowdb.com/gta6/missables , https://meowdb.com/gta6/glitches
+- GTA Culture, story choices: https://gtaculture.com/guides/gta-6-story-choices
+- RankedBoost, endings: https://rankedboost.com/gta/endings/
+
+PowerPyx says that Gone Fishing, What's in the Bag? and Welcome to Vice City start by themselves, and that Another
+Life can follow right after Ocean Beach. The save for the start of a chapter is therefore on the next mission.
+Hidden Charges and Making Gainz have one source each, so their advice is unverified.
+
 ## Known disagreements (also recorded in the data)
 
 Each line gives the topic and then what the guides say. The guides are in parentheses.
@@ -664,6 +686,10 @@ Each line gives the topic and then what the guides say. The guides are in parent
 - Del Rio garage deadline: before The Cartel Heist vs. before Ocean Beach.
 - Chapter 4 gate: Sunset vs. Power Play.
 - Chapter 5 gate: Protective Custody vs. Unfinished Business.
+- When the relationship locks: RankedBoost says after "Meet Abe". Meet with Abe is the map label of Protective
+  Custody, so the data has one save there.
+- Gil's Kalinga .50: you can go back for it until Chapter 3 ends (the note in the data) vs. it is gone when
+  you leave the practice safe (NiaDB).
 - This Is a Free Call From…: PowerPyx puts it after South Leonida Real Estate, and says possibly.
   MetaForge got it late in Chapter 3. Video Games Chronicle and Magic Game World say after
   Lawyer Up in Chapter 4.
