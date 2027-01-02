@@ -89,7 +89,9 @@ function draw(id, html) {
   const info = d => d.querySelector(":scope > .info") ?? {}; // on a wide screen the details scroll on their own
   const open = new Map([...el.querySelectorAll("details[data-k]")].map(d => [d.dataset.k, [d.open, info(d).scrollTop]]));
   el.innerHTML = html;
-  for (const d of el.querySelectorAll("details[data-k]")) if (open.has(d.dataset.k)) [d.open, info(d).scrollTop] = open.get(d.dataset.k);
+  const again = [...el.querySelectorAll("details[data-k]")].filter(d => open.has(d.dataset.k));
+  for (const d of again) d.open = open.get(d.dataset.k)[0];
+  for (const d of again) info(d).scrollTop = open.get(d.dataset.k)[1]; // after all of them are open, because this measures the page, and a shorter page scrolls up
   if (focus) $(focus)?.focus({ preventScroll: true });
 }
 const topOf = el => el?.checkVisibility() ? el.getBoundingClientRect().top : NaN;
@@ -221,8 +223,8 @@ function renderNext() {
   const gateCard = !gate ? "" : `<div class="card ${atGate ? "alarm" : "warn"}">
     <h2>${gate.hidden ? "The next point of no return is in a later chapter"
       : atGate ? `${esc(gate.triggerMission.name)} is a point of no return` : `Before ${esc(gate.triggerMission.name)}`}</h2>
-    <p>${gate.hidden ? `It is ${plural(gate.mainMissionsAway, "main mission")} away.`
-      : atGate ? `<button class="primary" data-opengate="1">Open the full checklist</button>` : `${plural(gate.mainMissionsAway, "main mission")} until the point of no return.`}</p>
+    ${atGate && !gate.hidden ? `<button class="primary" data-opengate="1">Open the full checklist</button>`
+      : `<p>${gate.hidden ? `It is ${plural(gate.mainMissionsAway, "main mission")} away.` : `${plural(gate.mainMissionsAway, "main mission")} until the point of no return.`}</p>`}
     ${gate.hidden || atGate ? "" : left.length ? `<details data-k="gate-list"><summary>Checklist, ${left.length} left</summary>${left.map(c => checkRow(gate, c, "n")).join("")}</details>`
       : `<p><b>Everything on the list is done.</b></p>`}
   </div>`;
@@ -310,7 +312,7 @@ function renderSlots() {
     ${bar(used, of, "Save slots used")}
     <p>${next ? `Overwrite next: <b>slot ${next.slot}, ${esc(next.name)}</b>.` : used ? "No save is marked reuse, so there is none to overwrite." : "List the manual saves you have in the game. Mark each one keep or reuse, and the tracker says which one to overwrite next."}</p>
     ${all.length ? `<ul class="missions">${all.map(slotRow).join("")}</ul>` : ""}
-    <div class="row">${firstEmpty ? `<button class="primary" id="slot-add" data-slot-add="${firstEmpty}">Add a save</button>` : ""}${autosave ? "" : `<button id="slot-auto" data-slot-add="auto">Add the autosave</button>`}</div></details>`);
+    ${firstEmpty || !autosave ? `<div class="row">${firstEmpty ? `<button class="primary" id="slot-add" data-slot-add="${firstEmpty}">Add a save</button>` : ""}${autosave ? "" : `<button id="slot-auto" data-slot-add="auto">Add the autosave</button>`}</div>` : ""}</details>`);
 }
 
 function renderWarnings() {

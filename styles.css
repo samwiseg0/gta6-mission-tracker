@@ -2,66 +2,81 @@
 @font-face{font-family:"Bebas Neue";src:url(assets/bebas-neue.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--sky:#3a2a78;--slate:#22202d;--panel:#1c1130e0;--window:#2b1c3d;--field:#120b20b3;--chip:#46395f;--light:#f8faf6;--text:#fff;--muted:#f6e6f9;--pink:#f499c6;--warn:#f7c3a3;--danger:#ff9c9f;
   --checking:#bca3e5;--cash:#88ba84;--savings:#56dfc7;--tick:#fff;--mark:#4f2c7c;
-  --head:"Bebas Neue","DIN Condensed","Avenir Next Condensed","Roboto Condensed",Bahnschrift,"Arial Narrow",sans-serif-condensed,sans-serif}
-*{box-sizing:border-box}
-html{overflow-y:scroll;background:var(--sky);scroll-padding:14px 0 96px}
+  --head:"Bebas Neue","DIN Condensed","Avenir Next Condensed","Roboto Condensed",Bahnschrift,"Arial Narrow",sans-serif-condensed,sans-serif;
+  /* All spacing uses these steps. 4: parts of one thing. 8: things of the same kind. 12: after a heading line, between fields, and inside a row.
+     16: inside a panel, and around a button or a tick. 24: between panels and groups. */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--slack:9px}
+*{box-sizing:border-box;margin:0}
+html{overflow-y:scroll;background:var(--sky);scroll-padding:var(--s4) 0 96px}
 [hidden]{display:none!important}
-body{margin:0;color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+body{color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
 /* The sky has its own layer and the height of the page with the browser bars hidden, so a scroll moves the content and never repaints the sky. */
 body::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:url(assets/background.svg) 0 0/100% 100%;will-change:transform}
 header,main,#login,#offline{max-width:844px;margin-inline:auto}
 #login{max-width:620px}
-#offline{max-width:820px}
+#offline{max-width:820px;margin-block:var(--s5)}
 body:has(#login:not([hidden])) header{max-width:620px}
-header,main{padding:0 12px}
+header,main{padding:0 var(--s3)}
 h1,h2,h3,.card>summary,.eyebrow,.tabs button,button,.button,.more>summary,.next .banner b{font-family:var(--head);font-weight:400;letter-spacing:.03em;text-transform:uppercase}
-h1{font-size:1.15rem;line-height:1;color:var(--muted);margin:18px 0 0}
+h1{font-size:1.15rem;line-height:1;color:var(--muted);margin-top:var(--s4)}
 h1 .slash{font-size:1.2em}
-h1 .here{display:block;font-size:2.3rem;color:#fff;margin-top:2px}
+h1 .here{display:block;font-size:2.3rem;color:#fff;margin-top:var(--s1)}
 body:has(#login:not([hidden])) h1 :is(.slash,.here){display:none}
-h2,.card>summary{font-size:1.55rem;line-height:1.1}
-h2{margin:.1em 0 .4em}
-h3{font-size:1.3rem;line-height:1.15;margin:1.3em 0 .3em}
-p{margin:.4em 0}
-ul{margin:.4em 0;padding-left:20px}
-li{margin:.25em 0}
+h2,.card>summary{font-size:1.55rem;line-height:1.13}
+h3{font-size:1.3rem;line-height:1.15}
+ul,ol{padding-left:20px}
+li+li{margin-top:var(--s1)}
 a{color:inherit}
 .hint{color:var(--muted);font-size:.9rem}
 .big{font-size:1.2rem}
-.eyebrow{font-size:1.25rem;line-height:1;color:var(--muted);margin:0}
+.eyebrow{font-size:1.25rem;line-height:1;color:var(--muted)}
 .eyebrow::after{content:" /"}
-.summary{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:5px 14px;margin-top:14px;padding:10px 12px}
+.summary{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:var(--s2) var(--s3);margin-top:var(--s4);padding:var(--s3) var(--s4)}
 .summary:empty{display:none}
 .chip{color:var(--muted);font-size:.85rem;line-height:1.25}
 .chip b{display:block;font:400 1.3rem/1 var(--head);letter-spacing:.03em;text-transform:uppercase;color:#fff}
 
 /* Each group of content sits on one see-through panel, so the shapes of the sky do not run behind the letters. */
 .card,.summary{background:var(--panel)}
-.card{margin:22px 0;padding:14px 12px}
-.card>:first-child{margin-top:0}
-.card>:last-child,.card>form>:last-child,.card>form>:last-child>:last-child{margin-bottom:0}
-.card>h2,.card>summary,dialog h2,.info-title{padding-bottom:8px;background:linear-gradient(90deg,var(--line,var(--pink)),transparent) left bottom/100% 2px no-repeat}
-.card>h2+*{margin-top:10px}
+.card{margin:var(--s5) 0;padding:var(--s4)}
+.card:has(>:is(summary,.segments:not(.wrap)):first-child){padding-top:var(--s2)} /* these have room of their own above the words */
+/* Every column of content takes its gaps from here. A gap is always above an item, so the first and the last item add nothing to the padding. */
+:where(.card,.card>:is(form,details,div:not([class])),.info,.banner,#gate-body,#editor-form){
+  >:where(*+*){margin-top:var(--s2)}
+  >:where(*+:is(label,.grid,.filters,.segments),:is(label,.grid,.filters,.segments)+*){margin-top:var(--s3)}
+  >:where(*+:is(button,.button,.check,.row,.levels,.banner,.empty,.photo,.map-wrap,form,details,div:not([class])),:is(button,.button,.check,.row,.levels,.banner,.empty,.photo,.map-wrap)+*){margin-top:var(--s4)}
+  >:where(*+h3){margin-top:var(--s5)}
+  >:where(ul.missions+h3){margin-top:var(--s3)} /* the last row has 12 of its own */
+  >:where(h3+*){margin-top:var(--s2)}
+  >:where(h2,summary,.info-title,summary+.progress)+:where(*){margin-top:var(--s3)}
+  >:where(.eyebrow+h2){margin-top:var(--s1)}
+  >:where(p:empty){margin-top:0}
+  /* A tick line is 44 high for the finger and its circle 26, so the gaps count from the circle. */
+  >:where(.check){margin-bottom:calc(-1*var(--slack))}
+  >:where(*+.check){margin-top:calc(var(--s4) - var(--slack))}
+  >:where(:is(h2,h3)+.check){margin-top:calc(var(--s3) - var(--slack))}
+  >:where(.check+.check){margin-top:var(--slack)}
+}
+.card>h2,.card>summary,dialog h2,.info-title{padding-bottom:var(--s2);background:linear-gradient(90deg,var(--line,var(--pink)),transparent) left bottom/100% 2px no-repeat}
 .card.next h2{font-size:2.7rem;line-height:.95}
 .card.next>.eyebrow{display:none} /* the page heading says it */
-.card.alarm,.banner,.empty,.card.secret{background:var(--slate);border-left:4px solid var(--edge,var(--warn));padding:14px 12px}
+.card.next>h2{margin-top:0}
+.card.alarm,.banner,.empty,.card.secret{background:var(--slate);border-left:4px solid var(--edge,var(--warn));padding:var(--s4) var(--s4) var(--s4) calc(var(--s4) - 4px)}
 .card:is(.alarm,.secret)::before{content:none}
 .card.alarm{--edge:var(--danger);--line:var(--danger)}
 .empty,.card.secret{--edge:var(--pink);color:var(--text);font-size:1rem}
 .card.warn{--line:var(--warn)}
 .gate-passed{--line:#ffffff66}
-.banner{margin:14px 0}
-.banner>:first-child{margin-top:0}
-.banner>:last-child{margin-bottom:0}
-.next .banner b{display:block;font-size:1.4rem;line-height:1.08;padding-bottom:8px;margin-bottom:8px;background:linear-gradient(90deg,var(--warn),transparent) left bottom/100% 2px no-repeat}
+.next .banner b{display:block;font-size:1.4rem;line-height:1.08;padding-bottom:var(--s2);margin-bottom:var(--s3);background:linear-gradient(90deg,var(--warn),transparent) left bottom/100% 2px no-repeat}
 .alarm .banner,#gate .banner{background:#3b3447}
-@media (max-width:844px){#login,#offline{margin-inline:12px}}
-.progress{height:6px;background:#ffffff40;overflow:hidden;margin:12px 0 8px}
+@media (max-width:844px){#login,#offline{margin-inline:var(--s3)}}
+.progress{height:6px;background:#ffffff40;overflow:hidden}
 .progress>div{height:100%;background:#fff}
 [aria-label="Checking goal"]>div{background:var(--checking)}
 [aria-label="Family Savings goal"]>div{background:var(--savings)}
 
-button,.button,select,input:not([type=checkbox],[type=file]){font:inherit;min-height:44px;color:#fff;background:var(--field);border:1px solid #ffffffa6;border-radius:0;padding:8px 12px;max-width:100%}
+button,.button,select,input:not([type=checkbox],[type=file]){font:inherit;min-height:44px;color:#fff;background:var(--field);border:1px solid #ffffffa6;border-radius:0;padding:var(--s2) var(--s3);max-width:100%}
+select{padding-block:0;padding-left:var(--s2)} /* the browser adds 4 on the left */
 button,.button{font:400 1.2rem/1 var(--head);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 button:hover,.button:hover{border-color:#fff;background-color:var(--slate)}
 :focus-visible,.button:focus-within{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px var(--slate)}
@@ -69,9 +84,10 @@ button:hover,.button:hover{border-color:#fff;background-color:var(--slate)}
 option,optgroup{background:var(--slate)}
 button.primary{background:linear-gradient(90deg,var(--light) 55%,#d9c2dd);border-color:var(--light);color:var(--slate)}
 button.primary:hover{background:#fff}
-button.wide{width:100%;margin-top:10px;font-size:1.45rem;min-height:52px}
+button.wide{width:100%;font-size:1.45rem;min-height:52px}
 button.danger{background:var(--slate);border-color:var(--danger);color:var(--danger)}
 button.small{font-size:1.1rem}
+:where(.card,.card>:is(form,div:not([class])),.info,.banner,#gate-body)>:is(button,.button){display:flex;width:fit-content}
 #log-own{background:var(--slate)}
 input[type=checkbox]{appearance:none;display:inline-grid;place-content:center;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--tick);border-radius:50%;background:none;cursor:pointer}
 input[type=checkbox]:disabled{cursor:default}
@@ -79,78 +95,91 @@ input[type=checkbox]:checked{background:var(--tick)}
 input[type=checkbox]:checked::before{content:"";width:14px;height:11px;background:var(--mark);clip-path:polygon(0 52%,15% 36%,38% 62%,85% 5%,100% 20%,39% 100%)}
 @media (forced-colors:active){input[type=checkbox]{appearance:auto}}
 .visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
-label:not(.check,.tick,.button){display:block;margin:10px 0;color:var(--muted);font-size:.9rem}
-label>select,label>input:not([type=checkbox],[type=file]){display:block;width:100%;margin-top:4px;font-size:1rem}
+label:not(.check,.tick,.button){display:block;color:var(--muted);font-size:.9rem}
+label>select,label>input:not([type=checkbox],[type=file]){display:block;width:100%;margin-top:var(--s1);font-size:1rem}
 label>select{padding-right:4px}
 /* The money fields have the colors the game gives each account. */
+label>input:is([id$=checking],[id$=cash],[id$=Savings]){padding-left:7px}
 label>:is(#st-checking,#pf-checking){border-left:6px solid var(--checking)}
 label>:is(#st-cash,#pf-cash){border-left:6px solid var(--cash)}
 label>#st-familySavings{border-left:6px solid var(--savings)}
 
-.filters,.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.filters:has(+[hidden]){margin-bottom:0}
+.filters,.row{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .filters input[type=search]{flex:1 1 100%}
 .filters select{flex:1 1 40%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
-.grid>label:not(.button){margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s3)}
 #tab-more .grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
-.segments{display:flex;margin:10px 0}
+.segments{display:flex}
 .segments>*{flex:1}
 .segments button{background:none;border:0;color:var(--muted);font-size:1.3rem;padding:6px;box-shadow:inset 0 -1px #ffffff80}
 .segments button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -4px #fff}
 .segments:empty{display:none}
-.segments:is(.wrap,.ask){gap:6px}
+.segments:is(.wrap,.ask){gap:var(--s2)}
 .segments:is(.wrap,.ask) button{background:var(--field);border:1px solid #ffffffa6;box-shadow:none;font-size:1.15rem;padding-inline:12px}
 .segments.wrap{flex-wrap:wrap}
 .segments.wrap>*{flex:1 0 auto}
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
 .levels button{font:inherit;letter-spacing:0;text-transform:none}
 .levels button[aria-pressed=true],.segments.wrap button[aria-pressed=true]{background:var(--light);border-color:var(--light);color:var(--slate)}
 :is(.segments,.levels) button:focus-visible{box-shadow:0 0 0 2px var(--slate)}
 
-details>summary{cursor:pointer;font-weight:600;min-height:44px;display:block;align-content:center}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:block;align-content:center;padding-left:1.16em;text-indent:-1.16em}
+.card>summary{padding-top:var(--s2)}
+.card>details>summary{margin-block:-10px} /* the text has 10 of room in its tap area */
+.card>details>summary+.check{margin-top:10px}
 /* The browser's own triangle can change its width when it turns, which moves the text. */
 summary::-webkit-details-marker{display:none}
 summary::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.46em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 [open]>summary::before{transform:rotate(90deg)}
-ul.missions{list-style:none;padding-left:0;margin:0}
-ul.missions.card{padding:4px 12px}
+ul.missions{list-style:none;padding-left:0}
+ul.missions.card{padding:var(--s1) var(--s4)}
+.card>ul.missions:last-child,.card>div:last-child>ul.missions:last-child{margin-bottom:calc(-1*var(--s3))}
+.card>ul.missions:last-child:has(>li>.more){margin-bottom:calc(-1*var(--s1))}
 ul.missions>li{display:flex;flex-wrap:wrap;align-items:center;margin:0;background:linear-gradient(90deg,#ffffff73,#ffffff33 60%,transparent) left bottom/100% 1px no-repeat}
 ul.missions>li:last-child{background:none}
-.name{flex:1}
-li>.name{padding:13px 8px 13px 0}
-.tick,.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
-.tick{flex:1 1 60%;padding:13px 8px 13px 6px}
-.check{align-items:flex-start;padding:9px 0}
+.name{flex:1;line-height:1.5}
+li>.name{padding:var(--s3) var(--s2) var(--s3) 0}
+.tick,.check{display:flex;align-items:center;gap:var(--s3);min-height:44px;cursor:pointer}
+/* A row goes 8 past the text on both sides. That keeps the circles in line with the headings, and the white bar of an open row has room around them. */
+.tick{flex:1 1 60%;margin-left:calc(-1*var(--s2));padding:var(--s3) var(--s2)}
+.check{align-items:flex-start;padding:var(--slack) 0}
+.check>span{padding-top:calc((26px - 1lh)/2)} /* the first line is level with the circle */
 .done>.tick .name,.check.done span,li.secret .name{color:var(--muted)}
-.slot{padding-bottom:12px;gap:0 8px}
-.slot>.name{flex-basis:100%;padding-bottom:4px}
+.slot{padding-bottom:var(--s3)}
+.slot>.name{flex-basis:100%;padding-bottom:var(--s2)}
+.slot>.name+button{margin-left:0}
 .slot .tag{text-transform:capitalize}
 /* The summary sits in the row next to the text, and the content gets its own line below. */
 .more{display:contents}
 .more::details-content{flex-basis:100%;order:1}
-.more>summary{display:flex;align-items:center;gap:8px;padding:0 6px;align-self:stretch;font-size:1.15rem;line-height:1}
+.more>summary{display:flex;align-items:center;gap:var(--s2);margin-right:calc(-1*var(--s2));padding:0 var(--s2);text-indent:0;align-self:stretch;font-size:1.15rem;line-height:1}
 .more>summary::before,[open].more>summary::before{order:1;width:24px;height:24px;margin:0;border-radius:50%;clip-path:none;transform:none;
   background:linear-gradient(var(--slate) 0 0) center/12px 2px no-repeat,linear-gradient(var(--slate) 0 0) center/2px 12px no-repeat,#fff}
 [open].more>summary::before{background:linear-gradient(#fff 0 0) center/12px 2px no-repeat,var(--slate)}
-.info{padding:14px 4px 20px;font-size:.95rem}
+.info{padding-bottom:var(--s4);font-size:.95rem}
+.more:has(+.progress)>.info{margin-top:calc(-1*var(--s3))} /* the bar above has 12 below it */
+.card>ul.missions:last-child>li:last-child>.more>.info{padding-bottom:var(--s1)}
 .info ul:not(.missions){list-style:disc}
 .info-title{display:none}
 /* The row with open details is a white bar. */
 li:has(>.more[open])>.tick{background:var(--light);color:var(--slate);--tick:var(--slate);--mark:#fff;--muted:#3f3a4d}
 li:has(>.more[open])>.more>summary{background:linear-gradient(90deg,var(--light),#b48bba);color:var(--slate)}
 li:has(>.more[open])>.tick :is(.tag:not(.gold),button,input[type=number]){background:var(--slate)}
-.tick.count{cursor:default;flex-wrap:wrap;gap:4px 10px}
+li:has(>.more[open])>.progress{flex-basis:calc(100% + 2*var(--s2));margin-inline:calc(-1*var(--s2))}
+.tick.count{cursor:default;flex-wrap:wrap;gap:var(--s2)}
 .tick.count .name{flex:1 1 100%}
 .tick.count input{width:6.5em;flex:none}
 .tick.count button{flex:none;min-width:52px}
-ul.missions .progress{flex-basis:100%;height:4px;margin:0 0 14px}
-.ask{flex-basis:100%;margin:0 0 8px 44px}
-.segments.ask{margin-bottom:14px}
+ul.missions .progress{height:4px;margin-bottom:var(--s3)}
+ul.missions li:not(:has(>.more[open]))>.progress{flex-basis:100%}
+.ask{flex-basis:100%;margin:0 0 var(--s2) 38px} /* in line with the name */
+.segments.ask{margin-bottom:var(--s3)}
 /* These buttons look 36 pixels high to keep clear of the dividers, and still take a tap on 44. */
-li>button.small{position:relative;min-height:36px;padding-block:4px;margin-right:8px}
+li>button.small{position:relative;min-height:36px;padding-block:var(--s1);margin-left:var(--s2)}
 li>button.small::after{content:"";position:absolute;inset:-5px 0}
-.tag{display:inline-block;font:400 .78rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;vertical-align:middle;background:var(--chip);color:var(--warn);border-radius:12px;padding:2px 9px}
+/* With its margin a tag is as high as a line of a name, so a row with a tag is not higher, and tags below each other do not touch. */
+.tag{display:inline-block;margin-block:2px;font:400 .78rem/1.28 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;vertical-align:.1em;background:var(--chip);color:var(--warn);border-radius:12px;padding:2px 9px}
+:is(h2,h3) .tag{vertical-align:middle}
 .tag.opt{color:#fff}
 .tag.shut,.chip.bad b{color:var(--danger)}
 .tag.good{background:var(--light);color:var(--slate)}
@@ -162,33 +191,32 @@ li>button.small::after{content:"";position:absolute;inset:-5px 0}
 .tabs button[aria-selected=true]{color:var(--pink);box-shadow:inset 0 3px var(--pink)}
 .tabs button:focus-visible{outline-offset:-4px}
 @media (max-width:350px){.tabs button{font-size:.96rem}.summary{column-gap:10px}.segments.small button{font-size:1.15rem;padding-inline:2px}}
-#toast{position:fixed;z-index:6;inset:auto 12px calc(74px + env(safe-area-inset-bottom));margin:auto;max-width:520px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,var(--light) 55%,#d9c2dd);color:var(--slate);padding:10px 10px 10px 16px;box-shadow:0 6px 24px #000a}
-#toast span{flex:1}
+#toast{position:fixed;z-index:6;inset:auto var(--s3) calc(74px + env(safe-area-inset-bottom));margin:auto;max-width:520px;display:flex;align-items:center;gap:var(--s2);background:linear-gradient(90deg,var(--light) 55%,#d9c2dd);color:var(--slate);padding:var(--s2) var(--s2) var(--s2) var(--s4);box-shadow:0 6px 24px #000a}
+#toast span{flex:1;padding:var(--s2) var(--s2) var(--s2) 0}
 #toast button{background:var(--slate);border-color:var(--slate);white-space:nowrap}
-dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:var(--window);color:var(--text);border:0;border-top:4px solid var(--pink);padding:16px 18px}
+dialog{margin:auto;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:var(--window);color:var(--text);border:0;border-top:4px solid var(--pink);padding:var(--s4)}
 dialog h2:focus{outline:0;box-shadow:none}
 dialog::backdrop{background:#150c20cc}
-dialog>form>:last-child{margin-bottom:0}
 /* The checklist before a point of no return fills the screen, in front of the same sky. */
-#gate{width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:none;padding:14px max(12px,calc(50vw - 360px))}
+#gate{width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:none;padding:var(--s4) max(var(--s3),calc(50vw - 360px))}
 #gate::backdrop{background:url(assets/background.svg) 0 0/100% 100% var(--sky)}
-#gate-body{background:var(--slate);border-top:4px solid var(--danger);padding:18px 18px 14px}
-#gate h2{--line:var(--danger);font-size:2.3rem;line-height:.95;margin-top:6px}
-#gate .wide{position:sticky;bottom:0;box-shadow:0 0 0 14px var(--slate)}
+#gate-body{background:var(--slate);border-top:4px solid var(--danger);padding:var(--s4)}
+#gate h2{--line:var(--danger);font-size:2.3rem;line-height:.95}
+#gate .wide{position:sticky;bottom:0;box-shadow:0 0 0 var(--s4) var(--slate)}
 #gate .wide:focus-visible{outline-offset:-6px;outline-color:var(--slate)}
 
-.photo{max-width:100%;margin:10px 0;display:block}
-.map-wrap{position:relative;margin:10px 0}
-.map-wrap .photo{margin:0;width:100%}
+.photo{max-width:100%;display:block}
+.map-wrap{position:relative}
+.map-wrap .photo{width:100%}
 #pins{position:absolute;inset:0}
 .pin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;min-height:0;font-size:22px;padding:0}
 .pin.pending{opacity:.7;pointer-events:none}
 
 /* The wide sky has a palm in the top left corner, so the title goes on a panel with the numbers. */
 @media (min-width:1000px),(min-aspect-ratio:1/1){
-  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;width:calc(100% - 24px);max-width:820px;margin-top:14px;padding:12px 16px;background:var(--panel)}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2) 28px;width:calc(100% - 24px);max-width:820px;margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--panel)}
   h1{margin:0}
-  .summary{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;padding:0;background:none}
+  .summary{display:flex;flex-wrap:wrap;gap:var(--s2) 28px;margin:0;padding:0;background:none}
 }
 @media (min-width:1000px){
   :root{--panel:#1c1130d1}
@@ -199,12 +227,11 @@ dialog>form>:last-child{margin-bottom:0}
   .tabs button[aria-selected=true]{box-shadow:inset 0 -3px var(--pink)}
   header,#offline{max-width:1024px}
   main{max-width:1048px}
-  .card,ul.missions.card,.card.alarm,.card.secret,.banner{padding-inline:16px}
   /* A soft blur behind the panels, on wide screens only, because it slows scrolling on a phone. Chromium skips the blur of a box much taller
      than the screen, so this layer is as high as the screen and sticks to it. A blur on the card itself would trap the fixed details inside. */
   .card,header{position:relative;overflow:clip}
   .card::before,header::before{content:"";z-index:-1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-  .card::before{display:block;position:sticky;top:0;height:100lvh;margin:-14px -16px calc(14px - 100lvh)}
+  .card::before{display:block;position:sticky;top:0;height:100lvh;margin:calc(-1*var(--s4)) calc(-1*var(--s4)) calc(var(--s4) - 100lvh)}
   header::before{position:absolute;inset:0}
   h1 .here{font-size:3rem}
   .chip b{font-size:1.5rem}
@@ -216,13 +243,14 @@ dialog>form>:last-child{margin-bottom:0}
   .card.next::before{position:absolute;inset:0 auto 0 0;width:620px;height:auto;margin:0}
   .card.next>*{grid-column:1}
   .card.next h2{font-size:3rem}
-  .card.next>.banner{grid-column:2;grid-row:1/span 30;margin:-14px 0 0}
+  .card.next>.banner{grid-column:2;grid-row:1/span 30;margin:calc(-1*var(--s4)) 0 0}
+  .card.next>.banner+p{margin-top:var(--s2)}
   #tab-warnings:not([hidden]){display:grid;grid-template-columns:620px minmax(0,1fr);column-gap:24px;align-items:start}
   #tab-warnings>.hint{grid-column:1/-1;margin-bottom:0}
   #warning-list{grid-column:1;grid-row:2}
   #slot-list{grid-column:2;grid-row:2}
   #tab-missions .more::details-content{flex-basis:0}
-  #tab-missions .more>.info{position:fixed;top:188px;left:calc(50% + 132px);width:min(380px,calc(50vw - 144px));max-height:calc(100vh - 212px);overflow:auto;padding:14px 16px;background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scrollbar-width:thin;scrollbar-color:#ffffff80 transparent}
-  #tab-missions .info-title{display:block;margin:0 0 12px;font:400 1.9rem/1 var(--head);letter-spacing:.03em;text-transform:uppercase}
+  #tab-missions .more>.info{position:fixed;margin-top:0;top:194px;inset-inline:max(656px,calc(50% + 132px)) max(12px,calc(50% - 512px));max-height:calc(100vh - 218px);overflow:auto;padding:var(--s4);background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);scrollbar-width:thin;scrollbar-color:#ffffff80 transparent}
+  #tab-missions .info-title{display:block;font:400 1.9rem/1 var(--head);letter-spacing:.03em;text-transform:uppercase}
   #toast{bottom:24px}
 }
