@@ -19,6 +19,8 @@ import { openTracker } from "./lib/tracker.mjs";
 const MAX_BODY = 5 * 1024 * 1024;
 const PAGES = { "/": ["index.html", "text/html"], "/index.html": ["index.html", "text/html"],
   "/app.js": ["app.js", "text/javascript"], "/styles.css": ["styles.css", "text/css"],
+  "/assets/background.svg": ["assets/background.svg", "image/svg+xml"], "/assets/bebas-neue.woff2": ["assets/bebas-neue.woff2", "font/woff2"],
+  "/assets/bebas-neue-OFL.txt": ["assets/bebas-neue-OFL.txt", "text/plain"],
   "/openapi.json": ["openapi.json", "application/json"], "/SOURCES.md": ["SOURCES.md", "text/plain"] };
 const HEADERS = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
   "Content-Security-Policy": "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" };
@@ -116,7 +118,8 @@ export function createTrackerServer({ paths = savePaths(), token = null } = {}) 
 
     if (req.method === "GET" && PAGES[path]) {
       const [file, type] = PAGES[path];
-      res.writeHead(200, { ...HEADERS, "Content-Type": `${type}; charset=utf-8` });
+      res.writeHead(200, { ...HEADERS, "Content-Type": type.startsWith("font/") ? type : `${type}; charset=utf-8`,
+        ...(path.startsWith("/assets/") && { "Cache-Control": "max-age=86400" }) });
       return res.end(readFileSync(join(root, file)));
     }
     if (path === "/api/login" && req.method === "POST") {

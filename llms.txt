@@ -43,5 +43,6 @@
 - [server.mjs](server.mjs): web page, REST API and live updates on the same save.
 - [openapi.json](openapi.json): the REST API.
 - [index.html](index.html): the page (Next Up / Missions / Log / Ending / Warnings / More).
+- [scripts/draw-background.mjs](scripts/draw-background.mjs): draws the sky behind the page, [assets/background.svg](assets/background.svg).
 - [SOURCES.md](SOURCES.md): guide sources, where the counts come from, known disagreements.
 - [README.md](README.md): how to set up and use the tracker, with an AI client too.

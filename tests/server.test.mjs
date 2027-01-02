@@ -183,6 +183,25 @@ test("LAN mode needs the token for every API path, and the page signs in with a 
   for (const file of ["/progress.json", "/.lan-token", "/data/data.js", "/%2e%2e/progress.json"]) assert.equal((await call("GET", file)).status, 404);
 });
 
+test("the server sends every file the page uses, also before the sign-in", async () => {
+  const { base } = await serve({ token: "a-token-for-this-test" }), read = file => readFileSync(join(root, file));
+  const used = [...read("index.html").toString().matchAll(/(?:href|src)="([^"#]+)"/g), ...read("styles.css").toString().matchAll(/url\(([^)]+)\)/g)]
+    .map(m => m[1].replace(/^\//, "")).filter(path => !path.startsWith("api/"));
+  const types = { "index.html": "text/html; charset=utf-8", "styles.css": "text/css; charset=utf-8", "app.js": "text/javascript; charset=utf-8", "SOURCES.md": "text/plain; charset=utf-8",
+    "assets/background.svg": "image/svg+xml; charset=utf-8", "assets/bebas-neue.woff2": "font/woff2", "assets/bebas-neue-OFL.txt": "text/plain; charset=utf-8" };
+  assert.deepEqual(new Set([...used, "index.html", "assets/bebas-neue-OFL.txt"]), new Set(Object.keys(types)));
+  for (const [file, type] of Object.entries(types)) {
+    const res = await fetch(`${base}/${file}`);
+    assert.equal(res.status, 200, file);
+    assert.equal(res.headers.get("content-type"), type);
+    assert.ok(read(file).equals(Buffer.from(await res.arrayBuffer())), `${file} arrives complete`);
+  }
+  assert.match(read("assets/bebas-neue-OFL.txt").toString(), /SIL OPEN FONT LICENSE Version 1\.1/);
+  const sky = read("assets/background.svg").toString();
+  assert.ok(sky.length < 150_000 && !/<image|data:|href="(?!#)/.test(sky), "the sky is small and needs no other file");
+  assert.equal((await fetch(`${base}/assets/`)).status, 404);
+});
+
 test("other websites cannot reach the API", async () => {
   const { call, server } = await serve();
   assert.equal((await call("PUT", "/api/items/prologue/done", {}, { Origin: "http://evil.example" })).status, 403);

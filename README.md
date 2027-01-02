@@ -45,6 +45,10 @@ shows, or by the place a card is in. **Log** is a checklist of vehicles and anim
 save slots and shows what each point of no return costs you. **More** has export, import, progress history,
 photos and map markers.
 
+The tabs are at the bottom on a phone and at the top on a wide screen. On a phone, the
+details of a mission open under its row. On a wide screen, they open in a panel next to
+the list. The dusk sky with the palms is original art, and the page works offline.
+
 ## Use it on your phone
 
 1. Start the server in a terminal with `npm start -- --lan`.
@@ -317,6 +321,13 @@ Corrections are welcome, especially to the mission order, the mission names and 
 gate deadlines, as guides agree on them. Edit the JSON in `data/`, run
 `node scripts/sync-data.mjs` and `npm test`, and cite your source in `SOURCES.md` with
 the access date. Please do not add plot details or game assets (screenshots, logos, audio).
+
+## Look and font
+
+`scripts/draw-background.mjs` draws the sky and the palms. Change the numbers in it and
+run `node scripts/draw-background.mjs` to write `assets/background.svg` again. The
+headings use [Bebas Neue](https://github.com/dharmatype/Bebas-Neue) under the SIL Open
+Font License 1.1. The font file and its license are in `assets/`.
 
 ## Tests
 
