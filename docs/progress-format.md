@@ -42,6 +42,11 @@ change through the API.
       "effect": "What it changed", "date": "2026-12-20" }
   ],
   "undetected": { "gone-fishing": true },
+  "saveSlots": {
+    "1": { "name": "Example save", "percent": 12.5, "savedAt": "2026-12-20T21:30",
+      "note": "Before Tourist Trap", "kind": "keep" },
+    "auto": { "name": "Example autosave" }
+  },
   "settings": { "showLaterChapters": false }
 }
 ```
@@ -77,6 +82,11 @@ change through the API.
   field is missing until someone sets it.
 - `choices`: story choices. Only `id` and `choice` are always there.
 - `undetected`: mission `id`s with true for a run nobody noticed, or false.
+- `saveSlots`: the player's saves in the game. The key is the slot, `"1"` to `"15"`, or `"auto"` for the
+  autosave. `name` is the name the game gives the save, and is always there. `kind` is `keep` for a
+  save that stays or `reuse` for one that the next save can overwrite. Every manual slot has
+  a `kind`, and the autosave has none. `percent` and `savedAt` are what the game shows, without a time zone.
+  An empty slot has no key. In a file without `saveSlots`, every slot is empty.
 - `settings.showLaterChapters`: shows names from chapters the player has
   not reached.
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "game": "Grand Theft Auto VI",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "countBasis": "The story has 91 main missions (22/11/26/25/7 by chapter, with Prologue as mission 1 of Chapter 1). PC Gamer, Game Rant, Dexerto, GamesFuze and Red Bull report this count. Optional story missions and short story tasks have countsAsMain=false. Guides that count them too report 93, 94, 101, 109 or 122. See SOURCES.md.",
   "spoilerPolicy": "Mission names and mechanical warnings only. No plot summaries, no endings.",
   "chapters": [
@@ -67,6 +67,41 @@
       "title": "BeatCopGame, Clean Up After Donnie Mission Guide",
       "url": "https://beatcopgame.com/gta-6-clean-up-after-donnie-mission-guide/",
       "accessed": "2026-12-31"
+    },
+    "powerpyx-saves": {
+      "title": "PowerPyx, GTA 6 How to Save",
+      "url": "https://www.powerpyx.com/gta-6-how-to-save/",
+      "accessed": "2027-01-02"
+    },
+    "gameriv-noreturn": {
+      "title": "GameRiv, GTA 6 All Points of No Return",
+      "url": "https://gameriv.com/gta-6-all-points-of-no-return/",
+      "accessed": "2027-01-02"
+    },
+    "vice-saves": {
+      "title": "Vice, When to Save in GTA 6 and How to Get Missables",
+      "url": "https://www.vice.com/en/article/gta-6-replay-missions-missables/",
+      "accessed": "2027-01-02"
+    },
+    "meowdb-missables": {
+      "title": "NiaDB, GTA 6 Missables",
+      "url": "https://meowdb.com/gta6/missables",
+      "accessed": "2027-01-02"
+    },
+    "meowdb-glitches": {
+      "title": "NiaDB, GTA 6 Glitches",
+      "url": "https://meowdb.com/gta6/glitches",
+      "accessed": "2027-01-02"
+    },
+    "gtaculture-choices": {
+      "title": "GTA Culture, GTA 6 Story Choices",
+      "url": "https://gtaculture.com/guides/gta-6-story-choices",
+      "accessed": "2027-01-02"
+    },
+    "rankedboost-endings": {
+      "title": "RankedBoost, GTA 6 Endings",
+      "url": "https://rankedboost.com/gta/endings/",
+      "accessed": "2027-01-02"
     }
   },
   "missions": [
@@ -140,7 +175,17 @@
       "stealthSources": [
         "powerpyx-walkthrough"
       ],
-      "stealthConfidence": "unverified"
+      "stealthConfidence": "unverified",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "Guides say to keep a save from the start of each chapter, so you can go back for what you miss inside a mission.",
+        "sources": [
+          "powerpyx-saves",
+          "gameriv-noreturn",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "just-a-scratch",
@@ -225,7 +270,16 @@
         "Mandy's cigar box ends up on her lawn during this mission. You may only be able to get the box in Chapter 1, so pick it up if you collect things.",
         "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
-      "mapLabel": "Collect Mandy's Rent"
+      "mapLabel": "Collect Mandy's Rent",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Mandy's cigars are a one-time pickup during this mission.",
+        "sources": [
+          "vice-saves",
+          "meowdb-missables"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "hey-arnold",
@@ -252,7 +306,16 @@
         "powerpyx-walkthrough",
         "metaforge-walkthrough"
       ],
-      "stealthConfidence": "confirmed"
+      "stealthConfidence": "confirmed",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "You can spare or kill Arnold, and guides say that changes Jason's criminal profile.",
+        "sources": [
+          "gtaculture-choices",
+          "repo-2026-12-15"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "island-dreams",
@@ -318,7 +381,16 @@
         "vgc-walkthrough",
         "metaforge-walkthrough"
       ],
-      "stealthConfidence": "confirmed"
+      "stealthConfidence": "confirmed",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Lucia's five errands close when you start it.",
+        "sources": [
+          "gameriv-noreturn",
+          "leonida-players"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "buck-me",
@@ -518,7 +590,16 @@
         "Guides say the dress you choose here is permanent, so pick the one you want to keep.",
         "This is general prep for Chapter 1. Bank your cash at ATMs and build up Family Savings toward $5,000. Do Shirley's errands when they show up. Make a manual save at the start and the end of the chapter, because the game has no mission replay."
       ],
-      "mapLabel": "Meet Mattia & Kat"
+      "mapLabel": "Meet Mattia & Kat",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Lucia's sunglasses are a one-time pickup during this mission.",
+        "sources": [
+          "vice-saves",
+          "gameriv-noreturn"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "swamped",
@@ -549,7 +630,16 @@
         "vgc-walkthrough",
         "metaforge-walkthrough"
       ],
-      "stealthConfidence": "confirmed"
+      "stealthConfidence": "confirmed",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Ring the Bell! closes when you start it, and Donnie stops buying your loot.",
+        "sources": [
+          "leonida-players",
+          "lootmapped"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "don-gone",
@@ -577,7 +667,16 @@
         "powerpyx-walkthrough",
         "metaforge-walkthrough"
       ],
-      "stealthConfidence": "confirmed"
+      "stealthConfidence": "confirmed",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Donnie's revolver and his sunglasses are one-time pickups during this mission.",
+        "sources": [
+          "vice-saves",
+          "gameriv-noreturn"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "recalibration",
@@ -624,7 +723,17 @@
         "powerpyx-walkthrough",
         "metaforge-walkthrough"
       ],
-      "stealthConfidence": "confirmed"
+      "stealthConfidence": "confirmed",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "This is the point of no return of Chapter 1, and you lose Jason's house, his cars, your cash and your checking balance.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "home-sweet-home",
@@ -719,7 +828,17 @@
         "Take the ATV in the barn east of the motel and stay close to the ambulance. It stops by itself.",
         "Pour the red gas can from behind the ambulance over it and light it. With a gun, you can shoot an oxygen tank in the back instead. Leave at once, because the explosion brings the police."
       ],
-      "mapLabel": "Move the Ambulance"
+      "mapLabel": "Move the Ambulance",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "Guides say to keep a save from the start of each chapter, so you can go back for what you miss inside a mission.",
+        "sources": [
+          "powerpyx-saves",
+          "gameriv-noreturn",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "just-moved-in",
@@ -1071,7 +1190,17 @@
         "This is the point of no return of Chapter 2. It needs $15,000 (Prepare for Vice City) and starts at the bathroom door in the motel room.",
         "Before you start, make a manual save and take the collectibles at the motel. Get Lucia's necklace back if Linda has it. Register the cars you want to keep with Moses."
       ],
-      "mapLabel": "Move to Vice City"
+      "mapLabel": "Move to Vice City",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "This is the point of no return of Chapter 2, and you lose the motel room.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "welcome-to-vice-city",
@@ -1107,7 +1236,17 @@
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Go See Dre'Quan"
+      "mapLabel": "Go See Dre'Quan",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "Guides say to keep a save from the start of each chapter, so you can go back for what you miss inside a mission.",
+        "sources": [
+          "powerpyx-saves",
+          "gameriv-noreturn",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "encrypted-hard-drive",
@@ -1164,7 +1303,17 @@
         "Guides report a choice here. If you turn Halifax down, call him back before the chapter ends, or you lose his content. Guides also say you cannot undo it if you give Halifax the statue in Caught Slipping.",
         "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Visit the Antique Store / Statue Appraisal / Find Halifax / Speak with Evelyn"
+      "mapLabel": "Visit the Antique Store / Statue Appraisal / Find Halifax / Speak with Evelyn",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Turning Halifax down can cost you his later jobs, and one guide lists a handcuff bug without a fix.",
+        "sources": [
+          "vice-saves",
+          "gtaculture-choices",
+          "meowdb-glitches"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "mami-knows-best",
@@ -1553,7 +1702,16 @@
         "Take Monty's 1922 pistol in the photo room. It is a unique gun.",
         "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Meet Andrea"
+      "mapLabel": "Meet Andrea",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Monty's 1922 is a unique gun that you can only take during this mission.",
+        "sources": [
+          "vice-saves",
+          "gameriv-noreturn"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "safe-word",
@@ -1572,7 +1730,16 @@
         "Gil's Kalinga .50 and $1,500 are in the practice safe. Do not quit the practice early.",
         "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Steal the Practice Safe"
+      "mapLabel": "Steal the Practice Safe",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Gil's Kalinga .50 is in the practice safe, and one guide says that joining the pool party lowers the relationship.",
+        "sources": [
+          "vice-saves",
+          "gtaculture-choices"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "cooties",
@@ -1609,7 +1776,16 @@
         "Take the red bag in the first room for $3,500.",
         "This is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Return to the Apartment"
+      "mapLabel": "Return to the Apartment",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "You can only take the red bag with $3,500 before you leave the first room.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "hidden-charges",
@@ -1627,7 +1803,15 @@
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 3. Do timed side jobs, such as Race Against Yago, when they show up. Claim the Del Rio garage during this chapter. Make a manual save at the start and the end of the chapter."
       ],
-      "mapLabel": "Meet at the Planning Room / Prepping the Explosives"
+      "mapLabel": "Meet at the Planning Room / Prepping the Explosives",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "You can plant the charges together or alone, and one guide says that together raises the relationship.",
+        "sources": [
+          "gtaculture-choices"
+        ],
+        "confidence": "unverified"
+      }
     },
     {
       "id": "heist-planning",
@@ -1668,7 +1852,17 @@
         "Update the game first. The Dec 8, 2026 patch fixed a bug where the explosive bags went missing from the van after you died.",
         "Before you start, claim the Del Rio garage, finish Race Against Yago and collect the unique guns (see Warnings)."
       ],
-      "mapLabel": "Start the Heist / Wait for Raul to get in Touch"
+      "mapLabel": "Start the Heist / Wait for Raul to get in Touch",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "This mission ends Chapter 3 and closes most of what you can miss in the chapter.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "ocean-beach",
@@ -1721,7 +1915,17 @@
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
-      "mapLabel": "Speak to the Concierge"
+      "mapLabel": "Speak to the Concierge",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "Guides say to keep a save from the start of each chapter, so you can go back for what you miss inside a mission.",
+        "sources": [
+          "powerpyx-saves",
+          "gameriv-noreturn",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "lawyer-up",
@@ -1833,7 +2037,15 @@
         "From this mission on, Jason and Lucia cannot free-roam together for about 15 missions, until VCIA Takedown. First finish what you want to do as a pair, and make a manual save.",
         "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
-      "mapLabel": "Meet Raul / Raul's Plan"
+      "mapLabel": "Meet Raul / Raul's Plan",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Jason and Lucia cannot spend free roam together again until VCIA Takedown.",
+        "sources": [
+          "meowdb-missables"
+        ],
+        "confidence": "unverified"
+      }
     },
     {
       "id": "blood-sweat-and-gear",
@@ -2040,7 +2252,17 @@
         "The Dec 8, 2026 patch fixed progression with the objective photos and the whiteboard here.",
         "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
-      "mapLabel": "Help Kordell's Crew"
+      "mapLabel": "Help Kordell's Crew",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "The side job Bad Driver! closes when you start it.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables",
+          "vice-saves"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "rafas-kidnapping",
@@ -2095,7 +2317,16 @@
       "best_way": [
         "No guide has a reliable tip for this mission yet, so this is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
-      "mapLabel": "Help With The Launch Party"
+      "mapLabel": "Help With The Launch Party",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "You only get DWNPLY's K17 if you choose to stay in the club.",
+        "sources": [
+          "gtaculture-choices",
+          "powerpyx-variants"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "close-surveillance",
@@ -2211,7 +2442,16 @@
         "After this mission, do not pick up the note at the front desk of the Y Hotel until your checklist for Sunset is done.",
         "This is general prep for Chapter 4. Finish Bad Driver! before Power Play, and do timed jobs when they show up. Make a manual save before Making Gainz and another one after VCIA Takedown."
       ],
-      "mapLabel": "Start the Airport Heist"
+      "mapLabel": "Start the Airport Heist",
+      "saveAdvice": {
+        "kind": "reuse",
+        "reason": "Francisco's LMG 6 is a unique gun that you can only take during this mission.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "tie-up-loose-ends",
@@ -2270,7 +2510,16 @@
         "This is a point of no return. It starts when you pick up the note at the front desk of the Y Hotel after VCIA Takedown. A long run of missions with no free roam follows, into Chapter 5.",
         "Before you pick up the note, make a manual save and finish your side activities. Move money to Family Savings and take some cash with you. Guides say checking is frozen going into Chapter 5."
       ],
-      "mapLabel": "Stop by the Front Desk"
+      "mapLabel": "Stop by the Front Desk",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "The Y Hotel front desk is the point of no return of Chapter 4, and a long run of missions without free roam follows.",
+        "sources": [
+          "gameriv-noreturn",
+          "meowdb-missables"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "starting-from-zero",
@@ -2457,7 +2706,16 @@
         "This is the point of no return before the finale. When you choose Proceed (sign at Abe's office), the final mission follows right away with no free roam between. Postpone lets you wait.",
         "Before you choose Proceed, make a manual save in a slot you never overwrite. Pay Abe's $150,000 fee through BuckMe, move money into Family Savings and finish your side content. Some guides say the point of no return is the short task just before this, Unfinished Business, so save before both."
       ],
-      "mapLabel": "Meet with Abe"
+      "mapLabel": "Meet with Abe",
+      "saveAdvice": {
+        "kind": "keep",
+        "reason": "This is the last point of no return, and one guide says you cannot raise the relationship after it.",
+        "sources": [
+          "gameriv-noreturn",
+          "rankedboost-endings"
+        ],
+        "confidence": "confirmed"
+      }
     },
     {
       "id": "the-end-of-the-road",

@@ -21,6 +21,8 @@
  *                  best-ending dashboard as the answer
  *   log_choice     a story choice and its effect
  *   whats_missable what closes from here, and which mission closes it
+ *   list_save_slots / set_save_slot / edit_save_slot / clear_save_slot
+ *                  the player's 15 manual saves in the game, and the autosave
  *
  * The save is the same file the web server uses. The path comes from $GTA6_PROGRESS,
  * then --progress <path>, then progress.json in the repo root.
@@ -36,6 +38,14 @@ import readline from "node:readline";
 const tracker = openTracker(savePaths());
 const spoilers = { type: "boolean", default: false,
   description: "Show names from chapters the player has not reached. Set it only when the user asks for spoilers." };
+
+const slotFields = {
+  slot: { type: ["integer", "string"], description: "1 to 15, or auto for the autosave" },
+  name: { type: "string", description: "The name the game gives the save" },
+  percent: { type: "number", minimum: 0, maximum: 100, description: "The percent the game shows on the save" },
+  saved_at: { type: "string", description: "The date and time the game shows, as YYYY-MM-DDTHH:MM" },
+  note: { type: "string", description: "What the save holds, in plain words, such as: before Tourist Trap" },
+  kind: { type: "string", enum: ["keep", "reuse"], description: "keep: never overwrite this save. reuse: the next save can overwrite it. Leave it out for the autosave" } };
 
 const TOOLS = [
   { name: "list_missions",
@@ -58,7 +68,7 @@ const TOOLS = [
       spoilers,
     } } },
   { name: "next_up",
-    description: "Answer 'what do I do next, and will I miss anything?'. Returns the next missions, a warning, closesNext (undone things that starting the next mission closes), closesSoon (later deadlines, with how many missions away), alsoOpen (side content without a deadline), a progress summary and the nearest chapter gate with its checklist. Tell the user about closesNext before anything else. An item with available false is not open yet. Tell the user what opensAfter shows. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown. The answer comes from the shared save, which starts at 0%, unless you give progress or last_completed.",
+    description: "Answer 'what do I do next, and will I miss anything?'. Returns the next missions, a warning, closesNext (undone things that starting the next mission closes), closesSoon (later deadlines, with how many missions away), alsoOpen (side content without a deadline), a progress summary and the nearest chapter gate with its checklist. Tell the user about closesNext before anything else. An item with available false is not open yet. Tell the user what opensAfter shows. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown. A mission with saveAdvice needs a manual save. kind keep: before the mission, save in an empty slot and never overwrite that save. kind reuse: save before and after the mission in a slot that can be overwritten. Give the user the reason. Without saveAdvice, say nothing about saves. saveSlots has the first empty slot and the slot to overwrite next. The answer comes from the shared save, which starts at 0%, unless you give progress or last_completed.",
     inputSchema: { type: "object", properties: {
       last_completed: { type: "string" },
       progress: { type: "object" },
@@ -107,6 +117,19 @@ const TOOLS = [
   { name: "whats_missable",
     description: "Answer 'what can I still miss?'. From where the user is, returns closesNext (closes with the next mission), closesSoon (later, with closedBy and missionsAway), noKnownDeadline, and what is left on the nearest checklist. Lead with closesNext. An item with available false is not open yet. Tell the user what opensAfter shows. A list there means that all of them must be done first. With opensAfter unknown, say that the start is unknown.",
     inputSchema: { type: "object", properties: { last_completed: { type: "string", description: "Answer from this mission instead of the save" }, spoilers } } },
+  { name: "list_save_slots",
+    description: "List the user's saves in the game: up to 15 manual slots and the autosave. Each has the game's name for it, percent, date and time, a note, and keep or reuse. The answer also has used, the first empty slot, and overwriteNext, the oldest reuse save. Never tell the user to overwrite a keep save.",
+    inputSchema: { type: "object", properties: {} } },
+  { name: "set_save_slot",
+    description: "Record a save the user made in the game, in an empty slot or over the save that was there. Every field of the old save goes away. If the slot has a keep save, nothing is saved and an error comes back. Ask the user, and send replace_keep only when they confirm. When you read a save from a photo, confirm it with the user first.",
+    inputSchema: { type: "object", required: ["slot", "name"], properties: { ...slotFields,
+      replace_keep: { type: "boolean", default: false, description: "Replace a keep save. Set it only after the user confirms." } } } },
+  { name: "edit_save_slot",
+    description: "Correct the save in a slot, or change it between keep and reuse. Send only the fields that change. For a new save in the same slot, use set_save_slot.",
+    inputSchema: { type: "object", required: ["slot"], properties: slotFields } },
+  { name: "clear_save_slot",
+    description: "Take a save out of the list, for example after the user deleted it in the game. The game's own save does not change. Ask the user first when the save is a keep save.",
+    inputSchema: { type: "object", required: ["slot"], properties: { slot: slotFields.slot } } },
   { name: "get_progress_history",
     description: "List the progress history from the shared save, oldest first. Each entry has the date, the game percent, the last mission, checking and cash.",
     inputSchema: { type: "object", properties: {} } },
@@ -167,6 +190,12 @@ function callTool(name, args = {}) {
       const items = tracker.listItems(args);
       return { total: items.length, items: items.slice(0, Math.min(Math.max(Number(args.limit) || 25, 1), 480)) };
     }
+    case "list_save_slots": return tracker.listSlots();
+    case "set_save_slot": case "edit_save_slot": {
+      const { slot, saved_at: savedAt, replace_keep: replaceKeep, ...fields } = args;
+      return name === "set_save_slot" ? tracker.putSlot(slot, { ...fields, savedAt, replaceKeep }) : tracker.editSlot(slot, { ...fields, savedAt });
+    }
+    case "clear_save_slot": return tracker.clearSlot(args.slot);
     case "get_progress_history":
       return { progressFile: tracker.progressPath, progress: tracker.summary(), history: tracker.history() };
     case "list_markers": {

@@ -938,7 +938,7 @@
     ],
     "responses": {
      "200": {
-      "description": "The next mission, a warning, the undone items it closes, later deadlines, open side content, and the nearest gate with its checklist"
+      "description": "The next mission with its saveAdvice, a warning, the undone items it closes, later deadlines, open side content, the nearest gate with its checklist, and saveSlots with the slot to use"
      }
     }
    }
@@ -1266,6 +1266,253 @@
      },
      "404": {
       "description": "There is no such item.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/save-slots": {
+   "get": {
+    "summary": "List the saves in the game: 15 manual slots and the autosave",
+    "responses": {
+     "200": {
+      "description": "The slots, how many are used and which one to overwrite next",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/SaveSlotSummary"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "slots": {
+             "type": "array",
+             "items": {
+              "$ref": "#/components/schemas/SaveSlot"
+             }
+            },
+            "autosave": {
+             "anyOf": [
+              {
+               "$ref": "#/components/schemas/SaveSlot"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/save-slots/{slot}": {
+   "parameters": [
+    {
+     "name": "slot",
+     "in": "path",
+     "required": true,
+     "description": "1 to 15, or auto for the autosave.",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "put": {
+    "summary": "Record a new save in a slot. It replaces the save that was there. name is required, and kind too except for the autosave.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "allOf": [
+         {
+          "$ref": "#/components/schemas/SaveSlotFields"
+         },
+         {
+          "type": "object",
+          "required": [
+           "name"
+          ],
+          "properties": {
+           "replaceKeep": {
+            "type": "boolean",
+            "description": "true replaces a keep save. Without it, the answer is 409 and nothing is saved."
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The new save. replaced has the old one.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/SaveSlotSummary"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "slot": {
+             "$ref": "#/components/schemas/SaveSlot"
+            },
+            "replaced": {
+             "$ref": "#/components/schemas/SaveSlot"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "The new save, in a slot that was empty",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/SaveSlotSummary"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "slot": {
+             "$ref": "#/components/schemas/SaveSlot"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "The slot has a keep save. Nothing is saved. current has that save.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "summary": "Correct the save in a slot. null clears a field.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveSlotFields"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The changed save",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/SaveSlotSummary"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "slot": {
+             "$ref": "#/components/schemas/SaveSlot"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The input is not valid.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The slot is empty.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Take a save out of the list. The save in the game does not change.",
+    "responses": {
+     "200": {
+      "description": "The save is out of the list. removed has it.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/SaveSlotSummary"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "removed": {
+             "$ref": "#/components/schemas/SaveSlot"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The slot is empty.",
       "content": {
        "application/json": {
         "schema": {
@@ -1928,11 +2175,15 @@
      },
      "needs": {
       "type": "string",
-      "description": "The field the request has to send, such as alreadyCounted."
+      "description": "The field the request has to send, such as alreadyCounted or replaceKeep."
      },
      "unnamed": {
       "type": "integer",
       "description": "How many cards of the set are counted without a name."
+     },
+     "current": {
+      "type": "object",
+      "description": "The save that is in the slot, when the slot has a keep save."
      }
     },
     "required": [
@@ -2147,6 +2398,38 @@
      "needs": {
       "type": "string",
       "description": "For a card: what you need to reach it, when a guide says."
+     },
+     "saveAdvice": {
+      "type": "object",
+      "description": "On missions that need a manual save. Missing on all others, and on hidden missions.",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "keep",
+         "reuse"
+        ],
+        "description": "keep: save before the mission in an empty slot and never overwrite that save. reuse: save before and after the mission in a slot that can be overwritten."
+       },
+       "reason": {
+        "type": "string"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Keys of the sources."
+       },
+       "confidence": {
+        "type": "string",
+        "enum": [
+         "confirmed",
+         "unverified"
+        ],
+        "description": "unverified: only one guide says it."
+       }
+      }
      }
     },
     "required": [
@@ -2601,6 +2884,96 @@
      },
      "progress": {
       "$ref": "#/components/schemas/LogProgress"
+     }
+    }
+   },
+   "SaveSlotFields": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The name the game gives the save."
+     },
+     "percent": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "The percent the game shows."
+     },
+     "savedAt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The date and time the game shows, such as 2026-12-31T21:30. It has no time zone."
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "What the save holds."
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "keep",
+       "reuse"
+      ],
+      "description": "keep: never overwrite this save. reuse: the next save can overwrite it. The autosave has no kind."
+     }
+    }
+   },
+   "SaveSlot": {
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/SaveSlotFields"
+     },
+     {
+      "type": "object",
+      "properties": {
+       "slot": {
+        "type": [
+         "integer",
+         "string"
+        ],
+        "description": "1 to 15, or auto for the autosave."
+       }
+      }
+     }
+    ]
+   },
+   "SaveSlotSummary": {
+    "type": "object",
+    "properties": {
+     "used": {
+      "type": "integer",
+      "description": "How many of the manual slots have a save."
+     },
+     "of": {
+      "type": "integer",
+      "description": "How many manual slots the game has."
+     },
+     "firstEmpty": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "The first empty manual slot."
+     },
+     "overwriteNext": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SaveSlot"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The oldest reuse save. A save without a time counts as the newest."
      }
     }
    }

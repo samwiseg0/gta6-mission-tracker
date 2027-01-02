@@ -9,11 +9,17 @@ shows them under Details on each mission. The checklists for the chapter gates a
 
 - The game has **no mission replay and no chapter select**, and the autosave overwrites
   itself. A manual save is the only way back.
-- Keep a manual save at the **start and end of every chapter** (10 of the 15
-  slots). Also keep one **before each gate** that you never overwrite. Make these saves
-  before Recalibration or Tourist Trap, before Checking Out, before The Cartel
-  Heist, before Making Gainz, after VCIA Takedown (before the Y Hotel note),
-  and before Protective Custody.
+- The game has 15 manual slots and one autosave. You can only save in free roam. Loading an
+  older save overwrites the autosave, so save your current game first.
+- Keep a save that you never overwrite at the **start and end of every chapter**. For the
+  start, save before Gear Up, Ambulance Chaser, Dealer's Choice and Company Cars, because the
+  missions that open those chapters can start before you get to save. For the end, save before
+  Tourist Trap, Checking Out, The Cartel Heist, Sunset and Protective Custody. Chapter 5
+  has no free roam until shortly before Protective Custody, so one save covers it.
+- That takes 9 slots. Use the other 6 in turn: save **before and after** each mission where you can
+  miss something or make a choice, and overwrite the oldest of these saves.
+- The tracker marks the first kind "keep" and the second kind "reuse". The Warnings tab has
+  a list for your 15 slots.
 - If a mission has a bug, update the game first. The Dec 8, 2026 patch fixed
   progression bugs in The Cartel Heist, Power Play and Fully Catered.
 

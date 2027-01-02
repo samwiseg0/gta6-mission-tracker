@@ -643,3 +643,77 @@ test("ticked cards and typed counts come back after an export and an import", as
   assert.deepEqual(await Promise.all(counts), [2, 1, 1]);
   assert.deepEqual((await second.call("GET", "/api/state")).body.cards.sort(), ["card-los-santos-panic-1", "card-vice-city-narcos-1"]);
 });
+
+test("next_up and the mission say when to save and why, and a hidden mission does not", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths);
+  await call("PUT", "/api/items/recalibration/done", { upToHere: true });
+  const { data } = await tool("next_up", { limit: 25 }), rest = (await call("GET", "/api/next?limit=25")).body;
+  assert.deepEqual([data.next.id, data.next.saveAdvice.kind], ["tourist-trap", "keep"]);
+  assert.match(data.next.saveAdvice.reason, /point of no return/);
+  assert.deepEqual(rest.next.saveAdvice, data.next.saveAdvice);
+  const later = data.upcoming.filter(m => m.hidden);
+  assert.ok(later.length && later.every(m => !("saveAdvice" in m)));
+  assert.equal((await call("GET", "/api/items/mission-45")).body.saveAdvice, undefined); // Checking Out, Chapter 2
+  assert.equal((await tool("next_up", { last_completed: "down to earth" })).data.next.saveAdvice, undefined); // Clear Skies needs no save
+  const pair = (await tool("next_up", { last_completed: "photo/shoot", spoilers: true })).data;
+  assert.deepEqual([pair.next.id, pair.next.saveAdvice.kind, /own slot/.test(pair.warning)], ["making-gainz", "reuse", false]);
+});
+
+test("the save slots take, correct, overwrite and clear saves, and a keep save is only replaced on purpose", async () => {
+  const { paths, call } = await serve(), tool = mcp(paths), put = (slot, body) => call("PUT", `/api/save-slots/${slot}`, body);
+  assert.deepEqual((await call("GET", "/api/save-slots")).body, { used: 0, of: 15, firstEmpty: 1, overwriteNext: null, slots: [], autosave: null });
+  assert.equal((await put(1, { name: "Example A", percent: 12.5, savedAt: "2026-12-20T21:30", note: "before the gate", kind: "keep" })).status, 201);
+  await tool("set_save_slot", { slot: 2, name: "Example B", saved_at: "2026-12-22T08:00", kind: "reuse" });
+  await tool("set_save_slot", { slot: "4", name: "Example C", saved_at: "2026-12-21T23:59", kind: "reuse" });
+  await put(5, { name: "No time", kind: "reuse" });
+  let list = (await put("auto", { name: "Example D" })).body;
+  assert.deepEqual([list.used, list.firstEmpty, list.overwriteNext.slot], [4, 3, 4], "the autosave takes no slot, and the oldest reuse save goes first");
+
+  const refused = await put(1, { name: "Example E", kind: "reuse" });
+  assert.deepEqual([refused.status, refused.body.needs, refused.body.current.name], [409, "replaceKeep", "Example A"]);
+  const viaTool = await tool("set_save_slot", { slot: 1, name: "Example E", kind: "reuse" });
+  assert.ok(viaTool.isError && /Example A/.test(viaTool.data));
+  assert.deepEqual((await tool("list_save_slots")).data.slots[0], { slot: 1, name: "Example A", percent: 12.5, savedAt: "2026-12-20T21:30", note: "before the gate", kind: "keep" });
+
+  const replaced = (await put(4, { name: "Example F", savedAt: "2026-12-23T10:00", kind: "reuse" })).body;
+  assert.deepEqual([replaced.replaced.name, replaced.overwriteNext.slot], ["Example C", 2]);
+  const forced = (await tool("set_save_slot", { slot: 1, name: "Example E", kind: "reuse", replace_keep: true })).data;
+  assert.deepEqual(forced.slot, { slot: 1, name: "Example E", kind: "reuse" }, "no field of the old save stays");
+
+  const edited = (await tool("edit_save_slot", { slot: 2, kind: "keep", note: "my way back" })).data;
+  assert.deepEqual([edited.slot.name, edited.slot.kind, edited.overwriteNext.slot], ["Example B", "keep", 4]);
+  assert.equal((await call("PATCH", "/api/save-slots/2", { note: null })).body.slot.note, undefined);
+  assert.equal((await tool("clear_save_slot", { slot: 2 })).data.removed.name, "Example B");
+  assert.equal((await call("DELETE", "/api/save-slots/auto")).status, 200);
+  list = (await call("GET", "/api/state")).body.saveSlots;
+  assert.deepEqual([list.slots.map(s => s.slot), list.autosave, list.firstEmpty], [[1, 4, 5], null, 2]);
+
+  for (const [slot, body] of [[0, { name: "x", kind: "keep" }], [16, { name: "x", kind: "keep" }], [3, { kind: "keep" }], [3, { name: "x" }], [3, { name: "x", kind: "maybe" }],
+    [3, { name: "x", kind: "keep", percent: 101 }], [3, { name: "x", kind: "keep", savedAt: "2026-12-20" }], [3, { name: "x", kind: "keep", savedAt: "2026-12-20T25:00" }],
+    [3, { name: "x", kind: "keep", slotName: "y" }], ["auto", { name: "x", kind: "keep" }]])
+    assert.equal((await put(slot, body)).status, 400, JSON.stringify([slot, body]));
+  assert.equal((await call("PATCH", "/api/save-slots/1", { kind: null })).status, 400);
+  assert.deepEqual([(await call("PATCH", "/api/save-slots/3", { note: "x" })).status, (await call("DELETE", "/api/save-slots/3")).status], [404, 404]);
+});
+
+test("full slots name the one to overwrite, or none when all are keep", () => {
+  const tracker = openTracker(tempPaths());
+  for (let slot = 1; slot <= 15; slot++) tracker.putSlot(slot, { name: `Example ${slot}`, kind: slot === 7 ? "reuse" : "keep" });
+  assert.deepEqual([tracker.listSlots().used, tracker.listSlots().firstEmpty, tracker.nextUp().saveSlots.overwriteNext.slot], [15, null, 7]);
+  assert.equal(tracker.editSlot(7, { kind: "keep" }).overwriteNext, null);
+});
+
+test("a save without slots loads, and the slots survive export, import and merge", async () => {
+  const { paths, call } = await serve(), tracker = openTracker(paths);
+  writeFileSync(paths.progressPath, JSON.stringify({ schemaVersion: 2, done: ["prologue"] }));
+  assert.deepEqual([tracker.listSlots().used, tracker.summary().mainDone], [0, 1]);
+  tracker.putSlot(1, { name: "Example A", kind: "keep" });
+  const exported = (await call("GET", "/api/export")).body;
+  tracker.putSlot(2, { name: "Example B", kind: "reuse" });
+  await call("POST", "/api/import?mode=merge", { done: [], saveSlots: { 1: { name: "Other", kind: "reuse" }, 3: { name: "Example C", kind: "reuse" } } });
+  assert.deepEqual(tracker.listSlots().slots.map(s => s.name), ["Example A", "Example B", "Example C"]);
+  await call("POST", "/api/import", exported);
+  assert.deepEqual(tracker.listSlots().slots, [{ slot: 1, name: "Example A", kind: "keep" }]);
+  for (const saveSlots of [[], { 16: { name: "x", kind: "keep" } }, { 1: { name: "x" } }, { 1: { kind: "keep" } }, { 1: null }, { 1: { name: "x", kind: "keep", savedAt: 5 } }, { auto: { name: "x", kind: "keep" } }])
+    assert.equal((await call("POST", "/api/import", { done: [], saveSlots })).status, 400, JSON.stringify(saveSlots));
+});

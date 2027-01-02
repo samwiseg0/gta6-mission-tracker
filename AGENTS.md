@@ -16,6 +16,10 @@ you answer questions about the game.
   Chapter 1 missions also have `stealthPossible` (yes|partly|no), `forcedCombat`,
   `stealthTip`, `stealthSources` and `stealthConfidence`. A mission without them
   answers `stealthPossible: "unknown"`.
+  A mission that needs a manual save has `saveAdvice` with `kind`, `reason` (one sentence), `sources`
+  and `confidence`. `keep` is a permanent save in its own slot. `reuse` is a save before and after
+  the mission in a slot that can be overwritten. At most 10 missions may have `keep`, because the
+  game has 15 slots. A reason names nothing from a later chapter.
 - `data/items.json`: side content, the 100% list (`requirement`) and trophies.
   Each item has `id`, `category`, `name`, `chapter` (null when no guide says),
   `region`, `missable`, `deadline` (id of the mission that closes it),
@@ -53,7 +57,8 @@ you answer questions about the game.
 - `mcp/server.mjs`: MCP server (stdio) without dependencies. Tools:
   `list_missions`, `list_items`, `get_warnings`, `next_up`, `whats_missable`,
   `mark_done`, `mark_undone`, `set_status`, `log_choice`, `get_progress_history`,
-  `list_markers`, `add_marker`, `log_vehicle`, `log_animal`.
+  `list_markers`, `add_marker`, `log_vehicle`, `log_animal`, `list_save_slots`, `set_save_slot`,
+  `edit_save_slot`, `clear_save_slot`.
 - `scripts/capture.mjs`: saves one frame or a clip of the user's Twitch stream. The
   README says what the script needs.
 - `progress.json`: the user's save. When the file does not exist yet, progress is 0%. Change
@@ -85,8 +90,11 @@ you answer questions about the game.
 2. Without MCP or the API, work it out from the JSON. Find the next main mission that is not
    done, the nearest gate at or after it, and the number of main missions until that gate.
 3. Lead with `warning` and `closesNext`, the undone things that starting the next
-   mission closes. Then give the next mission with its map label and `best_way`, and
-   what is in `closesSoon`. End with the distance to the nearest gate and the checklist
+   mission closes. When the next mission has `saveAdvice`, say next which save to make and
+   why. For `keep`, name the empty slot in `saveSlots.firstEmpty`. For `reuse`, name
+   `saveSlots.overwriteNext`, or the empty slot when there is none. If `saveSlots.used` is 0, the
+   user has not listed any saves, so name no slot. Without `saveAdvice`, say nothing about saves.
+   Then give the next mission with its map label and `best_way`, and what is in `closesSoon`. End with the distance to the nearest gate and the checklist
    lines of that gate that are not done. Keep the answer short.
    For "what can I still miss?", `whats_missable` returns the whole list.
    If you know where the user is, also call `list_items` with `category: "card"`,
@@ -121,6 +129,12 @@ you answer questions about the game.
   user said. Lead with an `alarm` or `risks` in the answer, and say that the numbers
   come from fan guides.
 - "I let him go" is `log_choice`. Only `choice` is required. Do not guess the effect.
+- "I saved in slot 3" is `set_save_slot`. Ask for the name the game shows if the user did not say
+  it, and ask whether the save is keep or reuse. After a mission with `saveAdvice`, suggest its `kind`.
+  A new save in a used slot is `set_save_slot` too. `edit_save_slot` only corrects an entry.
+- When a slot has a keep save, `set_save_slot` saves nothing and says so. Tell the user which save
+  they would lose, and send `replace_keep: true` only after they confirm. Never
+  suggest that the user overwrite a keep save.
 - "Nobody saw me" is `undetected: true` on `mark_done`.
 - "Found the Laki Maivia bronze card" is `mark_done` with that name. The count of the
   set goes up by itself, so do not also send `count` or `add`.
@@ -140,6 +154,9 @@ Users may give you a photo of their save screen, progress screen or map.
   ask them to confirm before you save anything.** Glare or similar names can make you misread a photo.
   Then send `POST /api/history`, which also marks every mission up to that one
   done. Without the API, use `mark_done` with `up_to_here`.
+- From a photo of the save list, read the name, percent, date and time of each save. Show the
+  user the list, and ask for the slot, and keep or reuse, of each one. After they confirm, call `set_save_slot` once
+  for each save. The autosave is the one with "(Autosave)" in its name. Its slot is `auto`.
 - From a map photo, add each visible marker with `add_marker`. `x` and `y` go from
   0 to 1000 across the photo. Link `mission_id` only when the marker clearly
   belongs to a mission in the data. Places read from a photo are estimates, so confirm the
@@ -172,6 +189,6 @@ Users may give you a photo of their save screen, progress screen or map.
 `npm test` runs `tests/validate.mjs` (counts, links between the files, `data.js` up to date,
 example save at 0%), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server),
 `tests/server.test.mjs` (API, migration, token, simultaneous writes, hidden
-names, counts, cards, deadlines, status and choices) and `tests/capture.test.mjs` (the
+names, counts, cards, deadlines, status, choices and save slots) and `tests/capture.test.mjs` (the
 capture script, with stand-ins for yt-dlp and ffmpeg). All of them must pass before you commit data
 or code changes.
