@@ -54,6 +54,10 @@ you answer questions about the game.
   every API path, and a test checks that it matches the server.
 - `index.html` / `app.js` / `styles.css`: the page, without dependencies (tabs:
   Next Up / Missions / Log / Ending / Warnings / More). Photos stay in the browser.
+  Text goes on a `.card` panel, because the sky behind the page is not an even color.
+- `assets/`: the sky (`background.svg`) and the heading font Bebas Neue with its license.
+  Do not edit the SVG. Change `scripts/draw-background.mjs` and run it. The server only
+  sends the files listed in `PAGES` in `server.mjs`.
 - `mcp/server.mjs`: MCP server (stdio) without dependencies. Tools:
   `list_missions`, `list_items`, `get_warnings`, `next_up`, `whats_missable`,
   `mark_done`, `mark_undone`, `set_status`, `log_choice`, `get_progress_history`,
@@ -188,7 +192,7 @@ Users may give you a photo of their save screen, progress screen or map.
 
 `npm test` runs `tests/validate.mjs` (counts, links between the files, `data.js` up to date,
 example save at 0%), `tests/mcp-smoke.mjs` (scripted JSON-RPC against the MCP server),
-`tests/server.test.mjs` (API, migration, token, simultaneous writes, hidden
+`tests/server.test.mjs` (page files, API, migration, token, simultaneous writes, hidden
 names, counts, cards, deadlines, status, choices and save slots) and `tests/capture.test.mjs` (the
 capture script, with stand-ins for yt-dlp and ffmpeg). All of them must pass before you commit data
 or code changes.

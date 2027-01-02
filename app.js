@@ -86,22 +86,25 @@ for (const type in PRESS) document.addEventListener(type, e => {
 /** Replace the content of an element and keep open details open and the focus where it was. */
 function draw(id, html) {
   const el = $(id), focus = el.contains(document.activeElement) ? document.activeElement.id : "";
-  const open = new Map([...el.querySelectorAll("details[data-k]")].map(d => [d.dataset.k, d.open]));
+  const info = d => d.querySelector(":scope > .info") ?? {}; // on a wide screen the details scroll on their own
+  const open = new Map([...el.querySelectorAll("details[data-k]")].map(d => [d.dataset.k, [d.open, info(d).scrollTop]]));
   el.innerHTML = html;
-  for (const d of el.querySelectorAll("details[data-k]")) if (open.has(d.dataset.k)) d.open = open.get(d.dataset.k);
+  for (const d of el.querySelectorAll("details[data-k]")) if (open.has(d.dataset.k)) [d.open, info(d).scrollTop] = open.get(d.dataset.k);
   if (focus) $(focus)?.focus({ preventScroll: true });
 }
 const topOf = el => el?.checkVisibility() ? el.getBoundingClientRect().top : NaN;
+const wide = matchMedia("(min-width: 1000px)"); // the same width as in styles.css
 let used = null;                   // the control the player used last
 for (const type of ["click", "focusin"]) document.addEventListener(type, e => { if (!e.target.closest?.(".tabs, #toast, #editor")) used = e.target; }, true);
 /** Redraw and keep the last used control at the same place on the screen. When it is gone, the control above it keeps its place.
     When the player has scrolled away from it, the middle of the screen keeps its place. */
 function keepPlace(redraw) {
   if (pressing) return waiting.add(render);
+  if (!$("summary").firstChild) return redraw(); // the first draw fills an empty page
   const dialog = document.querySelector("dialog[open]"), page = dialog ?? document.scrollingElement, body = dialog?.firstElementChild ?? $("app");
   const pressed = topOf(used), from = pressed >= 0 && pressed < innerHeight ? pressed : innerHeight / 2, now = el => topOf(el.isConnected ? el : $(el.id));
   const near = [...(dialog ?? document).querySelectorAll("input, select, summary, button")].map(el => [el, topOf(el)])
-    .filter(([el, top]) => top >= 0 && top < innerHeight && !el.closest(".tabs, #toast, [data-closegate]"))
+    .filter(([el, top]) => top >= 0 && top < innerHeight && !el.closest(".tabs, #toast, [data-closegate]") && !(wide.matches && el.closest("#tab-missions .info")))
     .sort(([, a], [, b]) => (a > from + 24) - (b > from + 24) || Math.abs(a - from) - Math.abs(b - from)); // 24 pixels is still the same row
   redraw();
   body.style.marginTop = body.style.minHeight = "";
@@ -147,12 +150,12 @@ function missionRow(m, where) {
       ${m.gate ? `<span class="tag">Point of no return</span>` : ""} ${kindTag(m.saveAdvice?.kind, "Save: ")}
       ${m.category !== "mission" ? `<span class="tag opt">${m.category === "optional" ? "Optional" : "Story task"}</span>` : ""}
       ${m.mapLabel ? `<br><span class="hint">On the map: ${esc(m.mapLabel)}</span>` : ""}</span></label>
-    ${m.hidden ? "" : `<details class="more" data-k="${where}-${m.id}"><summary aria-label="Details for ${esc(m.name)}">Details</summary>
+    ${m.hidden ? "" : `<details class="more" data-k="${where}-${m.id}"><summary aria-label="Details for ${esc(m.name)}">Details</summary><div class="info"><p class="info-title" aria-hidden="true">${esc(m.name)}</p>
       ${m.character ? `<p>Play as ${esc(m.character)}.</p>` : ""}${m.notes ? `<p>${esc(m.notes)}</p>` : ""}
       ${m.saveAdvice ? `<p>${saveText(m)} <span class="hint">Sources: ${links(m.saveAdvice.sources)}</span></p>` : ""}
       ${m.best_way?.length ? list(m.best_way.map(esc)) : ""}${stealth(m)}
       <label class="check"><input type="checkbox" id="${where}-${m.id}-unseen" data-unseen="${esc(m.id)}" ${m.iWasUndetected ? "checked" : ""}><span>I was not detected${m.iWasUndetected === false ? ` <span class="hint">(logged as detected)</span>` : ""}</span></label>
-      ${m.done ? "" : `<button class="small" data-upto="${esc(m.id)}">Mark everything up to here done</button>`}</details>`}
+      ${m.done ? "" : `<button class="small" data-upto="${esc(m.id)}">Mark everything up to here done</button>`}</div></details>`}
   </li>`;
 }
 const closesText = i => `${i.closed ? "Closed at" : i.deadlineWhen === "during" ? "Only during" : "Closes at"} ${esc(i.deadlineMission.name)}`;
@@ -187,10 +190,10 @@ function itemRow(i, where) {
     i.fromLog > 0 && i.typed > 0 && !cards.length && `${show(i.fromLog)} from your other entries and ${show(i.typed)} typed in`, i.automatic && "Ticked because what it depends on is done",
     i.claims && `Guides differ: ${i.claims.map(c => `${esc(c.source)} ${c.source.includes(" and ") ? "say" : "says"} ${esc(c.says)}`).join(", ")}`].filter(Boolean);
   return `<li class="${i.done ? "done" : ""}">${row}
-    <details class="more" data-k="${id}"><summary aria-label="${cards.length ? "Cards in" : "Details for"} ${esc(i.name)}">${cards.length ? "Cards" : "Details"}</summary>
+    <details class="more" data-k="${id}"><summary aria-label="${cards.length ? "Cards in" : "Details for"} ${esc(i.name)}">${cards.length ? "Cards" : "Details"}</summary><div class="info"><p class="info-title" aria-hidden="true">${esc(i.name)}</p>
       ${i.notes ? `<p>${esc(i.notes)}</p>` : ""}${facts.length ? list(facts) : ""}
       ${cards.length ? `${i.typed > 0 && !i.done ? `<p>${plural(i.typed, "card")} counted without a name.</p>` : ""}<p>${esc(C.cardNote)}</p><ul class="missions" data-cards>${document.querySelector(`details[data-k="${id}"]`)?.open ? cards.map(c => cardRow(c)).join("") : ""}</ul>` : ""}
-      <p>Sources: ${links(i.sources)}</p></details>
+      <p>Sources: ${links(i.sources)}</p></div></details>
     ${i.target ? bar(i.count, i.target, i.name) : ""}</li>`;
 }
 const itemRows = (items, where) => `<ul class="missions">${items.map(i => itemRow(i, where)).join("")}</ul>`;
@@ -232,8 +235,8 @@ function renderNext() {
       ${saveBox(next)}
       ${next.notes ? `<p>${esc(next.notes)}</p>` : ""}
       ${next.best_way?.length ? list(next.best_way.map(esc)) : ""}${stealth(next)}
-      <button class="primary wide" id="next-done" data-done="${esc(next.id)}">Mark ${esc(next.name)} done</button></div>
-    ${closesNext.length ? "" : `<p class="hint">${esc(next.name)} closes nothing that is still open on your list.</p>`}
+      <button class="primary wide" id="next-done" data-done="${esc(next.id)}">Mark ${esc(next.name)} done</button>
+      ${closesNext.length ? "" : `<p class="hint">${esc(next.name)} closes nothing that is still open on your list.</p>`}</div>
     ${soon.length ? `<div class="card warn"><h2>Closes soon</h2>${soon.map(([mission, items]) =>
       `<h3>${esc(mission)}</h3>${itemRows(items, "s")}`).join("")}</div>` : ""}
     ${atGate ? "" : gateCard}
@@ -283,7 +286,8 @@ function renderMissions() {
   const intro = words.length ? "" : { goal: "What the game asks for 100%. Type the number the game shows. Guides say you cannot miss anything on this list for good.",
     side: "To see the cards near you, open Collectibles or search for a place, such as Key Lento.",
     trophy: "Trophies have their own targets, so a trophy can be done before the 100% line." }[view] ?? "";
-  draw("mission-list", (intro ? `<p class="hint">${intro}</p>` : "") + (groups.map(g => {
+  $("view-hint").textContent = intro; $("view-hint").hidden = !intro;
+  draw("mission-list", groups.map(g => {
     const found = g.all.filter(match), shown = found.filter(e => !e.hidden || e.order), counted = g.all.filter(g.counts ?? (() => true)), done = counted.filter(e => e.done).length;
     if (!found.length) return "";
     return `<details class="card" data-k="${esc(g.key)}${filtered ? "f" : ""}" ${filtered || g.open ? "open" : ""}>
@@ -291,7 +295,7 @@ function renderMissions() {
       ${bar(done, counted.length, g.title)}
       <ul class="missions">${shown.map(e => e.order ? missionRow(e, "m") : e.category === "card" ? cardRow(e, true) : itemRow(e, words.length ? "f" : "m")).join("")}</ul>
       ${found.length > shown.length ? `<p class="hint">${found.length - shown.length} more from later chapters are hidden.</p>` : ""}</details>`;
-  }).join("") || `<p class="hint">Nothing matches.</p>`));
+  }).join("") || `<p class="empty">Nothing matches.</p>`);
 }
 
 const slotName = slot => slot === "auto" ? "Autosave" : `Slot ${slot}`;
@@ -360,9 +364,9 @@ function renderLog() {
   document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
   $("log-how").textContent = log.how;
   $("log-search").placeholder = `Find or add ${kind === "vehicles" ? "a vehicle" : "an animal"}`;
-  draw("log-progress", `<div class="card"><p class="big"><b>${p.counted}</b> of ${p.target} ${kind === "vehicles" ? "base models" : "animals"}</p>
+  draw("log-progress", `<p class="big"><b>${p.counted}</b> of ${p.target} ${kind === "vehicles" ? "base models" : "animals"}</p>
     ${bar(p.counted, p.target, `${kind} logged`)}
-    <p class="hint">Guides say there are ${p.of}. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. They do not count toward 100%.` : ""}</p></div>`);
+    <p class="hint">Guides say there are ${p.of}. ${kind === "vehicles" ? `${plural(p.standouts, "Standout")} logged. They do not count toward 100%.` : ""}</p>`);
   const typed = $("log-search").value.trim(), words = plain(typed).split(/\s+/).filter(Boolean), status = $("log-status").value;
   draw("log-tabs", tabs.map(([name, test], i) => {
     const all = rows.filter(test), done = all.filter(e => e.logged).length;
@@ -375,7 +379,7 @@ function renderLog() {
   const group = $("log-filter").value;
   const shown = inTab.filter(e => words.every(w => plain(e.name).includes(w)) && (!group || groupOf(e) === group) && (!status || (status === "done") === !!e.logged));
   const exact = rows.some(e => plain(e.name) === plain(typed));
-  draw("log-list", (shown.length ? `<ul class="missions card">${shown.map(logRow).join("")}</ul>` : `<p class="hint">Nothing matches.</p>`) +
+  draw("log-list", (shown.length ? `<ul class="missions card">${shown.map(logRow).join("")}</ul>` : `<p class="empty">Nothing matches.</p>`) +
     (typed && !exact ? `<button class="wide" id="log-own" data-log="${esc(typed)}">Not in the list? Log “${esc(typed)}” as my own entry</button>` : ""));
 }
 /** Open the editor dialog. `save` gets the fields that changed. With `remove`, the dialog has a Delete button. */
@@ -456,7 +460,7 @@ function renderEnding() {
         <p class="hint">${g.remaining ? `${money(g.remaining)} to go` : "Done"}, before ${g.before.hidden ? `a mission in Chapter ${g.before.chapter}` : esc(g.before.name)}, ${plural(g.missionsAway, "main mission")} away. ${esc(g.note)}</p>`).join("")}</div>`);
   draw("choice-list", e.choices.length ? `<ul class="missions">${e.choices.map(c => `<li><span class="name"><b>${esc(c.choice)}</b>${c.mission ? `<br><span class="hint">${esc(c.mission)}</span>` : ""}
       ${c.effect ? `<br><span class="hint">Effect: ${esc(c.effect)}</span>` : ""}</span>
-      <button class="small" data-edit-choice="${esc(c.id)}">Edit</button><button class="small" data-del-choice="${esc(c.id)}">Delete</button></li>`).join("")}</ul>` : `<p class="hint">No choices yet.</p>`);
+      <button class="small" data-edit-choice="${esc(c.id)}">Edit</button><button class="small" data-del-choice="${esc(c.id)}">Delete</button></li>`).join("")}</ul>` : `<p class="empty">No choices yet.</p>`);
   draw("finale", finale ? `<p class="banner">${esc(finale.warning)}</p><ol>${finale.steps.map(x => `<li><b>${esc(x.mission)}:</b> ${esc(x.text)}</li>`).join("")}</ol><p>Sources: ${links(finale.sources)}</p><button data-finale="hide">Hide them again</button>`
     : `<p>The last choices of the story also decide the ending. The tracker hides them because they spoil it.</p><button class="danger" data-finale="show">Reveal the finale choices</button>`);
 }
@@ -479,7 +483,7 @@ function renderMore() {
   $("show-later").checked = !!S.settings.showLaterChapters;
   draw("history-list", S.history.length ? `<ul class="missions">${S.history.map(h => `<li><span class="name"><b>${esc(h.percent ?? "?")}%</b>
     ${esc(h.lastMissionName || h.lastMissionId || "")}${h.checking != null ? `, checking ${money(h.checking)}` : ""}${h.cash != null ? `, cash ${money(h.cash)}` : ""}</span>
-    <span class="hint">${esc(h.date || "")}</span></li>`).join("")}</ul>` : `<p class="hint">No entries yet. A progress photo adds one.</p>`);
+    <span class="hint">${esc(h.date || "")}</span></li>`).join("")}</ul>` : `<p class="empty">No entries yet. A progress photo adds one.</p>`);
   renderPins();
 }
 function render() { keepPlace(() => { renderSummary(); renderNext(); renderMissions(); renderSlots(); renderWarnings(); renderLog(); renderEnding(); renderMore(); }); }
@@ -489,6 +493,7 @@ function showTab(name) {
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== `tab-${name}`; });
   $("app").style.marginTop = $("app").style.minHeight = "";
+  $("here").textContent = $(`t-${name}`).textContent;
   history.replaceState(null, "", "#" + name); scrollTo(0, 0);
 }
 
@@ -531,6 +536,10 @@ document.addEventListener("change", e => {
 });
 // The cards of a set are only drawn while its list is open. A toggle event does not bubble, so this listens on the way down.
 document.addEventListener("toggle", e => { if (e.target.open && e.target.querySelector("[data-cards]:empty")?.closest("details") === e.target) renderMissions(); }, true);
+/** Close every open row of the Missions tab but this one. A wide screen has room for the details of one row. */
+const closeOthers = row => { if (wide.matches && row) document.querySelectorAll("#tab-missions .more[open]").forEach(d => { d.open = d === row; }); };
+document.addEventListener("toggle", e => { if (e.target.open && e.target.matches("#tab-missions .more")) closeOthers(e.target); }, true);
+wide.addEventListener("change", () => closeOthers(document.querySelector("#tab-missions .more[open]")));
 document.addEventListener("click", e => {
   const d = e.target.dataset ?? {};
   if (d.tab) showTab(d.tab);
@@ -643,7 +652,7 @@ function renderPins() {
       <span class="tag opt">${esc(m.type)}</span>${missionById(m.missionId) ? `<br><span class="hint">${esc(missionById(m.missionId).name)}</span>` : ""}
       ${m.note ? `<br><span class="hint">${esc(m.note)}</span>` : ""}</span>
       <button class="small" data-edit-marker="${esc(m.id)}">Edit</button><button class="small" data-del-marker="${esc(m.id)}">Delete</button></li>`).join("")}</ul>`
-    : `<p class="hint">No markers${filter ? " of this type" : ""} yet.</p>`);
+    : `<p class="empty">No markers${filter ? " of this type" : ""} yet.</p>`);
 }
 function startMarkerEdit(id) {
   const m = S.markers.find(x => x.id === id);

@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101014">
+<meta name="theme-color" content="#3a2a78">
 <title>GTA 6 Mission Tracker</title>
 <meta name="description" content="Spoiler-light GTA VI tracker: what to do next, what closes soon, and what you have logged.">
+<link rel="preload" href="assets/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<nav class="tabs" role="tablist" aria-label="Pages" hidden>
+  <button role="tab" id="t-next" data-tab="next" aria-controls="tab-next" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2L20 21 12 17 4 21z"/></svg>Next Up</button>
+  <button role="tab" id="t-missions" data-tab="missions" aria-controls="tab-missions" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h2v20H5zM8 3h12l-3 5 3 5H8z"/></svg>Missions</button>
+  <button role="tab" id="t-log" data-tab="log" aria-controls="tab-log" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a8 8 0 1 0 4.9 14.3L20.6 22 22 20.6 16.3 14.9A8 8 0 0 0 10 2zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>Log</button>
+  <button role="tab" id="t-ending" data-tab="ending" aria-controls="tab-ending" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.8A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg>Ending</button>
+  <button role="tab" id="t-warnings" data-tab="warnings" aria-controls="tab-warnings" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2L23 21H1zM10.8 9v6h2.4V9zm0 7.5V19h2.4v-2.5z"/></svg>Warnings</button>
+  <button role="tab" id="t-more" data-tab="more" aria-controls="tab-more" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z"/></svg>More</button>
+</nav>
+
 <header>
-  <h1>GTA 6 Tracker</h1>
+  <h1>GTA 6 Tracker<span class="slash"> /</span> <span id="here" class="here">Next Up</span></h1>
   <div id="summary" class="summary" aria-live="polite"></div>
 </header>
 
@@ -30,6 +40,7 @@
   </section>
 
   <section id="tab-missions" role="tabpanel" aria-labelledby="t-missions" hidden>
+    <div class="card">
     <div class="segments small" role="group" aria-label="What to list">
       <button data-view="story" aria-pressed="true">Story</button>
       <button data-view="side" aria-pressed="false">Side</button>
@@ -47,16 +58,21 @@
         <option value="closed">Closed, not done</option>
       </select>
     </div>
+    <p id="view-hint" class="hint" hidden></p>
+    </div>
     <div id="mission-list"></div>
   </section>
 
   <section id="tab-log" role="tabpanel" aria-labelledby="t-log" hidden>
+    <div class="card">
     <div class="segments" role="group" aria-label="What to log">
       <button data-kind="vehicles" aria-pressed="true">Vehicles</button>
       <button data-kind="animals" aria-pressed="false">Animals</button>
     </div>
     <div id="log-progress"></div>
     <p id="log-how" class="hint"></p>
+    </div>
+    <div class="card">
     <div class="filters">
       <input id="log-search" type="search" aria-label="Find or add" autocomplete="off" maxlength="200">
       <select id="log-filter" aria-label="Filter by class"></select>
@@ -67,6 +83,7 @@
       </select>
     </div>
     <div id="log-tabs" class="segments small wrap" role="group" aria-label="Show"></div>
+    </div>
     <div id="log-list"></div>
   </section>
 
@@ -86,7 +103,7 @@
   </section>
 
   <section id="tab-warnings" role="tabpanel" aria-labelledby="t-warnings" hidden>
-    <p class="hint">The game has no mission replay. A manual save in its own slot before each point of no return is the only way back.</p>
+    <p class="card hint">The game has no mission replay. A manual save in its own slot before each point of no return is the only way back.</p>
     <div id="slot-list"></div>
     <div id="warning-list"></div>
   </section>
@@ -150,21 +167,12 @@
       <p id="mk-msg" class="hint" aria-live="polite"></p>
       <div id="marker-list"></div>
     </details>
-    <p class="hint">Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.
+    <p class="card hint">Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.
       Mission data comes from public guides. See the <a href="/SOURCES.md">sources</a>.</p>
   </section>
 </main>
 
-<nav class="tabs" role="tablist" aria-label="Pages" hidden>
-  <button role="tab" id="t-next" data-tab="next" aria-controls="tab-next" aria-selected="true">Next Up</button>
-  <button role="tab" id="t-missions" data-tab="missions" aria-controls="tab-missions" aria-selected="false">Missions</button>
-  <button role="tab" id="t-log" data-tab="log" aria-controls="tab-log" aria-selected="false">Log</button>
-  <button role="tab" id="t-ending" data-tab="ending" aria-controls="tab-ending" aria-selected="false">Ending</button>
-  <button role="tab" id="t-warnings" data-tab="warnings" aria-controls="tab-warnings" aria-selected="false">Warnings</button>
-  <button role="tab" id="t-more" data-tab="more" aria-controls="tab-more" aria-selected="false">More</button>
-</nav>
-
-<dialog id="gate" class="full" aria-labelledby="gate-title"><div id="gate-body"></div></dialog>
+<dialog id="gate" aria-labelledby="gate-title"><div id="gate-body"></div></dialog>
 <div id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button id="toast-action" hidden></button></div>
 
 <dialog id="editor"><form method="dialog" id="editor-form"></form></dialog>
